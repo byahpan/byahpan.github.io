@@ -61,11 +61,11 @@
 }
 
 /* Illustrated butterfly sprite and tiny, independently fading doodle particles. */
-.butterfly-cursor { width: 34px; height: 34px; filter: drop-shadow(0 0 3px #c3e3f2a0) drop-shadow(0 0 6px #ebf5d570); }
-.butterfly-sprite { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; display:none; }
+.butterfly-cursor { width: 34px; height: 34px; filter: drop-shadow(0 0 3px #ffffffa0) drop-shadow(0 0 6px #f3f7e570); }
+.butterfly-sprite { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; display:none; filter:grayscale(1) brightness(1.45); }
 .butterfly-cursor.has-sprite .butterfly-sprite { display:block; }
 .butterfly-cursor.has-sprite .butterfly-wing, .butterfly-cursor.has-sprite .butterfly-body { display:none; }
-.butterfly-cursor .butterfly-spark { background:#e8f4ff; }
+.butterfly-cursor .butterfly-spark { background:#fff; }
 .butterfly-cursor.flutter-click .butterfly-sprite { animation: butterfly-pop .32s ease-out; }
 @keyframes butterfly-pop { 0%,100% { transform:scale(1); } 40% { transform:scale(1.23); } }
 .butterfly-trail { position:fixed; inset:0; pointer-events:none !important; z-index:2147483646; overflow:hidden; }
