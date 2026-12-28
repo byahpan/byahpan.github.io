@@ -60,9 +60,45 @@ h1 em,h2 em{color:#e4efc6}.hero .lead{max-width:520px;color:#f1f3e7;font-size:cl
 .pet-sprite picture,.pet-sprite img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .pet-sprite:focus-visible{outline:2px dashed #e4efc6;outline-offset:-12px;border-radius:22px}
 .pet-sprite.cat{--pet-x:1%;--pet-y:1%}.pet-sprite.dog{--pet-x:46%;--pet-y:32%}
-.pet-playground-note{position:absolute;bottom:3px;right:12px;color:#e4efc6;font:500 20px/1.2 var(--hand);pointer-events:none;margin:0}
+
 @media(max-width:800px){.hero{gap:25px}.pet-playground{height:310px}.pet-sprite{width:clamp(140px,23vw,180px)}}
-@media(max-width:590px){.hero{grid-template-columns:1fr;gap:20px;padding:46px 0 35px;min-height:unset}.hero h1{font-size:clamp(57px,15vw,79px)}.pet-playground{height:220px;max-width:380px;justify-self:center}.pet-sprite{width:clamp(135px,43vw,166px)}.pet-sprite.cat{--pet-x:4%;--pet-y:0%}.pet-sprite.dog{--pet-x:48%;--pet-y:18%}.pet-playground-note{font-size:17px;right:5px}}
+@media(max-width:590px){.hero{grid-template-columns:1fr;gap:20px;padding:46px 0 35px;min-height:unset}.hero h1{font-size:clamp(57px,15vw,79px)}.pet-playground{height:220px;max-width:380px;justify-self:center}.pet-sprite{width:clamp(135px,43vw,166px)}.pet-sprite.cat{--pet-x:4%;--pet-y:0%}.pet-sprite.dog{--pet-x:48%;--pet-y:18%}}
+
+/* Six little companions; animate the art, not the draggable hitbox. */
+.pet-playground{height:clamp(390px,39vw,540px)}
+.pet-sprite{width:min(44%,clamp(135px,15vw,180px))}
+.pet-sprite.cat{--pet-x:4%;--pet-y:0%}
+.pet-sprite.dog{--pet-x:53%;--pet-y:0%}
+.pet-sprite.sleepy{--pet-x:4%;--pet-y:32%}
+.pet-sprite.running{--pet-x:53%;--pet-y:32%}
+.pet-sprite.reading{--pet-x:4%;--pet-y:64%}
+.pet-sprite.napping{--pet-x:53%;--pet-y:64%}
+.pet-sprite.reacting picture{animation:pet-hop .65s ease-in-out}
+.pet-sprite.dog.reacting picture{animation-name:pet-wiggle}
+.pet-sprite.sleepy.reacting picture{animation-name:pet-wake}
+.pet-sprite.running.reacting picture{animation-name:pet-leap}
+.pet-sprite.reading.reacting picture{animation-name:pet-peek}
+.pet-sprite.napping.reacting picture{animation-name:pet-stretch}
+@keyframes pet-hop{0%,100%{transform:none}40%{transform:translateY(-17px) rotate(-7deg) scale(1.07)}70%{transform:scale(1.04,.94)}}
+@keyframes pet-wiggle{0%,100%{transform:none}20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes pet-wake{0%,100%{transform:none}35%{transform:translateY(-7px) scale(.95,1.14)}65%{transform:rotate(5deg)}}
+@keyframes pet-leap{0%,100%{transform:none}45%{transform:translate(12px,-18px) rotate(-9deg)}75%{transform:scale(1.08,.94)}}
+@keyframes pet-peek{0%,100%{transform:none}45%{transform:rotate(-9deg) scale(1.12)}75%{transform:rotate(3deg)}}
+@keyframes pet-stretch{0%,100%{transform:none}45%{transform:scale(1.14,.88) translateY(5px)}75%{transform:scale(.95,1.08)}}
+.contact{background:linear-gradient(110deg,rgba(12,34,23,.47),rgba(16,39,27,.28));backdrop-filter:blur(2px)}
+.contact-form{background:rgba(15,35,25,.55);backdrop-filter:blur(8px);border-color:rgba(235,244,225,.28)}
+@media(max-width:800px){.pet-playground{height:430px}.pet-sprite{width:min(44%,145px)}}
+@media(max-width:590px){
+.pet-playground{height:clamp(205px,62vw,250px)}
+.pet-sprite{width:min(32%,125px)}
+.pet-sprite.cat{--pet-x:0%;--pet-y:1%}
+.pet-sprite.dog{--pet-x:34%;--pet-y:1%}
+.pet-sprite.sleepy{--pet-x:68%;--pet-y:1%}
+.pet-sprite.running{--pet-x:0%;--pet-y:49%}
+.pet-sprite.reading{--pet-x:34%;--pet-y:49%}
+.pet-sprite.napping{--pet-x:68%;--pet-y:49%}
+}
+@media(prefers-reduced-motion:reduce){.pet-sprite.reacting picture{animation:none}}
 </style>
 </head>
 <body>
@@ -75,9 +111,12 @@ h1 em,h2 em{color:#e4efc6}.hero .lead{max-width:520px;color:#f1f3e7;font-size:cl
 <section class="hero wrap">
 <div><p class="kicker">Pet sitting · Franklin &amp; Brentwood, Tennessee</p><h1>Pet sitting,<br><em>with care.</em></h1><p class="lead">Hi, I'm Ah-Pan. Thoughtful pet care, from daily walks and playtime to overnight companionship — keeping your little friend comfortable while you are away.</p><div class="actions"><a class="button" href="#inquire">Ask about pet care <span aria-hidden="true">↗</span></a><a class="button secondary" href="#friends">Meet the dogs</a></div></div>
 <div class="pet-playground" id="pet-playground" aria-label="Draggable pet illustrations">
-<button type="button" class="pet-sprite cat" aria-label="Move the cat illustration; drag or use arrow keys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/meow-still.png"><img src="assets/pets/meow-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
-<button type="button" class="pet-sprite dog" aria-label="Move the dog illustration; drag or use arrow keys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/pup-still.png"><img src="assets/pets/pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
-<p class="pet-playground-note" aria-hidden="true">you can move us around!</p>
+<button type="button" class="pet-sprite cat" aria-label="Pet the playful cat; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/meow-still.png"><img src="assets/pets/meow-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite dog" aria-label="Pet the happy puppy; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/pup-still.png"><img src="assets/pets/pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite sleepy" aria-label="Pet the sleepy cat; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/sleepy-cat-still.png"><img src="assets/pets/sleepy-cat-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite running" aria-label="Pet the running puppy; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/running-pup-still.png"><img src="assets/pets/running-pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite reading" aria-label="Pet the reading cat; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/reading-cat-still.png"><img src="assets/pets/reading-cat-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite napping" aria-label="Pet the napping dog; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/napping-pup-still.png"><img src="assets/pets/napping-pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
 </div>
 </section>
 <section class="service-band" id="care"><div class="wrap"><h2>Care that feels like home.</h2><div class="services">
@@ -140,10 +179,17 @@ function placePet(pet,x,y){
   pet.style.left=clamp(x,0,Math.max(0,playground.clientWidth-pet.offsetWidth))+'px';
   pet.style.top=clamp(y,0,Math.max(0,playground.clientHeight-pet.offsetHeight))+'px';
 }
+function reactPet(pet){
+  if(motionPreference.matches)return;
+  pet.classList.remove('reacting');void pet.offsetWidth;pet.classList.add('reacting');
+}
 sprites.forEach(pet=>{
   let active=null;
+  pet.addEventListener('animationend',e=>{if(e.target===pet.querySelector('picture'))pet.classList.remove('reacting');});
+  pet.addEventListener('click',e=>{if(e.detail===0)reactPet(pet);});
   pet.addEventListener('pointerdown',e=>{
     if(e.button!==0||active)return;
+    reactPet(pet);
     const frame=playground.getBoundingClientRect(),position=pet.getBoundingClientRect();
     active={id:e.pointerId,dx:e.clientX-position.left,dy:e.clientY-position.top};
     pet.setPointerCapture(e.pointerId);pet.classList.add('dragging');
