@@ -3,7 +3,9 @@
   const base = 'assets/journal/';
   const photo = (file, note) => ({src:base+file,note});
   const other = (src,note) => ({src,note});
-  const video = (file,note) => ({src:base+file,note,video:true});
+  // Explicit JPEG posters work even when iOS delays video decoding until a tap.
+  const videoSizes = {"uga-motion-demo.mp4":[720,404],"uga-field-demo.mp4":[720,404],"film-demo3.mp4":[720,540],"film-demo.mp4":[960,720],"mini-tv-full-demo.mp4":[960,540],"eco-demo2.mp4":[720,404],"eco-demo1.mp4":[720,404],"eco-demo3.mp4":[720,404],"solar-demo2.mp4":[720,404],"solar-demo1.mp4":[720,404],"rc-clip-8759.mp4":[720,404],"rc-clip-8765.mp4":[720,404],"rc-clip-8789.mp4":[720,404],"rc-clip-8794.mp4":[720,404],"vex-team-alternate.mp4":[960,540]};
+  const video = (file,note) => ({src:base+file,poster:base+file.replace(/\.mp4$/i,'-poster.jpg'),size:videoSizes[file],note,video:true});
   const collage = (title, ...media) => ({type:'collage',title,media});
   const notes = (title, text, points, note) => ({type:'text',title,text,points,note});
   const books = {
@@ -322,7 +324,25 @@
     const grid=el('div','collage-grid');grid.dataset.count=data.media.length;
     data.media.forEach(item=>{
       const slot=el('div','media-slot');const fig=el('figure',item.video?'book-video':'');const fit=(w,h)=>{if(w&&h){fig.style.setProperty('--media-ratio',String(w/h));slot.dataset.orientation=w>=h?'landscape':'portrait';if(data.media.length===2&&[...grid.children].every(n=>n.dataset.orientation==='landscape'))grid.classList.add('stacked-pair')}};
-      if(item.video){const v=el('video');v.src=item.src;v.controls=true;v.preload='metadata';v.playsInline=true;v.muted=!item.audio;v.defaultMuted=!item.audio;v.addEventListener('loadedmetadata',()=>fit(v.videoWidth,v.videoHeight));fig.append(v)}
+      if(item.video){
+        const frame=el('div','book-video-frame'),v=el('video');
+        if(item.size)fit(...item.size);
+        v.poster=item.poster;v.controls=true;v.preload='none';v.playsInline=true;
+        v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+        v.muted=!item.audio;v.defaultMuted=!item.audio;v.tabIndex=-1;
+        v.addEventListener('loadedmetadata',()=>fit(v.videoWidth,v.videoHeight));
+        const preview=el('button','video-preview');preview.type='button';
+        preview.setAttribute('aria-label','Play video: '+item.note.replace(/\*\*/g,''));
+        const img=el('img');img.src=item.poster;img.alt='';img.draggable=false;
+        const play=el('span','video-preview-play');play.setAttribute('aria-hidden','true');
+        preview.append(img,play);
+        preview.addEventListener('click',()=>{
+          preview.setAttribute('aria-busy','true');
+          v.play().catch(()=>{preview.hidden=true;preview.removeAttribute('aria-busy');v.removeAttribute('tabindex');});
+        });
+        v.addEventListener('playing',()=>{preview.hidden=true;preview.removeAttribute('aria-busy');v.removeAttribute('tabindex');});
+        v.src=item.src;frame.append(v,preview);fig.append(frame);
+      }
       else{const a=el('a');a.href=item.src;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','View photo: '+item.note);const img=el('img');img.src=item.src;img.alt=item.note;img.decoding='async';img.draggable=false;img.onload=()=>fit(img.naturalWidth,img.naturalHeight);a.append(img);fig.append(a)}
       const caption=rich('figcaption','',item.note);if(item.source){const a=el('a','tech-ref','Source ↗');a.href=item.source;a.target='_blank';a.rel='noopener';caption.append(a)}if(item.license){const a=el('a','tech-ref','CC BY 4.0');a.href=item.license;a.target='_blank';a.rel='noopener';caption.append(a)}fig.append(caption);slot.append(fig);grid.append(slot);
     });
@@ -438,7 +458,7 @@
   },{passive:false});
   stage.addEventListener('touchcancel',()=>{finger=null;if(!turning)resetCurl()});
   stage.addEventListener('dragstart',e=>{if(!e.target.closest('video'))e.preventDefault()});
-  stage.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true);
+  stage.addEventListener('click',e=>{if(swiped){swiped=false;if(!e.target.closest('.video-preview,video')){e.preventDefault();e.stopPropagation();}}},true);
   const labels={microgrid:'Solarpunk Lab',eco:'Campus Eco Charge',robot:'Plant Surgery Robot',future:'future.me',film:'film.me',minitv:'Mini TV',contest:'RC Gripper Robot',vex:'VEX Robotics'};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let auto=!reduced.matches,interactionUntil=0,hovered=false,drag=null,hadDrag=false,current=null,scrollFrame=0,shelfVisible=true;
