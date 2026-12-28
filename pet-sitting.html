@@ -93,18 +93,47 @@ body{position:relative}
 .contact-form{background:transparent;backdrop-filter:none;border-color:rgba(235,244,225,.28)}
 .contact-form input,.contact-form textarea{background:transparent}
 @media(prefers-reduced-motion:reduce){.pet-sprite.reacting picture{animation:none}}
+
+/* Small companions beside the logo, opening actions and each dog story. */
+.pet-header-brand{display:flex;align-items:center;gap:8px;flex:none}
+.pet-sprite.reading,.pet-perch.reading{--pet-size:46px}
+.pet-sprite.hero-friend,.pet-perch.hero-friend{--pet-size:clamp(54px,5vw,72px)}
+.pet-sprite.pattern-dog,.pet-perch.pattern-dog{--pet-size:clamp(76px,7vw,100px)}
+.pet-sprite.belly-dog,.pet-perch.belly-dog{--pet-size:clamp(76px,7vw,100px)}
+.pet-sprite.poppy-dog,.pet-perch.poppy-dog{--pet-size:clamp(76px,7vw,100px)}
+.pet-story-heading{gap:10px;align-items:center}
+.pet-story-heading h3{margin-bottom:0}
+.pet-sprite.pattern-dog.reacting picture{animation-name:pet-stretch}
+.pet-sprite.belly-dog.reacting picture{animation-name:pet-wiggle}
+.pet-sprite.poppy-dog.reacting picture{animation-name:pet-leap}
+.pet-sprite.hero-friend.reacting picture{animation-name:pet-wake}
+@media(max-width:590px){
+.pet-header-brand{gap:2px}
+.pet-sprite.reading,.pet-perch.reading{--pet-size:30px}
+.top nav{min-width:0;flex-wrap:wrap}
+.pet-sprite.hero-friend,.pet-perch.hero-friend{--pet-size:52px}
+.pet-sprite.pattern-dog,.pet-perch.pattern-dog,.pet-sprite.belly-dog,.pet-perch.belly-dog,.pet-sprite.poppy-dog,.pet-perch.poppy-dog{--pet-size:65px}
+}
+
+.pet-sprite.house,.pet-perch.house{--pet-size:clamp(135px,13vw,180px)}
+.pet-hero-perches{display:grid;grid-template-columns:max-content max-content;justify-content:center;align-items:center;gap:0 12px;min-height:0}
+.pet-hero-perches .dog{margin-top:36px}
+.pet-hero-perches .house{grid-column:1/-1;justify-self:center;margin-top:-12px}
+.pet-sprite.house.reacting picture{animation-name:pet-wiggle}
+@media(max-width:800px){.pet-sprite.house,.pet-perch.house{--pet-size:120px}.pet-hero-perches{gap:0 2px}}
+@media(max-width:590px){.pet-hero-perches{display:flex;flex-wrap:wrap;gap:4px;min-height:120px}.pet-sprite.cat,.pet-perch.cat{--pet-size:94px}.pet-sprite.dog,.pet-perch.dog{--pet-size:80px}.pet-sprite.house,.pet-perch.house{--pet-size:100px}.pet-hero-perches .house{margin-top:0}.pet-hero-perches .dog{margin-top:12px}}
 </style>
 </head>
 <body>
 <div class="pet-world" aria-hidden="true"><video id="pet-background" muted autoplay loop playsinline webkit-playsinline preload="auto" poster="forest-light-poster.jpg"></video></div><div class="pet-veil" aria-hidden="true"></div>
 <header class="top wrap">
-<a class="brand" href="index.html" aria-label="Ah-Pan engineering portfolio">ah-pan /</a>
+<div class="pet-header-brand"><a class="brand" href="index.html" aria-label="Ah-Pan engineering portfolio">ah-pan /</a><span class="pet-perch reading" data-pet="reading" aria-hidden="true"></span></div>
 <nav aria-label="Pet sitting navigation"><a href="#care">Care</a><a href="#friends">My little friends</a><a href="#inquire">Contact</a><a class="back" href="index.html">Portfolio ↗</a></nav>
 </header>
 <main>
 <section class="hero wrap">
-<div><p class="kicker">Pet sitting · Franklin &amp; Brentwood, Tennessee</p><h1>Pet sitting,<br><em>with care.</em></h1><p class="lead">Hi, I'm Ah-Pan. Thoughtful pet care, from daily walks and playtime to overnight companionship — keeping your little friend comfortable while you are away.</p><div class="actions"><a class="button" href="#inquire">Ask about pet care <span aria-hidden="true">↗</span></a><a class="button secondary" href="#friends">Meet the dogs</a></div></div>
-<div class="pet-hero-perches" aria-hidden="true"><span class="pet-perch cat" data-pet="cat" aria-hidden="true"></span><span class="pet-perch dog" data-pet="dog" aria-hidden="true"></span></div>
+<div><p class="kicker">Pet sitting · Franklin &amp; Brentwood, Tennessee</p><h1>Pet sitting,<br><em>with care.</em></h1><p class="lead">Hi, I'm Ah-Pan. Thoughtful pet care, from daily walks and playtime to overnight companionship — keeping your little friend comfortable while you are away.</p><div class="actions"><a class="button" href="#inquire">Ask about pet care <span aria-hidden="true">↗</span></a><a class="button secondary" href="#friends">Meet the dogs</a><span class="pet-perch hero-friend" data-pet="hero-friend" aria-hidden="true"></span></div></div>
+<div class="pet-hero-perches" aria-hidden="true"><span class="pet-perch cat" data-pet="cat" aria-hidden="true"></span><span class="pet-perch dog" data-pet="dog" aria-hidden="true"></span><span class="pet-perch house" data-pet="house" aria-hidden="true"></span></div>
 </section>
 <section class="service-band" id="care"><div class="wrap"><div class="pet-heading"><h2>Care that feels like home.</h2><span class="pet-perch sleepy" data-pet="sleepy" aria-hidden="true"></span></div><div class="services">
 <div class="service"><strong>Daily walks</strong><p>Morning and evening strolls, with breaks to sniff and explore.</p></div>
@@ -114,15 +143,15 @@ body{position:relative}
 </div></div></section>
 <section class="stories wrap" id="friends"><div class="pet-heading"><h2>My little friends.</h2><span class="pet-perch running" data-pet="running" aria-hidden="true"></span></div><p class="section-intro">Every dog has a different story and personality. These are a few of the sweet souls I've had the chance to spend time with.</p>
 <article class="story">
-<div class="story-copy"><p class="meta">December 2025 · Franklin, Tennessee</p><h3>Pattern</h3><p class="ages">About 10 years old · the gentle old lady</p><p>Pattern had the sweetest, calmest personality. She loved her naps, but she was always happy to head outside, walk around the pond and explore the neighborhood with me.</p><p>Our mornings and evenings were for walks. In between, we spent time in the backyard, running around with her favorite toy, or just enjoying a quiet moment together.</p><ul class="routine"><li>Morning &amp; evening walks</li><li>Backyard play</li><li>Senior dog companionship</li></ul></div>
+<div class="story-copy"><p class="meta">December 2025 · Franklin, Tennessee</p><div class="pet-heading pet-story-heading"><h3>Pattern</h3><span class="pet-perch pattern-dog" data-pet="pattern-dog" aria-hidden="true"></span></div><p class="ages">About 10 years old · the gentle old lady</p><p>Pattern had the sweetest, calmest personality. She loved her naps, but she was always happy to head outside, walk around the pond and explore the neighborhood with me.</p><p>Our mornings and evenings were for walks. In between, we spent time in the backyard, running around with her favorite toy, or just enjoying a quiet moment together.</p><ul class="routine"><li>Morning &amp; evening walks</li><li>Backyard play</li><li>Senior dog companionship</li></ul></div>
 <div class="story-photos"><figure class="snapshot"><img src="assets/pets/pattern-img_2863.jpg" alt="Pattern looking out over a pond during a walk" loading="lazy"><figcaption>A little pause by the pond.</figcaption></figure><div class="stack"><figure class="snapshot"><img src="assets/pets/pattern-img_2848.jpg" alt="Pattern exploring the pondside on a leash" loading="lazy"><figcaption>Our walking route.</figcaption></figure><figure class="snapshot"><img src="assets/pets/pattern-img_2864.jpg" alt="Pattern sitting beside Ah-Pan outside" loading="lazy"><figcaption>Taking our time.</figcaption></figure></div></div>
 </article>
 <article class="story">
-<div class="story-copy"><p class="meta">December 2026 · Franklin, Tennessee</p><h3>Belly &amp; Baxter</h3><p class="ages">Belly, about 3 · Baxter, about 6</p><p>Both are rescue dogs who have found a loving home. Baxter is protective and always alert, while Belly is affectionate and likes having someone nearby. They were both so sweet and loved staying close.</p><p>I spent much of my time with them at home. At night, Belly slept in her own bed in the same room, where she could feel safe and comfortable. I enjoyed those quiet evenings with them.</p><ul class="routine"><li>In-home companionship</li><li>Overnight care</li><li>Familiar routines</li></ul></div>
+<div class="story-copy"><p class="meta">December 2026 · Franklin, Tennessee</p><div class="pet-heading pet-story-heading"><h3>Belly &amp; Baxter</h3><span class="pet-perch belly-dog" data-pet="belly-dog" aria-hidden="true"></span></div><p class="ages">Belly, about 3 · Baxter, about 6</p><p>Both are rescue dogs who have found a loving home. Baxter is protective and always alert, while Belly is affectionate and likes having someone nearby. They were both so sweet and loved staying close.</p><p>I spent much of my time with them at home. At night, Belly slept in her own bed in the same room, where she could feel safe and comfortable. I enjoyed those quiet evenings with them.</p><ul class="routine"><li>In-home companionship</li><li>Overnight care</li><li>Familiar routines</li></ul></div>
 <div class="story-photos"><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8826.jpg" alt="One of the rescue dogs nuzzling Ah-Pan" loading="lazy"><figcaption>Never far away.</figcaption></figure><div class="stack"><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8824.jpg" alt="Rescue dog resting on a green blanket" loading="lazy"><figcaption>Peaceful nap time.</figcaption></figure><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8825.jpg" alt="Ah-Pan spending time with a rescue dog" loading="lazy"><figcaption>Sweet company.</figcaption></figure></div></div>
 </article>
 <article class="story">
-<div class="story-copy"><p class="meta">December 2026 · Brentwood, Tennessee</p><div class="pet-heading pet-story-heading"><h3>Poppy &amp; Rose</h3><span class="pet-perch reading" data-pet="reading" aria-hidden="true"></span></div><p class="ages">Poppy, about 1 · Rose, about 3</p><p>Poppy is full of energy, always ready to play, and definitely has a lot to say! Rose is like her protective big sister — she likes to keep an eye on things and doesn't want to miss out on any attention.</p><p>They love going outside whenever they hear something. We kept busy with walks and backyard games, regular outdoor potty breaks, and settling down together at bedtime. These two always made me smile.</p><ul class="routine"><li>Active playtime</li><li>Regular outdoor breaks</li><li>Bedtime routine</li></ul></div>
+<div class="story-copy"><p class="meta">December 2026 · Brentwood, Tennessee</p><div class="pet-heading pet-story-heading"><h3>Poppy &amp; Rose</h3><span class="pet-perch poppy-dog" data-pet="poppy-dog" aria-hidden="true"></span></div><p class="ages">Poppy, about 1 · Rose, about 3</p><p>Poppy is full of energy, always ready to play, and definitely has a lot to say! Rose is like her protective big sister — she likes to keep an eye on things and doesn't want to miss out on any attention.</p><p>They love going outside whenever they hear something. We kept busy with walks and backyard games, regular outdoor potty breaks, and settling down together at bedtime. These two always made me smile.</p><ul class="routine"><li>Active playtime</li><li>Regular outdoor breaks</li><li>Bedtime routine</li></ul></div>
 <div class="story-photos"><figure class="snapshot"><img src="assets/pets/poppy-rose-img_9106.jpg" alt="One of the two fluffy dogs looking out from the couch" loading="lazy"><figcaption>Always observing.</figcaption></figure><div class="stack"><figure class="snapshot wide-photo"><img src="assets/pets/poppy-rose-img_9113.jpg" alt="Poppy and Rose playing together in the backyard" loading="lazy"><figcaption>Backyard adventures.</figcaption></figure><figure class="snapshot wide-photo"><img src="assets/pets/poppy-rose-img_9147.jpg" alt="Poppy and Rose resting on the couch" loading="lazy"><figcaption>Finally, a little rest.</figcaption></figure></div></div>
 </article>
 </section>
@@ -139,6 +168,11 @@ body{position:relative}
 <button type="button" class="pet-sprite running" aria-label="Pet the running puppy; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/running-pup-still.png"><img src="assets/pets/running-pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
 <button type="button" class="pet-sprite reading" aria-label="Pet the reading cat; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/reading-cat-still.png"><img src="assets/pets/reading-cat-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
 <button type="button" class="pet-sprite napping" aria-label="Pet the napping dog; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/napping-pup-still.png"><img src="assets/pets/napping-pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite pattern-dog" aria-label="Pet the snoozing dog by Pattern; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/napping-pup-still.png"><img src="assets/pets/napping-pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite belly-dog" aria-label="Pet the happy dog by Belly and Baxter; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/pup-still.png"><img src="assets/pets/pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite poppy-dog" aria-label="Pet the playful dog by Poppy and Rose; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/running-pup-still.png"><img src="assets/pets/running-pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite hero-friend" aria-label="Pet the little sleepy cat; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/sleepy-cat-still.png"><img src="assets/pets/sleepy-cat-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite house" aria-label="Pet the puppy in the doghouse; drag or use arrow keys to move"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/pet-house-still.png"><img src="assets/pets/pet-house-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
 </div>
 <audio id="pet-music" src="assets/portfolio-music.webm" autoplay loop preload="metadata"></audio>
 <button id="motion-retry" class="motion-retry" type="button" hidden>Play background</button>
