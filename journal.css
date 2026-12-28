@@ -385,3 +385,23 @@ figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
 #work .project-filters{gap:10px 22px;flex-wrap:wrap}
 #work .project-filters button{font-size:clamp(14px,1.23vw,17px);line-height:1.35;min-height:36px;padding:7px 0}
 @media(max-width:740px){#work .project-filters{gap:5px 15px}#work .project-filters button{font-size:14px;min-height:40px}}
+
+/* A centered, calm introduction with a small timeline beneath each jacket title. */
+#work.chapter{padding-top:clamp(26px,4.5vh,48px)}
+#work .section-head{flex-direction:column;align-items:center;text-align:center;gap:9px;margin-bottom:20px}
+#work .section-head .project-intro{max-width:680px;font-size:clamp(15px,1.3vw,18px);line-height:1.5;text-align:center;margin:0;color:#e3eadc;text-shadow:0 2px 7px #112319}
+#work .project-filters{justify-content:center;margin-bottom:8px}
+#work .book-library{margin-top:0}
+#work .book-library .book-shelf{padding-top:100px}
+#work .book-shelf .book-motion-title{bottom:calc(100% + 9px);display:flex;flex-direction:column;align-items:center;gap:5px}
+#work .book-shelf .book-motion-title .book-title-text{display:block}
+#work .book-shelf .book-motion-title .book-project-date{display:block;font:500 clamp(12px,1.15vw,15px)/1.25 var(--sans,system-ui);letter-spacing:.015em;color:#dce7d4;white-space:nowrap;text-shadow:0 2px 7px #071810}
+@media(max-width:740px){#work .section-head{gap:7px;margin-bottom:14px}#work .project-filters{margin-bottom:4px}#work .book-library .book-shelf{padding-top:90px}}
+@media(max-width:570px){#work .book-shelf .book-motion-title{gap:4px;bottom:calc(100% + 8px)}#work .book-shelf .book-motion-title .book-project-date{font-size:12px}}
+
+/* Discipline filters: a single horizontal row on every device. */
+#work .project-filters{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:clamp(10px,1.2vw,19px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+#work .project-filters::-webkit-scrollbar{display:none}
+#work .project-filters button{flex:0 0 auto;white-space:nowrap;font-size:clamp(13px,1.02vw,15px);min-height:36px;padding:6px 0}
+@media(max-width:1000px){#work .project-filters{gap:12px}#work .project-filters button{font-size:12px;min-height:40px}}
+@media(max-width:600px){#work .project-filters{justify-content:flex-start;gap:12px;padding:0 2px}#work .project-filters button{font-size:11px;min-height:40px}}

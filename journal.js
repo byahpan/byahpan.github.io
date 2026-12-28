@@ -469,7 +469,14 @@
   function decorate(){
     shelf.querySelectorAll('.book-cover').forEach(book=>{
       const key=book.dataset.project;
-      const badge=el('span','book-motion-title',labels[key]||projects[key].title);badge.setAttribute('aria-hidden','true');book.prepend(badge);
+      const badge=el('span','book-motion-title');
+      badge.setAttribute('aria-hidden','true');
+      badge.append(el('span','book-title-text',labels[key]||projects[key].title));
+      if(book.dataset.projectDate){
+        badge.append(el('span','book-project-date',book.dataset.projectDate));
+        book.setAttribute('aria-label',(book.getAttribute('aria-label')||labels[key])+', '+book.dataset.projectDate);
+      }
+      book.prepend(badge);
       const head=book.querySelector('h3'),kind=book.querySelector('.cover-kind'),sub=book.querySelector('.cover-subtitle');
       if(head&&kind){kind.after(head);if(sub)head.after(sub);head.hidden=true;book.classList.add('title-outside');}
       const photos=book.querySelector('.cover-photos'),lines=book.querySelector('.cover-lines');
