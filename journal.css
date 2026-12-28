@@ -1,6 +1,6 @@
 /* Project library — separate, bound field books and a horizontal reader. */
-#work .section-head h2{font-family:"Bodoni Moda",Georgia,serif;letter-spacing:-.055em}
-#work .section-head h2 em{font:400 1.02em/1 "Pinyon Script","Caveat",cursive;color:#e4efc6;letter-spacing:0}
+#work .section-head h2{font-family:var(--display,Georgia,serif);font-weight:500;letter-spacing:-.04em}
+#work .section-head h2 em{font:500 1.06em/1 "Caveat","Segoe Print",cursive;color:#e4efc6;letter-spacing:-.035em}
 .book-library{margin:20px 0 55px}
 .library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 6px}
 .library-toolbar p{font:500 19px/1.2 "Caveat","Segoe Print",cursive;color:#e2eacb;margin:0}
@@ -380,3 +380,8 @@ figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
 .video-preview:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 .video-preview[aria-busy=true] .video-preview-play{opacity:.65}
 .paper-turn-sheet .video-preview{pointer-events:none}
+
+/* Larger discipline labels, with comfortable touch targets on smaller screens. */
+#work .project-filters{gap:10px 22px;flex-wrap:wrap}
+#work .project-filters button{font-size:clamp(14px,1.23vw,17px);line-height:1.35;min-height:36px;padding:7px 0}
+@media(max-width:740px){#work .project-filters{gap:5px 15px}#work .project-filters button{font-size:14px;min-height:40px}}
