@@ -52,6 +52,17 @@ h1 em,h2 em{color:#e4efc6}.hero .lead{max-width:520px;color:#f1f3e7;font-size:cl
 @media(max-width:800px){.hero{gap:30px;min-height:unset;padding:55px 0 70px}.hero-photo{max-width:330px}.top nav{gap:12px;padding:8px 10px}.pet-veil{background:linear-gradient(90deg,#0b1d13b0,#142c1d80),linear-gradient(0deg,#08241777,transparent 65%)}}
 @media(max-width:590px){.top{align-items:center;gap:10px;padding:18px 0}.brand{font-size:27px;white-space:nowrap}.top nav{gap:9px;font-size:11px;border-radius:26px;padding:7px 10px}.top nav a{white-space:nowrap}.top nav .back{display:none}.hero{grid-template-columns:1fr;gap:28px;padding:46px 0 55px}.hero h1{font-size:clamp(57px,15vw,79px);margin-bottom:20px}.hero .lead{font-size:16px}.hero-photo{width:82%;max-width:310px}.hero-photo img{aspect-ratio:4/4.1}.stories{padding:58px 0}.music-player{bottom:12px;left:12px;width:42px;height:42px}.motion-retry{bottom:12px;left:62px}}
 @media(prefers-reduced-motion:reduce){.pet-world video{display:none}body.motion-override .pet-world video:not(.failed){display:block}}
+/* A small interactive illustration space instead of the oversized hero portrait. */
+.hero{grid-template-columns:1.14fr .86fr;gap:44px;min-height:calc(100svh - 100px)}
+.pet-playground{position:relative;width:100%;height:clamp(300px,35vw,430px);align-self:center;isolation:isolate;overflow:hidden}
+.pet-sprite{position:absolute;left:var(--pet-x);top:var(--pet-y);width:clamp(145px,19vw,230px);aspect-ratio:1;border:0;padding:0;background:transparent;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:1}
+.pet-sprite:active,.pet-sprite.dragging{cursor:grabbing;z-index:3}
+.pet-sprite picture,.pet-sprite img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.pet-sprite:focus-visible{outline:2px dashed #e4efc6;outline-offset:-12px;border-radius:22px}
+.pet-sprite.cat{--pet-x:1%;--pet-y:1%}.pet-sprite.dog{--pet-x:46%;--pet-y:32%}
+.pet-playground-note{position:absolute;bottom:3px;right:12px;color:#e4efc6;font:500 20px/1.2 var(--hand);pointer-events:none;margin:0}
+@media(max-width:800px){.hero{gap:25px}.pet-playground{height:310px}.pet-sprite{width:clamp(140px,23vw,180px)}}
+@media(max-width:590px){.hero{grid-template-columns:1fr;gap:20px;padding:46px 0 35px;min-height:unset}.hero h1{font-size:clamp(57px,15vw,79px)}.pet-playground{height:220px;max-width:380px;justify-self:center}.pet-sprite{width:clamp(135px,43vw,166px)}.pet-sprite.cat{--pet-x:4%;--pet-y:0%}.pet-sprite.dog{--pet-x:48%;--pet-y:18%}.pet-playground-note{font-size:17px;right:5px}}
 </style>
 </head>
 <body>
@@ -63,7 +74,11 @@ h1 em,h2 em{color:#e4efc6}.hero .lead{max-width:520px;color:#f1f3e7;font-size:cl
 <main>
 <section class="hero wrap">
 <div><p class="kicker">Pet sitting · Franklin &amp; Brentwood, Tennessee</p><h1>Pet sitting,<br><em>with care.</em></h1><p class="lead">Hi, I'm Ah-Pan. Thoughtful pet care, from daily walks and playtime to overnight companionship — keeping your little friend comfortable while you are away.</p><div class="actions"><a class="button" href="#inquire">Ask about pet care <span aria-hidden="true">↗</span></a><a class="button secondary" href="#friends">Meet the dogs</a></div></div>
-<figure class="hero-photo"><img src="assets/pets/belly-baxter-img_8825.jpg" alt="Ah-Pan smiling with one of the rescue dogs" width="1050" height="1400" fetchpriority="high"><figcaption>Ah-Pan &amp; a little friend.</figcaption></figure>
+<div class="pet-playground" id="pet-playground" aria-label="Draggable pet illustrations">
+<button type="button" class="pet-sprite cat" aria-label="Move the cat illustration; drag or use arrow keys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/meow-still.png"><img src="assets/pets/meow-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<button type="button" class="pet-sprite dog" aria-label="Move the dog illustration; drag or use arrow keys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pets/pup-still.png"><img src="assets/pets/pup-animation.gif" alt="" width="440" height="440" draggable="false"></picture></button>
+<p class="pet-playground-note" aria-hidden="true">you can move us around!</p>
+</div>
 </section>
 <section class="service-band" id="care"><div class="wrap"><h2>Care that feels like home.</h2><div class="services">
 <div class="service"><strong>Daily walks</strong><p>Morning and evening strolls, with breaks to sniff and explore.</p></div>
@@ -78,7 +93,7 @@ h1 em,h2 em{color:#e4efc6}.hero .lead{max-width:520px;color:#f1f3e7;font-size:cl
 </article>
 <article class="story">
 <div class="story-copy"><p class="meta">December 2026 · Franklin, Tennessee</p><h3>Belly &amp; Baxter</h3><p class="ages">Belly, about 3 · Baxter, about 6</p><p>Both are rescue dogs who have found a loving home. Baxter is protective and always alert, while Belly is affectionate and likes having someone nearby. They were both so sweet and loved staying close.</p><p>I spent much of my time with them at home. At night, Belly slept in her own bed in the same room, where she could feel safe and comfortable. I enjoyed those quiet evenings with them.</p><ul class="routine"><li>In-home companionship</li><li>Overnight care</li><li>Familiar routines</li></ul></div>
-<div class="story-photos"><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8826.jpg" alt="One of the rescue dogs nuzzling Ah-Pan" loading="lazy"><figcaption>Never far away.</figcaption></figure><div class="stack"><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8824.jpg" alt="Rescue dog resting on a green blanket" loading="lazy"><figcaption>Peaceful nap time.</figcaption></figure></div></div>
+<div class="story-photos"><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8826.jpg" alt="One of the rescue dogs nuzzling Ah-Pan" loading="lazy"><figcaption>Never far away.</figcaption></figure><div class="stack"><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8824.jpg" alt="Rescue dog resting on a green blanket" loading="lazy"><figcaption>Peaceful nap time.</figcaption></figure><figure class="snapshot"><img src="assets/pets/belly-baxter-img_8825.jpg" alt="Ah-Pan spending time with a rescue dog" loading="lazy"><figcaption>Sweet company.</figcaption></figure></div></div>
 </article>
 <article class="story">
 <div class="story-copy"><p class="meta">December 2026 · Brentwood, Tennessee</p><h3>Poppy &amp; Rose</h3><p class="ages">Poppy, about 1 · Rose, about 3</p><p>Poppy is full of energy, always ready to play, and definitely has a lot to say! Rose is like her protective big sister — she likes to keep an eye on things and doesn't want to miss out on any attention.</p><p>They love going outside whenever they hear something. We kept busy with walks and backyard games, regular outdoor potty breaks, and settling down together at bedtime. These two always made me smile.</p><ul class="routine"><li>Active playtime</li><li>Regular outdoor breaks</li><li>Bedtime routine</li></ul></div>
@@ -118,6 +133,36 @@ window.addEventListener('pageshow',()=>{attemptMotion();playMusic();if(video.pau
 motionRetry.addEventListener('click',()=>{motionOverride=true;paused=false;document.body.classList.add('motion-override');video.classList.remove('failed');if(video.error)video.load();else setSource();attemptMotion();showMotionRetry();});
 motionPreference.addEventListener?.('change',e=>{paused=e.matches&&!motionOverride;if(paused){video.pause();showMotionRetry();}else{setSource();attemptMotion();}});
 if(!paused){setSource();attemptMotion();}showMotionRetry();
+const playground=document.getElementById('pet-playground');
+const sprites=[...playground.querySelectorAll('.pet-sprite')];
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function placePet(pet,x,y){
+  pet.style.left=clamp(x,0,Math.max(0,playground.clientWidth-pet.offsetWidth))+'px';
+  pet.style.top=clamp(y,0,Math.max(0,playground.clientHeight-pet.offsetHeight))+'px';
+}
+sprites.forEach(pet=>{
+  let active=null;
+  pet.addEventListener('pointerdown',e=>{
+    if(e.button!==0||active)return;
+    const frame=playground.getBoundingClientRect(),position=pet.getBoundingClientRect();
+    active={id:e.pointerId,dx:e.clientX-position.left,dy:e.clientY-position.top};
+    pet.setPointerCapture(e.pointerId);pet.classList.add('dragging');
+    placePet(pet,position.left-frame.left,position.top-frame.top);
+  });
+  pet.addEventListener('pointermove',e=>{
+    if(!active||active.id!==e.pointerId)return;
+    const frame=playground.getBoundingClientRect();
+    placePet(pet,e.clientX-frame.left-active.dx,e.clientY-frame.top-active.dy);
+  });
+  const release=e=>{if(active?.id!==e.pointerId)return;active=null;pet.classList.remove('dragging');if(pet.hasPointerCapture(e.pointerId))pet.releasePointerCapture(e.pointerId);};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>pet.addEventListener(type,release));
+  pet.addEventListener('keydown',e=>{
+    const steps={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]};
+    if(e.key==='Home'){e.preventDefault();pet.style.left='';pet.style.top='';return;}
+    if(!steps[e.key])return;e.preventDefault();const [dx,dy]=steps[e.key];placePet(pet,pet.offsetLeft+dx,pet.offsetTop+dy);
+  });
+});
+if('ResizeObserver' in window)new ResizeObserver(()=>sprites.forEach(pet=>{if(pet.style.left)placePet(pet,pet.offsetLeft,pet.offsetTop);})).observe(playground);
 document.getElementById('inquiry-form').addEventListener('submit',e=>{
 e.preventDefault();const data=new FormData(e.currentTarget);
 const body='Hi Ah-Pan,\n\nI would like to ask about pet care.\n\nLocation: '+data.get('place')+'\nDates: '+data.get('dates')+'\nAbout my pet(s): '+data.get('pets')+'\n\nThank you!';
