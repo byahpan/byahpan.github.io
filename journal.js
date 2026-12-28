@@ -60,17 +60,29 @@
   const dialog=document.getElementById('project-dialog'),stage=document.getElementById('reader-stage'),spread=document.getElementById('reader-spread'),pageLabel=document.getElementById('reader-page'),prev=document.getElementById('reader-prev'),next=document.getElementById('reader-next'),title=document.getElementById('reader-title');
 
   // Short UI ticks and a separate page-flip effect, unlocked by user interaction.
-  let audioCtx;
+  let audioCtx,pendingEffect=null,pendingEffectAt=0;
   function unlockAudio(){
     try{
       const Audio=window.AudioContext||window.webkitAudioContext;
       if(!Audio)return;
       audioCtx ||= new Audio();
-      if(audioCtx.state==='suspended')return audioCtx.resume().catch(()=>{});
+      const flush=()=>{
+        if(audioCtx.state!=='running'||!pendingEffect)return;
+        const effect=pendingEffect,age=performance.now()-pendingEffectAt;
+        pendingEffect=null;
+        if(age<800)effect();
+      };
+      if(audioCtx.state==='running'){flush();return;}
+      if(audioCtx.state!=='closed')audioCtx.resume().then(flush).catch(()=>{});
     }catch(e){}
   }
-  document.addEventListener('pointerdown',unlockAudio,{passive:true});
-  document.addEventListener('keydown',unlockAudio);
+  function playEffect(effect){
+    if(audioCtx?.state==='running'){effect();return;}
+    pendingEffect=effect;pendingEffectAt=performance.now();unlockAudio();
+  }
+  // Safari may unlock audio on the release rather than the start of a touch.
+  ['pointerdown','pointerup','touchend','keydown','click'].forEach(type=>
+    document.addEventListener(type,unlockAudio,{capture:true,passive:true}));
   function noiseBurst(t,duration,volume,band,shape){
     const buffer=audioCtx.createBuffer(1,Math.round(audioCtx.sampleRate*duration),audioCtx.sampleRate);
     const data=buffer.getChannelData(0);
@@ -88,7 +100,8 @@
     source.start(t);source.stop(t+duration);
   }
   function paperSound(kind){
-    if(kind!=='page'||!audioCtx||audioCtx.state!=='running')return;
+    if(kind!=='page')return;
+    if(audioCtx?.state!=='running'){playEffect(()=>paperSound(kind));return;}
     const t=audioCtx.currentTime;
     // A soft lift, fluttering paper sweep, then the sheet settling.
     noiseBurst(t,.16,.065,1250,x=>.65+.35*Math.sin(x*19)**2);
@@ -106,8 +119,8 @@
   function shelfTick(){
     if(!audioCtx||audioCtx.state!=='running')return;
     const t=audioCtx.currentTime;
-    noiseBurst(t,.024,.045,1450);
-    noiseBurst(t,.012,.021,3200);
+    noiseBurst(t,.032,.09,1450);
+    noiseBurst(t,.018,.04,3200);
   }
   const interactive='a[href], button:not(:disabled), summary, [role="button"], [role="link"]';
   const hit=e=>e.target instanceof Element?e.target.closest(interactive):null;
@@ -115,8 +128,7 @@
   const videoPlaying=()=>[...dialog.querySelectorAll('video')].some(v=>!v.paused&&!v.ended);
   document.addEventListener('click',e=>{
     if(!e.isTrusted||e.defaultPrevented||!eligible(hit(e))||videoPlaying())return;
-    if(audioCtx?.state==='running')clickSound();
-    else {const ready=unlockAudio();if(ready)ready.then(clickSound);}
+    playEffect(clickSound);
   });
   const narrow=matchMedia('(max-width: 740px), (max-height: 470px)');
   const step=()=>narrow.matches?1:2;
@@ -469,27 +481,36 @@
     let closest=null,best=Infinity;
     list.forEach(book=>{const delta=book.offsetLeft+book.offsetWidth/2-center;const abs=Math.abs(delta);if(abs<best){best=abs;closest=book;}
       const distance=Math.min(1,abs/(book.offsetWidth+42));book.style.setProperty('--book-tilt',Math.max(-8,Math.min(8,delta/75))+'deg');book.style.setProperty('--book-scale',String(1.04-distance*.22));book.style.setProperty('--title-opacity',String(1-distance*.36));book.style.setProperty('--book-drop',distance*21+'px');});
-    if(current&&closest&&current.dataset.project!==closest.dataset.project&&performance.now()<manualSlideUntil&&performance.now()-lastShelfTick>65&&!dialog.open){shelfTick();lastShelfTick=performance.now();}current=closest;list.forEach(book=>book.classList.toggle('is-current',book===closest));
+    if(current&&closest&&current.dataset.project!==closest.dataset.project&&performance.now()<manualSlideUntil&&!dialog.open){playShelfTick();}current=closest;list.forEach(book=>book.classList.toggle('is-current',book===closest));
 
   }
   function centerBook(book,smooth=true){
     if(!book)return;
     shelf.scrollTo({left:centerOffset(book),behavior:smooth&&!reduced.matches?'smooth':'instant'});
   }
-  function slide(d,manual=false){normalizeLoop();const list=coverBooks();if(visibleOriginals().length<2)return;const i=list.indexOf(current);const target=list[i+d];if(!target)return;if(manual)markShelfSlide();else manualSlideUntil=0;centerBook(target);}
+  function slide(d,manual=false){normalizeLoop();const list=coverBooks();if(visibleOriginals().length<2)return;const i=list.indexOf(current);const target=list[i+d];if(!target)return;if(manual)markShelfSlide(true);else manualSlideUntil=0;centerBook(target);}
   const bump=()=>{interactionUntil=Date.now()+3500};
-  const markShelfSlide=()=>{manualSlideUntil=performance.now()+1400;bump();};
-  function settleShelf(){updateShelf();manualSlideUntil=0;normalizeLoop();}
+  function playShelfTick(){
+    const now=performance.now();
+    if(dialog.open||now-lastShelfTick<95)return;
+    lastShelfTick=now;playEffect(shelfTick);
+  }
+  const markShelfSlide=(newGesture=false)=>{
+    const now=performance.now();
+    if(newGesture||now>=manualSlideUntil)playShelfTick();
+    manualSlideUntil=now+1800;bump();
+  };
+  function settleShelf(){updateShelf();if(!drag&&!touchingShelf)manualSlideUntil=0;normalizeLoop();}
 
   shelf.addEventListener('scroll',()=>{if(!scrollFrame){scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;updateShelf()})}clearTimeout(settleTimer);settleTimer=setTimeout(settleShelf,170)},{passive:true});
   function resizeShelf(){manualSlideUntil=0;const originals=visibleOriginals(),first=originals[0];if(!first)return;const selected=originals.find(book=>book.dataset.project===current?.dataset.project)||first;shelf.style.setProperty('--shelf-pad',originals.length>1?'7px':Math.max(7,(shelf.clientWidth-first.offsetWidth)/2)+'px');centerBook(selected,false);updateShelf();}
   window.addEventListener('resize',resizeShelf);rebuildLoop();requestAnimationFrame(resizeShelf);
   shelf.addEventListener('mouseenter',()=>hovered=true);shelf.addEventListener('mouseleave',()=>{hovered=false;bump()});
-  shelf.addEventListener('touchstart',e=>{touchingShelf=true;bump();const f=e.touches[0];shelfFinger=f?{x:f.clientX,y:f.clientY}:null;},{passive:true});shelf.addEventListener('touchmove',e=>{const f=e.touches[0];if(!shelfFinger||!f)return;const dx=f.clientX-shelfFinger.x,dy=f.clientY-shelfFinger.y;if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy))markShelfSlide();},{passive:true});shelf.addEventListener('touchend',()=>{touchingShelf=false;shelfFinger=null;clearTimeout(settleTimer);settleTimer=setTimeout(settleShelf,170)},{passive:true});shelf.addEventListener('touchcancel',()=>{touchingShelf=false;shelfFinger=null;manualSlideUntil=0;normalizeLoop()},{passive:true});shelf.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>4){markShelfSlide();}},{passive:true});shelf.addEventListener('focusin',bump);
+  shelf.addEventListener('touchstart',e=>{touchingShelf=true;bump();const f=e.touches[0];shelfFinger=f?{x:f.clientX,y:f.clientY,sliding:false}:null;},{passive:true});shelf.addEventListener('touchmove',e=>{const f=e.touches[0];if(!shelfFinger||!f)return;const dx=f.clientX-shelfFinger.x,dy=f.clientY-shelfFinger.y;if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){markShelfSlide(!shelfFinger.sliding);shelfFinger.sliding=true;}},{passive:true});shelf.addEventListener('touchend',()=>{touchingShelf=false;shelfFinger=null;clearTimeout(settleTimer);settleTimer=setTimeout(settleShelf,170)},{passive:true});shelf.addEventListener('touchcancel',()=>{touchingShelf=false;shelfFinger=null;clearTimeout(settleTimer);settleTimer=setTimeout(settleShelf,170)},{passive:true});shelf.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>1){markShelfSlide();}else if(e.shiftKey&&Math.abs(e.deltaY)>1){e.preventDefault();markShelfSlide();shelf.scrollBy({left:e.deltaY*(e.deltaMode===1?16:1),behavior:'instant'});}},{passive:false});shelf.addEventListener('focusin',bump);
   shelf.addEventListener('keydown',e=>{if(e.target!==shelf&&!e.target.classList.contains('book-cover'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();bump();slide(e.key==='ArrowLeft'?-1:1,true)}});
   document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{current=null;manualSlideUntil=0;bump();rebuildLoop();requestAnimationFrame(resizeShelf)}));
   shelf.addEventListener('pointerdown',e=>{bump();if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,y:e.clientY,left:shelf.scrollLeft};hadDrag=false});
-  shelf.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-drag.y)*1.3){hadDrag=true;markShelfSlide();shelf.setPointerCapture(e.pointerId);shelf.style.scrollSnapType='none';shelf.scrollLeft=drag.left-dx;e.preventDefault()}});
+  shelf.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-drag.y)*1.3){markShelfSlide(!hadDrag);hadDrag=true;shelf.setPointerCapture(e.pointerId);shelf.style.scrollSnapType='none';shelf.scrollLeft=drag.left-dx;e.preventDefault()}});
   const endDrag=()=>{drag=null;shelf.style.scrollSnapType='';bump();};
   shelf.addEventListener('pointerup',endDrag);shelf.addEventListener('pointercancel',endDrag);shelf.addEventListener('lostpointercapture',endDrag);
   shelf.addEventListener('click',e=>{if(hadDrag){e.preventDefault();e.stopPropagation();hadDrag=false}},true);
