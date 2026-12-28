@@ -1,0 +1,370 @@
+/* Project library — separate, bound field books and a horizontal reader. */
+#work .section-head h2{font-family:"Bodoni Moda",Georgia,serif;letter-spacing:-.055em}
+#work .section-head h2 em{font:400 1.02em/1 "Pinyon Script","Caveat",cursive;color:#e4efc6;letter-spacing:0}
+.book-library{margin:20px 0 55px}
+.library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 6px}
+.library-toolbar p{font:500 19px/1.2 "Caveat","Segoe Print",cursive;color:#e2eacb;margin:0}
+.shelf-nav,.reader-controls{display:flex;align-items:center;gap:12px}
+.shelf-nav button,.reader-controls button{width:42px;height:42px;border-radius:50%;border:1px solid #c7d4b45e;color:#f5f1e2;background:#172c22bf;font-size:20px;display:grid;place-items:center;cursor:pointer}
+.shelf-nav button:disabled,.reader-controls button:disabled{opacity:.3;cursor:default}
+#work .book-library .book-shelf{display:flex;align-items:stretch;gap:clamp(14px,2vw,26px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:4px;padding:18px 7px 25px;scrollbar-width:thin;scrollbar-color:#a6b397 #183328;overscroll-behavior-inline:contain;touch-action:pan-x;grid-template-columns:none}
+#work .book-shelf .book-cover{--cover:#e4dbc3;--cover-ink:#26382c;--cover-note:#526340;flex:0 0 clamp(220px,26vw,310px);width:clamp(220px,26vw,310px);aspect-ratio:3/4;min-width:0;max-width:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:21px 21px 18px 28px;scroll-snap-align:start;border:0;border-radius:4px 9px 9px 4px;overflow:hidden;background:linear-gradient(90deg,#0003 0px,#fff2 6px,transparent 12px),var(--cover);box-shadow:4px 4px 0 #e7ddc6,7px 7px 0 #c3b99f,12px 12px 18px #0b1913aa;color:var(--cover-ink);cursor:pointer;transition:transform .25s,box-shadow .25s}
+#work .book-shelf .book-cover:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:4px 4px 0 #e7ddc6,7px 7px 0 #c3b99f,12px 18px 25px #0b1913aa}
+#work .book-shelf .book-cover:focus-visible{outline:3px solid #e3efc7;outline-offset:4px}
+#work .book-shelf .book-cover:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:1px;background:#0003;pointer-events:none}
+#work .book-shelf .book-cover[data-project="microgrid"]{--cover:#284c3d;--cover-ink:#f3f0dc;--cover-note:#d6e5b9}
+#work .book-shelf .book-cover[data-project="robot"]{--cover:#ded1b0;--cover-ink:#2d392d;--cover-note:#526044}
+#work .book-shelf .book-cover[data-project="future"]{--cover:#a8b8a0;--cover-ink:#26382c;--cover-note:#344637}
+#work .book-shelf .book-cover[data-project="film"]{--cover:#382c2a;--cover-ink:#f6e7d3;--cover-note:#dbba9f}
+#work .book-shelf .book-cover[data-project="minitv"]{--cover:#bd8660;--cover-ink:#2b271f;--cover-note:#402d20}
+#work .book-shelf .book-cover[data-project="vex"]{--cover:#425b50;--cover-ink:#f6f1dd;--cover-note:#d3e4c1}
+#work .book-shelf .cover-kind{font:600 clamp(13px,1.4vw,16px)/1.1 "Caveat","Segoe Print",cursive;color:var(--cover-note);display:block;min-height:30px}
+#work .book-shelf .cover-photos{width:100%;height:44%;min-height:100px;position:relative;margin:7px 0 12px}
+#work .book-shelf .cover-photos img{position:absolute;display:block;object-fit:cover;background:#eee8d8;border:5px solid #faf7ea;box-shadow:1px 4px 8px #0004}
+#work .book-shelf .cover-main{left:0;top:0;width:100%;height:100%;transform:rotate(-1.7deg)}
+#work .book-shelf .cover-photos:has(.cover-secondary) .cover-main{width:81%;height:93%;left:0;top:0;object-position:center}
+#work .book-shelf .cover-secondary{right:0;bottom:-5px;width:49%;height:59%;transform:rotate(5deg);z-index:2}
+#work .book-shelf .cover-photos:after{content:"";position:absolute;top:-6px;left:35%;width:49px;height:15px;background:#d9b977b5;transform:rotate(-8deg);z-index:3;pointer-events:none}
+#work .book-shelf .cover-lines{height:36%;width:100%;margin:8px 0 11px;border:1px solid currentColor;opacity:.55;background:repeating-linear-gradient(0deg,transparent,transparent 17px,currentColor 18px,transparent 19px);clip-path:polygon(0 0,100% 7%,95% 100%,3% 94%)}
+#work .book-shelf .book-cover h3{font:500 clamp(25px,3.1vw,40px)/.98 "Bodoni Moda",Georgia,serif;letter-spacing:-.04em;margin:0 0 5px;overflow-wrap:anywhere;color:var(--cover-ink)}
+#work .book-shelf .cover-subtitle{font:600 16px/1.1 "Caveat","Segoe Print",cursive;color:var(--cover-note);margin-bottom:4px}
+#work .book-shelf .book-cover p{font:400 12px/1.35 var(--sans);margin:4px 0;color:var(--cover-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#work .book-shelf .cover-open{margin-top:auto;padding-top:8px;font:600 12px var(--sans);color:var(--cover-ink)}
+.shelf-hint{font-size:12px;color:#d9e2ce;margin:2px 0 0;text-align:center}
+#work [hidden]{display:none!important}
+#project-dialog.book-reader{width:min(1180px,96vw);max-width:96vw;max-height:96dvh;margin:auto;padding:14px 18px 16px;border:0;border-radius:16px;background:#182f26;color:#f1eddb;box-shadow:0 28px 90px #030a06b0;overflow:hidden}
+#project-dialog.book-reader:not([open]){display:none}
+#project-dialog.book-reader[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.reader-toolbar{display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;align-items:center;gap:12px}
+.reader-toolbar h2{font:500 clamp(18px,2vw,25px)/1.1 var(--sans)!important;letter-spacing:-.025em;text-align:center;margin:0!important;color:#f3efde}
+.reader-toolbar button{background:transparent;border:0;color:#f5f2e5;cursor:pointer;font:600 14px var(--sans);justify-self:start;padding:10px 4px}
+.reader-toolbar #reader-x{justify-self:end;font-size:29px;padding:0 6px}
+.reader-stage{height:min(70dvh,640px);position:relative;perspective:1500px;overflow:hidden;touch-action:pan-y}
+.reader-spread{height:100%;display:grid;grid-template-columns:1fr 1fr;background:#e8dfc7;border-radius:4px 7px 7px 4px;box-shadow:inset 0 0 30px #35312430,4px 4px 0 #b8ad95;overflow:hidden;transform-origin:center center}
+.reader-leaf{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(18px,3vw,34px);background:linear-gradient(100deg,#f7f2e4,#f1ead7 92%,#d9ceb3);color:#26392e;overflow:hidden}
+.reader-leaf:nth-child(2){background:linear-gradient(90deg,#d9ceb3,#f1ead7 7%,#f7f2e4)}
+.reader-leaf .leaf-kicker{font:600 19px/1 "Caveat","Segoe Print",cursive;margin:0 0 8px;color:#516448}
+.reader-leaf h3{font:500 clamp(28px,4vw,53px)/.98 "Bodoni Moda",Georgia,serif;color:#26392e;margin:0 0 15px;letter-spacing:-.045em;overflow-wrap:anywhere}
+.reader-leaf p,.reader-leaf li{font:400 clamp(12px,1.45vw,16px)/1.5 var(--sans);color:#304538;margin:0 0 9px}
+.reader-leaf ul{padding-left:19px;margin:7px 0 12px}
+.reader-text-body{min-height:0;overflow:auto}
+.reader-text .leaf-note{font:600 clamp(18px,2.3vw,25px)/1.12 "Caveat","Segoe Print",cursive;margin-top:auto;color:#586747;border-top:1px solid #b6b096;padding-top:10px}
+.reader-text a{align-self:flex-start;background:#2c503a;color:#fbf8e8;text-decoration:none;padding:10px 17px;border-radius:24px;font-size:13px}
+.reader-cover-picture{width:100%;min-height:0;max-height:32%;height:32%;object-fit:cover;display:block;margin:8px 0 10px;border:5px solid #fbf8ed;box-shadow:0 2px 7px #665d3840}
+.reader-collage h3{font:600 clamp(22px,2.7vw,33px)/1 "Caveat","Segoe Print",cursive;letter-spacing:0;margin-bottom:13px}
+.collage-grid{min-height:0;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px 12px;padding:0 4px 7px}
+.collage-grid[data-count="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
+.collage-grid[data-count="2"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.collage-grid[data-count="3"]{grid-template-columns:1.12fr .88fr;grid-template-rows:1fr 1fr}
+.collage-grid[data-count="3"] figure:first-child{grid-row:1/3}
+.collage-grid figure{min-width:0;min-height:0;display:flex;flex-direction:column;margin:0;padding:5px 5px 7px;background:#fffdf5;box-shadow:1px 3px 8px #3f39282c;transform:rotate(-1.4deg);position:relative}
+.collage-grid figure:nth-child(even){transform:rotate(1.7deg)}
+.collage-grid figure:before{content:"";width:37px;height:12px;background:#c9b477b2;position:absolute;top:-5px;left:40%;transform:rotate(-6deg);z-index:1;pointer-events:none}
+.collage-grid figure a{display:flex;flex:1;min-height:0;overflow:hidden}
+.collage-grid img,.collage-grid video{width:100%;min-height:0;height:100%;object-fit:cover;background:#ded6bf;display:block}
+.collage-grid figcaption{font:600 clamp(12px,1.5vw,18px)/1.05 "Caveat","Segoe Print",cursive;color:#526247;padding:4px 1px 0;overflow-wrap:anywhere}
+.collage-grid .book-video{transform:none}
+.collage-grid .book-video video{flex:1;object-fit:contain}
+.reader-controls{justify-content:center;gap:20px}
+.reader-controls span{font:500 13px var(--sans);min-width:110px;text-align:center;color:#eee9d5}
+.reader-controls button{width:40px;height:40px}
+.reader-spread.turn-next{animation:turnNext .38s cubic-bezier(.2,.75,.2,1)}
+.reader-spread.turn-prev{animation:turnPrev .38s cubic-bezier(.2,.75,.2,1)}
+@keyframes turnNext{0%{transform:translateX(7%) rotateY(-8deg);opacity:.45}100%{transform:translateX(0) rotateY(0);opacity:1}}
+@keyframes turnPrev{0%{transform:translateX(-7%) rotateY(8deg);opacity:.45}100%{transform:translateX(0) rotateY(0);opacity:1}}
+@media(max-width:740px),(max-height:470px){.reader-spread{grid-template-columns:1fr}.reader-leaf:nth-child(2){background:linear-gradient(90deg,#d9ceb3,#f7f2e4 7%)}.reader-stage{height:min(72dvh,620px)}.reader-leaf{padding:18px}.reader-leaf h3{font-size:clamp(28px,7vw,43px)}.reader-collage h3{font-size:26px}.reader-text p,.reader-text li{font-size:14px}.reader-cover-picture{max-height:29%;height:29%}.reader-toolbar h2{font-size:16px!important}}
+@media(max-width:570px){#work .book-shelf .book-cover{flex-basis:min(75vw,290px);width:min(75vw,290px)}#project-dialog.book-reader{padding:9px 9px 12px;gap:9px}.reader-toolbar button{font-size:12px}.reader-controls{gap:14px}.collage-grid{gap:10px}.reader-stage{height:min(73dvh,620px)}.reader-leaf .leaf-kicker{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.book-cover,.reader-spread{animation:none!important;transition:none!important}}
+
+/* Artist's notebook edition: ink illustrations, varied cover lettering, centered carousel. */
+#work .book-library .book-shelf{scroll-snap-type:x mandatory;scroll-padding-inline:0;padding-inline:var(--shelf-pad,7px);padding-block:25px 38px;perspective:1200px;scrollbar-width:none;touch-action:pan-x;gap:clamp(21px,3vw,42px)}
+#work .book-library .book-shelf::-webkit-scrollbar{display:none}
+#work .book-shelf .book-cover{--cover-font:"Patrick Hand","Caveat",cursive;flex-basis:clamp(236px,27.5vw,330px);width:clamp(236px,27.5vw,330px);aspect-ratio:3/4;scroll-snap-align:center;padding:22px 19px 18px 30px;transform:rotateY(var(--book-tilt,0deg)) scale(var(--book-scale,.94));transform-origin:center center;transition:transform .45s ease,box-shadow .45s ease;box-shadow:4px 4px 0 #e8ddc2,7px 7px 0 #b5a88d,15px 20px 28px #08171090;isolation:isolate}
+#work .book-shelf .book-cover.is-current{transform:rotateY(0) scale(1.025);box-shadow:4px 4px 0 #e8ddc2,7px 7px 0 #b5a88d,16px 24px 35px #081710b0}
+#work .book-shelf .book-cover:hover{transform:rotateY(0) scale(1.035) translateY(-3px)}
+#work .book-shelf .book-cover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,#ffffff03 0px,#fff0 2px,#00000008 3px,#fff0 6px);opacity:.7;pointer-events:none;z-index:-1}
+#work .book-shelf .book-cover[data-project="microgrid"]{--cover-font:"Caveat",cursive;--cover:#294b3c}
+#work .book-shelf .book-cover[data-project="eco"]{--cover-font:"Kalam","Patrick Hand",cursive;--cover:#e9d4a9}
+#work .book-shelf .book-cover[data-project="robot"]{--cover-font:"Special Elite","Courier New",monospace;--cover:#e6dcc4}
+#work .book-shelf .book-cover[data-project="future"]{--cover-font:"Gloria Hallelujah","Patrick Hand",cursive;--cover:#afc4ac}
+#work .book-shelf .book-cover[data-project="film"]{--cover-font:"Reenie Beanie","Caveat",cursive;--cover:#382d2d}
+#work .book-shelf .book-cover[data-project="minitv"]{--cover-font:"Permanent Marker","Patrick Hand",cursive;--cover:#dcae80}
+#work .book-shelf .book-cover[data-project="contest"]{--cover-font:"Kalam",cursive;--cover:#edd5b7}
+#work .book-shelf .book-cover[data-project="vex"]{--cover-font:"Permanent Marker",cursive;--cover:#3d584b}
+#work .book-shelf .book-cover[data-project="fpga"]{--cover-font:"Special Elite",monospace;--cover:#b6c4c5}
+#work .book-shelf .book-cover[data-project="prototypes"]{--cover-font:"Gloria Hallelujah",cursive;--cover:#e6d9c4}
+#work .book-shelf .book-cover h3{font:400 clamp(25px,3vw,40px)/1.06 var(--cover-font);letter-spacing:-.035em;margin:3px 0 3px;max-width:100%;position:relative;z-index:3}
+#work .book-shelf .book-cover[data-project="robot"] h3{font-size:clamp(23px,2.5vw,33px);line-height:1.04}
+#work .book-shelf .book-cover[data-project="film"] h3{font-size:clamp(42px,5vw,62px);line-height:.8}
+#work .book-shelf .book-cover[data-project="future"] h3{font-size:clamp(28px,3.3vw,44px);transform:rotate(-3deg)}
+#work .book-shelf .cover-kind{font:400 clamp(13px,1.4vw,16px)/1.1 "Patrick Hand",cursive;min-height:18px;color:var(--cover-note);letter-spacing:.02em}
+#work .book-shelf .cover-subtitle{font:400 19px/.99 "Kalam","Caveat",cursive;margin:4px 0 5px}
+#work .book-shelf .cover-sketch{display:block;width:100%;height:auto;max-height:45%;object-fit:contain;position:relative;margin:auto 0;transform:rotate(-2deg)}
+#work .book-shelf .cover-lines{display:none}
+#work .book-shelf .cover-photos{position:absolute;width:42%;height:29%;right:15px;bottom:57px;margin:0;min-height:0;transform:rotate(5deg);pointer-events:none}
+#work .book-shelf .cover-photos img{border:4px solid #faf6e9}
+#work .book-shelf .cover-photos:has(.cover-secondary) .cover-main{width:100%;height:100%;left:0}
+#work .book-shelf .cover-secondary{display:none}
+#work .book-shelf .cover-photos:after{left:26%;width:45px}
+#work .book-shelf .book-cover p{font:400 clamp(13px,1.4vw,17px)/1.12 "Patrick Hand",cursive;letter-spacing:0;margin:4px 0 0;max-width:60%;-webkit-line-clamp:4;position:relative;z-index:3}
+#work .book-shelf .book-cover:not(:has(.cover-photos)) p{max-width:100%}
+#work .book-shelf .cover-open{margin-top:9px;padding-top:5px;font:400 16px "Patrick Hand",cursive}
+#work .book-shelf .book-cover[data-project="microgrid"] .cover-photos{width:100%;height:100%;inset:0;transform:none;z-index:-1}
+#work .book-shelf .book-cover[data-project="microgrid"] .cover-main{border:0;width:100%;height:100%;transform:none;opacity:.4;object-position:center}
+#work .book-shelf .book-cover[data-project="microgrid"] .cover-photos:after{content:none}
+#work .book-shelf .book-cover[data-project="microgrid"] p{max-width:100%}
+#work .book-shelf .book-cover[data-project="film"] .cover-sketch{transform:rotate(1deg)}
+#work .book-shelf .book-cover[data-project="film"] .cover-photos{width:49%;height:33%;transform:rotate(-5deg);bottom:49px}
+#work .book-shelf .book-cover[data-project="film"] p{max-width:53%}
+.library-toolbar p{font:400 21px "Patrick Hand",cursive}
+.shelf-nav button{border:1px solid #e4e9d04a;background:#203a2ac7;color:#eff4df}
+#shelf-auto{font-size:15px}
+.shelf-hint{font:400 17px "Patrick Hand",cursive}
+#project-dialog.book-reader{background:transparent;padding:8px 24px 15px;box-shadow:none;max-width:97vw;width:min(1210px,97vw);border-radius:0;gap:11px}
+#project-dialog.book-reader::backdrop{background:rgba(9,22,16,.78);backdrop-filter:blur(13px)}
+.reader-toolbar h2{font:400 clamp(19px,2.5vw,28px) "Patrick Hand",cursive!important;letter-spacing:0;color:#f6f0dc}
+.reader-toolbar button{font:400 18px "Patrick Hand",cursive}
+.reader-stage{height:min(73dvh,666px);overflow:visible;padding-bottom:5px;filter:drop-shadow(0 12px 18px #07130ba0)}
+.reader-spread{position:relative;border-radius:9px 12px 12px 9px;box-shadow:0 3px 0 #cdbf9b,0 6px 0 #e2d5b5,0 9px 0 #9f9475,0 12px 0 #3c5140;overflow:hidden}
+.reader-spread:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:34px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#655a3521 41%,#493f2433 49%,#fff6db66 51%,transparent);pointer-events:none;z-index:5}
+.reader-leaf{padding:clamp(20px,3vw,40px);background:radial-gradient(ellipse at 0 0,#fff8e4 0,transparent 80%),linear-gradient(90deg,#f7f0dc 0,#f4ead4 90%,#d2c4a5);position:relative}
+.reader-leaf:nth-child(2){background:radial-gradient(ellipse at 100% 0,#fff8e4 0,transparent 80%),linear-gradient(90deg,#d2c4a5 0,#f4ead4 8%,#f7f0dc)}
+.reader-leaf:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background:repeating-linear-gradient(105deg,#efdfba 0px,#fff3d200 1px,#fff3d200 5px,#ad936e33 7px)}
+.reader-text{background:radial-gradient(ellipse at 0 0,#fff6df 0,transparent 80%),repeating-linear-gradient(0deg,transparent 0px,transparent 27px,#839a8238 28px,transparent 29px),linear-gradient(90deg,#f7f0dc,#f3e9d3 91%,#d2c4a5)}
+.reader-text:nth-child(2){background:repeating-linear-gradient(0deg,transparent 0px,transparent 27px,#839a8238 28px,transparent 29px),linear-gradient(90deg,#d2c4a5,#f4ebd6 8%,#f7f0dc)}
+.reader-text:before{content:"";position:absolute;top:0;bottom:0;left:22px;border-left:1px solid #b97b7654;pointer-events:none}
+.reader-leaf .leaf-kicker{font:400 20px/1 "Kalam","Patrick Hand",cursive;color:#6a7755}
+.reader-leaf h3{font:400 clamp(30px,4.2vw,58px)/1.05 "Kalam","Patrick Hand",cursive;margin:0 0 12px;color:#263c30;letter-spacing:-.03em;position:relative;z-index:1}
+.reader-intro h3{font-family:var(--reader-font,"Kalam");font-size:clamp(27px,3.9vw,51px);line-height:1.03;transform:rotate(-1.3deg);margin-bottom:10px}
+#project-dialog[data-project="robot"]{--reader-font:"Special Elite","Kalam"}
+#project-dialog[data-project="eco"]{--reader-font:"Kalam"}
+#project-dialog[data-project="future"]{--reader-font:"Gloria Hallelujah"}
+#project-dialog[data-project="film"]{--reader-font:"Reenie Beanie"}
+#project-dialog[data-project="minitv"]{--reader-font:"Permanent Marker"}
+#project-dialog[data-project="microgrid"]{--reader-font:"Caveat"}
+#project-dialog[data-project="vex"]{--reader-font:"Permanent Marker"}
+#project-dialog[data-project="fpga"]{--reader-font:"Special Elite"}
+#project-dialog[data-project="contest"]{--reader-font:"Kalam"}
+#project-dialog[data-project="prototypes"]{--reader-font:"Gloria Hallelujah"}
+.reader-leaf p,.reader-leaf li{font:400 clamp(16px,1.65vw,22px)/1.15 "Patrick Hand","Kalam",cursive;color:#35483b;margin-bottom:7px}
+.reader-text-body{position:relative;z-index:1;flex:0 1 auto}
+.reader-intro .reader-text-body ul{margin:5px 0 3px}
+.reader-leaf li::marker{color:#677f55}
+.reader-intro .leaf-sketch-wrap{display:flex;min-height:105px;flex:1;position:relative;align-items:center;justify-content:center;margin:4px 10px 0 3px}
+.leaf-sketch{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;min-height:0;position:absolute;inset:0;margin:auto;transform:rotate(-1.5deg)}
+.sketch-caption{font:400 16px "Kalam",cursive;position:absolute;bottom:0;right:0;color:#697658;transform:rotate(3deg)}
+.reader-leaf .leaf-note{font:400 25px/1.1 "Kalam",cursive;border:0;background:#d7c17f39;padding:12px 10px;transform:rotate(-1deg);margin-top:auto}
+.reader-text a{margin-top:6px;position:relative;z-index:2}
+.reader-collage h3{font:400 clamp(26px,3.4vw,45px)/1 "Kalam","Patrick Hand",cursive;transform:rotate(-2deg);margin:0 0 18px;color:#39523d}
+.collage-grid{position:relative;gap:8px 12px;padding:5px 8px 10px;z-index:1}
+.collage-grid figure{border-radius:0;padding:5px 5px 7px;background:#fffdf4;transform:rotate(-3.6deg);box-shadow:2px 4px 8px #4c443446;overflow:visible}
+.collage-grid figure:nth-child(even){transform:rotate(3.5deg);background:#f7f3e8}
+.collage-grid figure:nth-child(3){transform:rotate(-2deg)}
+.collage-grid[data-count="3"]{grid-template-columns:1.15fr .85fr;gap:6px 7px}
+.collage-grid[data-count="3"] figure:first-child{transform:rotate(-3deg) scale(.99);z-index:2}
+.collage-grid[data-count="3"] figure:nth-child(2){transform:rotate(4deg) translateX(-4px);z-index:1}
+.collage-grid[data-count="3"] figure:nth-child(3){transform:rotate(-2deg) translateX(-5px);z-index:3}
+.collage-grid[data-count="4"] figure:nth-child(2),.collage-grid[data-count="4"] figure:nth-child(4){transform:rotate(4deg) translateX(-5px)}
+.collage-grid figure:before{background:#c8ba82a6;width:45px;height:13px;left:33%;transform:rotate(-10deg)}
+.collage-grid figure:nth-child(even):before{background:#afc1a3ba;transform:rotate(9deg)}
+.collage-grid figcaption{font:400 clamp(15px,1.8vw,22px)/1 "Patrick Hand","Kalam",cursive;padding:5px 1px 1px;color:#526747}
+.reader-controls span{font:400 18px "Patrick Hand",cursive}
+.reader-controls button{background:#203c2dcc;border-color:#d7dfbf69}
+@media(max-width:740px),(max-height:470px){.reader-spread:after{display:none}.reader-stage{height:min(74dvh,640px)}.reader-intro h3{font-size:clamp(24px,7vw,44px)}.reader-leaf{padding:17px 19px}.reader-leaf p,.reader-leaf li{font-size:clamp(15px,4vw,19px)}.reader-intro .leaf-sketch-wrap{min-height:70px}.reader-leaf .leaf-kicker{font-size:17px}.reader-text:before{left:10px}.collage-grid figcaption{font-size:15px}.reader-collage h3{font-size:30px}}
+@media(max-width:570px){#work .book-shelf .book-cover{flex-basis:min(76vw,290px);width:min(76vw,290px)}#project-dialog.book-reader{padding:9px 10px 12px}.reader-toolbar h2{font-size:18px!important}.reader-stage{height:min(73dvh,630px)}.reader-intro .leaf-sketch-wrap{min-height:85px}}
+@media(prefers-reduced-motion:reduce){#work .book-cover,.reader-spread{animation:none!important;transition:none!important}}
+/* A physical page turns around the spine, rather than sliding the whole dialog. */
+.reader-spread.turn-next,.reader-spread.turn-prev{animation:none;perspective:1300px}
+.reader-spread.turn-next .reader-leaf:nth-child(2){transform-origin:left center;animation:paperForward .48s cubic-bezier(.19,.72,.2,1)}
+.reader-spread.turn-prev .reader-leaf:first-child{transform-origin:right center;animation:paperBackward .48s cubic-bezier(.19,.72,.2,1)}
+@keyframes paperForward{0%{transform:rotateY(-35deg);filter:brightness(.82)}100%{transform:rotateY(0deg);filter:brightness(1)}}
+@keyframes paperBackward{0%{transform:rotateY(35deg);filter:brightness(.82)}100%{transform:rotateY(0deg);filter:brightness(1)}}
+@media(max-width:740px),(max-height:470px){.reader-spread.turn-next .reader-leaf:first-child{transform-origin:left;animation:paperForward .48s ease-out}}
+@media(prefers-reduced-motion:reduce){.reader-spread .reader-leaf{animation:none!important}}
+/* A rotating, illustrated collection with one clear focal book. */
+.shelf-current{text-align:center;min-height:66px;margin:8px 0 0;color:#f7f0db;pointer-events:none}
+.shelf-current h3{font:400 clamp(26px,3.7vw,45px)/1.08 "Kalam","Patrick Hand",cursive;margin:0;text-shadow:0 2px 12px #07190b}
+.shelf-current span{font:400 clamp(13px,1.5vw,18px)/1.25 "Patrick Hand",cursive;color:#d9e3be;display:block;margin-top:3px}
+#shelf-sound[aria-pressed="false"]{opacity:.55}
+#work .book-shelf .book-cover{transition:transform .32s ease,box-shadow .32s ease}
+#work .book-shelf .book-cover[data-project="eco"]{--cover:#e5b862;--cover-ink:#352a20;--cover-note:#614b29}
+#work .book-shelf .book-cover[data-project="robot"]{--cover:#e5a28d;--cover-ink:#432d27;--cover-note:#6e4036}
+#work .book-shelf .book-cover[data-project="future"]{--cover:#b9d3a3;--cover-ink:#253d32;--cover-note:#3e6145}
+#work .book-shelf .book-cover[data-project="film"]{--cover:#613648;--cover-ink:#fff0d6;--cover-note:#edc3ba}
+#work .book-shelf .book-cover[data-project="minitv"]{--cover:#a5c8e5;--cover-ink:#1e394b;--cover-note:#36576b}
+#work .book-shelf .book-cover[data-project="microgrid"]{--cover:#335f43;--cover-ink:#f9f5d6;--cover-note:#d8e7bb}
+#work .book-shelf .book-cover[data-project="contest"]{--cover:#e4a961;--cover-ink:#472a22}
+#work .book-shelf .book-cover[data-project="fpga"]{--cover:#c8bedf;--cover-ink:#37304e}
+#work .book-shelf .book-cover[data-project="prototypes"]{--cover:#e8c5aa;--cover-ink:#513529}
+#work .book-shelf .cover-art{position:relative;isolation:isolate;width:100%;min-height:75px;flex:1;display:flex;align-items:center;justify-content:center;margin:8px 0 9px}
+#work .book-shelf .cover-art .cover-sketch{width:100%;height:100%;max-height:100%;object-fit:contain;position:absolute;inset:0;margin:0}
+#work .book-shelf .cover-art:has(.cover-photos) .cover-sketch{width:60%;height:96%;inset:0 auto auto -2%;transform:rotate(-4deg)}
+#work .book-shelf .book-cover .cover-art .cover-photos{width:51%;height:72%;inset:auto 0 7% auto;z-index:2;transform:rotate(4deg);margin:0}
+#work .book-shelf .book-cover .cover-art .cover-main{border:4px solid #fff7e7;opacity:1;width:100%;height:100%;object-fit:cover;box-shadow:3px 4px 8px #37261866}
+#work .book-shelf .book-cover .cover-art .cover-secondary{display:none}
+#work .book-shelf .book-cover[data-project="microgrid"] .cover-art .cover-photos{width:100%;height:100%;inset:0;transform:rotate(-2deg);z-index:1}
+#work .book-shelf .book-cover[data-project="microgrid"] .cover-art .cover-sketch{display:none}
+#work .book-shelf .book-cover p,#work .book-shelf .book-cover[data-project="film"] p{max-width:100%;width:100%;font-size:clamp(13px,1.4vw,17px);-webkit-line-clamp:3;margin-top:3px;min-height:0}
+#work .book-shelf .book-cover .cover-open{margin-top:7px}
+#work .book-shelf .book-cover[data-project="robot"] h3{font-size:clamp(23px,2.6vw,36px)}
+.reader-leaf.reader-collage{padding:clamp(15px,2.3vw,32px)}
+.reader-collage h3{font-size:clamp(25px,3.2vw,40px);margin-bottom:12px}
+.collage-grid[data-count="2"]:has(.book-video){grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.collage-grid .book-video video{object-fit:contain;background:#202921}
+.reader-intro .leaf-note{font-size:clamp(15px,1.7vw,20px);padding:6px 9px;margin-top:8px}
+@media(max-width:570px){.shelf-current{min-height:55px}.shelf-current h3{font-size:28px}.shelf-current span{font-size:15px}#work .book-shelf .book-cover .cover-art{min-height:55px;margin:4px 0}}
+@media(prefers-reduced-motion:reduce){#work .book-cover{transition:none!important}}
+/* Title follows every cover, including the neighboring books. */
+#work .book-library .book-shelf{padding-block:81px 49px;align-items:flex-start}
+#work .book-shelf .book-cover,#work .book-shelf .book-cover.is-current,#work .book-shelf .book-cover:hover{overflow:visible;transform:translateY(var(--book-drop,0px)) rotateY(var(--book-tilt,0deg)) scale(var(--book-scale,1));transform-origin:center center;transition:transform .26s ease-out,box-shadow .26s ease-out}
+#work .book-shelf .book-cover:after{border-radius:inherit}
+#work .book-shelf .book-motion-title{position:absolute;bottom:calc(100% + 13px);left:-12%;width:124%;text-align:center;color:#f9f5dc;font:400 clamp(22px,2.9vw,37px)/1.04 "Kalam","Patrick Hand",cursive;text-shadow:0 2px 14px #071810,0 2px 4px #071810;opacity:var(--title-opacity,1);pointer-events:none;transition:opacity .22s}
+#work .book-shelf .book-cover:not(.is-current) .book-motion-title{font-size:clamp(19px,2.4vw,31px)}
+#work .book-shelf .book-cover .cover-art{min-height:85px}
+#work .book-shelf .cover-art .art-sticker{width:59%;height:100%;position:absolute;left:-4%;top:0;transform:rotate(-5deg);pointer-events:none}
+#work .book-shelf .cover-art:not(:has(.cover-photos)) .art-sticker{width:100%;left:0;transform:none}
+#work .book-shelf .book-cover[data-project="microgrid"] .cover-art .art-sticker{display:none}
+.art-sticker{background-image:url('assets/journal/artist-stickers.png');background-size:300% 200%;background-repeat:no-repeat;aspect-ratio:1;mix-blend-mode:multiply;filter:saturate(.92);border-radius:4px}
+.art-sticker[data-art="eco"]{background-position:0% 0%}
+.art-sticker[data-art="robot"],.art-sticker[data-art="vex"],.art-sticker[data-art="contest"]{background-position:50% 0%}
+.art-sticker[data-art="future"],.art-sticker[data-art="prototypes"]{background-position:100% 0%}
+.art-sticker[data-art="film"]{background-position:0% 100%;mix-blend-mode:normal}
+.art-sticker[data-art="minitv"],.art-sticker[data-art="fpga"]{background-position:50% 100%}
+.art-sticker[data-art="microgrid"]{background-position:100% 100%}
+.leaf-artwork{flex:1;min-height:80px;position:relative;margin:8px 0 4px;display:flex;align-items:center;justify-content:center}
+.leaf-artwork .art-sticker{position:absolute;left:0;top:50%;width:min(58%,260px);height:auto;transform:translateY(-50%) rotate(-4deg);z-index:1}
+.leaf-artwork:not(:has(.intro-photo)) .art-sticker{left:50%;transform:translate(-50%,-50%);width:min(60%,280px)}
+.leaf-artwork .intro-photo{position:absolute;width:49%;height:82%;right:1%;top:8%;border:6px solid #fffbec;object-fit:contain;background:#fcf7e8;transform:rotate(5deg);box-shadow:3px 5px 12px #47392450;z-index:2}
+.reader-intro .reader-text-body{flex:0 0 auto}
+.reader-stage{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.reader-stage:active{cursor:grabbing}
+.reader-stage video,.reader-stage .reader-live-link{cursor:auto;user-select:auto}
+.reader-spread{perspective:1400px}
+.reader-leaf.page-dragging,.reader-leaf.page-releasing{transform-origin:var(--curl-origin,left center);transform:rotateY(var(--curl,0deg));filter:drop-shadow(9px 7px 11px #33250a55);z-index:7;backface-visibility:hidden;will-change:transform}
+.reader-leaf.page-releasing{transition:transform .24s ease-in,filter .24s ease-in}
+.reader-leaf.page-dragging{transition:none}
+.reader-controls button:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;white-space:nowrap}
+.reader-controls span{font-size:15px;opacity:.78}
+.collage-grid figure img{object-fit:contain;background:#e9e2cd}
+@media(max-width:570px){#work .book-library .book-shelf{padding-block:65px 34px}.book-motion-title{font-size:25px!important}.leaf-artwork .art-sticker{width:50%}.leaf-artwork .intro-photo{border-width:4px}}
+@media(prefers-reduced-motion:reduce){#work .book-shelf .book-cover,#work .book-shelf .book-motion-title{transition:none!important}.reader-leaf.page-dragging,.reader-leaf.page-releasing{transform:none;transition:none}}
+#work .book-shelf .cover-art .art-sticker{width:59%;height:auto;max-height:100%;top:50%;transform:translateY(-50%) rotate(-5deg)}
+#work .book-shelf .cover-art:not(:has(.cover-photos)) .art-sticker{width:78%;left:11%;top:50%;transform:translateY(-50%)}
+#work .book-shelf .book-cover[data-project="film"] .cover-art .art-sticker{border:2px solid #f7e9ce;box-shadow:2px 3px 6px #1f101a50}
+#work .book-shelf .book-cover[hidden]{display:none!important}
+.reader-controls:after{content:"Swipe or tap either side";font:400 14px "Patrick Hand",cursive;color:#e2e7cd;position:absolute;right:2%}
+.reader-controls{position:relative}
+@media(max-width:570px){.reader-controls:after{position:static;font-size:13px}.reader-controls{gap:8px}}
+/* Photo jackets, with readable titles over full-bleed real project images. */
+#work .book-library .book-shelf{touch-action:pan-x pan-y}
+#work .book-shelf .photo-cover{--cover-ink:#fff9e7;--cover-note:#e8f0ce;color:#fff9e7}
+#work .book-shelf .book-cover.photo-cover .cover-art{position:absolute;inset:0;height:100%;width:100%;margin:0;z-index:-1;overflow:hidden;border-radius:inherit;isolation:isolate;pointer-events:none}
+#work .book-shelf .book-cover.photo-cover .cover-art:after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(180deg,#0c1a17e8 0%,#10221d80 24%,transparent 42%,transparent 53%,#0b1c18c4 76%,#071310f5 100%);pointer-events:none}
+#work .book-shelf .book-cover.photo-cover .cover-art .cover-photos{position:absolute;inset:0;width:100%;height:100%;margin:0;transform:none;z-index:0}
+#work .book-shelf .book-cover.photo-cover .cover-art .cover-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;border:0;box-shadow:none;opacity:1}
+#work .book-shelf .book-cover.photo-cover .cover-art .cover-photos:after{display:none}
+#work .book-shelf .book-cover.photo-cover .cover-kind,#work .book-shelf .book-cover.photo-cover h3,#work .book-shelf .book-cover.photo-cover .cover-subtitle,#work .book-shelf .book-cover.photo-cover p,#work .book-shelf .book-cover.photo-cover .cover-open{color:#fff9e7;text-shadow:0 2px 5px #0c1e18}
+#work .book-shelf .book-cover.photo-cover p{margin-top:auto}
+#work .book-shelf .book-cover.photo-cover:before{z-index:5;background:#fff5;left:11px}
+#work .book-shelf .book-cover.photo-cover:after{z-index:0;opacity:.22}
+#work .book-shelf .book-cover.photo-cover .cover-main{object-position:center}
+#work .book-shelf .book-cover[data-project="microgrid"].photo-cover .cover-main{object-position:50% 50%}
+#work .book-shelf .book-cover[data-project="robot"].photo-cover .cover-main{object-position:50% 37%}
+.photo-intro .intro-photo{width:92%;height:94%;left:4%;right:auto;top:2%;transform:rotate(-2deg);object-fit:contain}
+.tech-leaf,.tech-leaf:nth-child(2){background-color:#18333b;background-image:linear-gradient(90deg,#84a9ac1c 1px,transparent 1px),linear-gradient(#84a9ac1c 1px,transparent 1px);background-size:20px 20px;color:#f4eedb;padding:clamp(16px,2.3vw,28px)}
+.tech-leaf:after{display:none}
+.tech-leaf .tech-kicker{font:500 12px/1.15 monospace;letter-spacing:.12em;color:#b0d2ce;margin:0 0 9px}
+.tech-leaf h3{font:400 clamp(24px,3.5vw,41px)/1.06 "Kalam",cursive;color:#f0e8cb;margin:0 0 14px}
+.blueprint-plate{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,20px);flex:1;min-height:0;padding:12px 0}
+.tech-row{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:4px}
+.tech-block{border:1px solid #c6d8c9;padding:7px 4px;min-height:48px;display:grid;place-items:center;text-align:center;color:#f8f0d6;font:400 clamp(10px,1.2vw,15px)/1.2 monospace;background:#193c45c9;box-shadow:inset 0 0 0 3px #afc4c31a}
+.tech-arrow{font-size:18px;color:#d5e9d5;text-align:center}
+.tech-leaf .tech-note{font:400 clamp(14px,1.5vw,20px)/1.2 "Patrick Hand",cursive;color:#e7e9d0;margin:8px 0}
+.tech-refs{display:flex;gap:12px;flex-wrap:wrap}
+.tech-ref{color:inherit;text-decoration:underline;font:400 12px/1.3 "Patrick Hand",cursive}
+figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
+.blueprint-photo{width:100%;height:38%;object-fit:contain;background:#0d2329;border:1px solid #99b8b08c;min-height:0}
+@media(max-width:740px){.tech-leaf h3{font-size:27px}.tech-block{font-size:11px;min-height:40px}.tech-row{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)}.tech-note{font-size:15px}}
+/* Evidence-first case studies and correctly proportioned photographic prints. */
+.reader-leaf h3,.reader-collage h3{font:600 clamp(25px,3.3vw,43px)/1.06 Georgia,serif;letter-spacing:-.035em;transform:none;margin:0 0 15px}
+.reader-leaf p,.reader-leaf li{font:400 clamp(13px,1.25vw,18px)/1.48 var(--sans,system-ui);margin-bottom:9px}
+.reader-leaf .leaf-kicker{font:500 clamp(12px,1.15vw,15px)/1.3 var(--sans,system-ui);color:#627052;margin-bottom:10px}
+.reader-intro .reader-text-body{flex:0 1 auto;min-height:0}
+.case-status{margin:15px 0 12px;padding:12px 0;border-top:1px solid #b6ac91}
+.case-status span{font:600 11px/1.4 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#667254}
+.case-status p{margin:4px 0 0;font-size:clamp(13px,1.2vw,16px)}
+.reader-text .leaf-note{font:400 15px/1.4 var(--sans,system-ui);transform:none;background:none;border-top:1px solid #c3baa1;padding:10px 0 0;margin-top:auto}
+.reader-leaf .reader-live-link{margin-top:10px}
+.reader-leaf.tech-leaf h3{color:#f2ead2}
+.tech-leaf .tech-note{font:400 clamp(13px,1.2vw,17px)/1.4 var(--sans,system-ui);color:#e7e9d0}
+.collage-grid{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));padding:0;gap:12px;align-items:stretch;min-height:0}
+.collage-grid[data-count="1"]{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.collage-grid[data-count="2"]{grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr))}
+.collage-grid[data-count="2"].stacked-pair,.collage-grid[data-count="2"]:has(.book-video){grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}
+.collage-grid[data-count="3"]{grid-template:repeat(2,minmax(0,1fr))/1.1fr .9fr}
+.collage-grid[data-count="3"] .media-slot:first-child{grid-row:1/3}
+.media-slot{container-type:size;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;padding:3px}
+.collage-grid .media-slot figure{--media-ratio:1.5;box-sizing:border-box;width:min(100%,calc((100cqh - 48px)*var(--media-ratio) + 8px));max-height:100%;height:auto;min-height:0;display:flex;flex-direction:column;transform:none!important;margin:0;padding:5px;overflow:hidden;background:#fffdf5;box-shadow:1px 2px 5px #49403038}
+.collage-grid .media-slot figure:before{display:none}
+.collage-grid .media-slot figure a{display:block;width:100%;height:auto;flex:none}
+.collage-grid .media-slot figure img,.collage-grid .media-slot figure video{width:100%;height:auto;max-height:unset;aspect-ratio:var(--media-ratio);object-fit:contain;display:block;background:transparent;flex:none}
+.collage-grid .media-slot figcaption{font:400 clamp(11px,1vw,15px)/1.3 var(--sans,system-ui);padding:5px 1px 1px;color:#465342;display:block}
+#work .book-shelf .book-cover.text-cover .cover-art{height:auto;flex:1;width:100%;margin:18px 0;border-block:1px solid currentColor;opacity:.4;background:repeating-linear-gradient(0deg,transparent 0 23px,currentColor 24px,transparent 25px)}
+#work .book-shelf .book-cover.text-cover h3{font:600 clamp(26px,3vw,42px)/1.08 Georgia,serif;letter-spacing:-.025em}
+/* A two-sided sheet swings around the spine over the stationary next spread. */
+.reader-stage{perspective:1700px;transform-style:preserve-3d}
+.paper-turn-sheet{position:absolute;top:0;bottom:5px;width:50%;left:50%;z-index:20;transform-origin:left center;transform-style:preserve-3d;pointer-events:none;will-change:transform}
+.paper-turn-sheet.backward{left:0;transform-origin:right center}
+.paper-turn-sheet.single{left:0;width:100%}
+.paper-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:3px 10px 13px 3px;box-shadow:6px 6px 15px #30261944}
+.paper-back{transform:rotateY(180deg);border-radius:10px 3px 3px 13px}
+.paper-face .reader-leaf{height:100%;width:100%;box-sizing:border-box}
+.paper-face:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#4a3c2a20,transparent 12%,transparent 82%,#fffbdf30 97%,#614e2d24)}
+@media(max-width:740px),(max-height:470px){.reader-leaf h3{font-size:clamp(23px,6vw,33px)}.reader-leaf p,.reader-leaf li{font-size:14px}.collage-grid{gap:7px}.collage-grid .media-slot figcaption{font-size:11px}.case-status{margin:8px 0;padding:8px 0}}
+/* Continuous shelf: each jacket has a single external title. */
+#work .book-library .book-shelf{position:relative;overscroll-behavior-inline:contain}
+#work .book-shelf .book-cover.title-outside h3{display:none!important}
+#work .book-shelf .book-cover.title-outside .cover-kind{margin-bottom:8px}
+#work .book-shelf .book-cover.title-outside .cover-subtitle{font:400 clamp(17px,2vw,24px)/1.2 "Kalam",cursive;margin-top:4px}
+#work .book-shelf .book-cover.text-cover.title-outside .cover-art{flex:1;min-height:100px;opacity:.27}
+#work .book-shelf .book-cover.text-cover.title-outside p{font-size:clamp(15px,1.55vw,19px);line-height:1.25;max-width:100%}
+#work .book-shelf .book-cover[data-project="microgrid"].photo-cover .cover-photos{container-type:size}
+#work .book-shelf .book-cover[data-project="microgrid"].photo-cover .cover-main{left:50%;top:50%;right:auto;bottom:auto;width:100cqh;height:100cqw;max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(-90deg);object-fit:cover;object-position:center}
+#work .book-shelf .book-cover[data-project="future"].photo-cover .cover-main{object-position:51% 50%}
+#work .book-shelf .book-cover[data-project="contest"].photo-cover .cover-main{object-position:50% 45%}
+#work .book-shelf .book-cover[data-project="vex"].photo-cover .cover-main{object-position:50% 58%}
+#work .book-shelf .book-cover[data-project="vex"] small{font-size:10px;line-height:1.2;display:block;margin-top:5px}
+/* Reserve space for reference photography attribution. */
+.collage-grid .media-slot figure:has(.tech-ref){width:min(100%,calc((100cqh - 100px)*var(--media-ratio) + 8px))}
+/* Research notebook: serif reading text, actual handwritten headings and captions. */
+.book-reader .reader-leaf h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(27px,3.5vw,46px);font-weight:600;line-height:1.03;letter-spacing:-.025em}
+.book-reader .reader-leaf:not(.tech-leaf) p,.book-reader .reader-leaf:not(.tech-leaf) li{font-family:"Newsreader",Georgia,serif;font-size:clamp(15px,1.45vw,20px);line-height:1.4;letter-spacing:.005em}
+.book-reader .reader-leaf .leaf-kicker{font:500 clamp(15px,1.5vw,19px)/1.15 "Caveat","Segoe Print",cursive;color:#637252}
+.book-reader .reader-leaf.reader-collage h3{font:400 clamp(26px,3.2vw,40px)/1.06 "Kalam","Caveat",cursive;letter-spacing:-.025em}
+.book-reader .reader-leaf .collage-grid figcaption{font:500 clamp(14px,1.4vw,18px)/1.15 "Caveat","Segoe Print",cursive;color:#43553d}
+.book-reader[data-project="future"] .reader-intro h3,.book-reader[data-project="film"] .reader-intro h3{font-family:"Kalam","Caveat",cursive;font-weight:400}
+.book-reader[data-project="minitv"] .reader-intro h3,.book-reader[data-project="contest"] .reader-intro h3,.book-reader[data-project="vex"] .reader-intro h3{font-family:"Special Elite",Georgia,serif;font-weight:400;font-size:clamp(27px,3vw,42px)}
+.book-reader .tech-leaf h3{font-family:"Newsreader",Georgia,serif;letter-spacing:-.015em;font-size:clamp(25px,3.1vw,40px)}
+.book-reader .tech-leaf .tech-note{font:400 clamp(14px,1.35vw,18px)/1.4 "Newsreader",Georgia,serif}
+.book-reader .reader-leaf .leaf-note{font:500 19px/1.15 "Caveat","Segoe Print",cursive}
+.book-reader .case-status p{font:400 14px/1.3 "DM Sans",system-ui,sans-serif}
+#work .book-shelf .book-cover[data-project="vex"].photo-cover .cover-main{object-position:64% 50%}
+@media(max-width:740px),(max-height:470px){.book-reader .reader-leaf h3,.book-reader .reader-leaf.reader-collage h3{font-size:clamp(24px,6vw,32px)}.book-reader .reader-leaf:not(.tech-leaf) p,.book-reader .reader-leaf:not(.tech-leaf) li{font-size:16px}.book-reader .reader-leaf .collage-grid figcaption{font-size:14px}}
+/* Short engineering notes, not generic flow-chart blocks. */
+.book-reader .reader-leaf strong{font-weight:700;color:#223c2f}
+.book-reader .reader-intro .reader-text-body{flex:1;min-height:0}
+.book-reader .reader-intro .reader-text-body>p{font-size:clamp(17px,1.6vw,22px);line-height:1.42;margin-bottom:20px}
+.book-reader .reader-intro .reader-text-body li{font-size:clamp(15px,1.35vw,18px);margin-bottom:12px;line-height:1.35}
+.book-reader .tech-notebook{background-color:#f3ebd5}
+.book-reader .tech-notebook h3{font-family:"Kalam","Caveat",cursive;font-weight:400}
+.tech-content{min-height:0;flex:1;overflow:auto;padding-right:3px}
+.calculation-note{border-top:1px solid #8e97714a;padding:9px 0 7px}
+.calculation-note h4,.notebook-refs h4{font:600 clamp(16px,1.65vw,21px)/1.15 "Caveat",cursive;margin:0 0 6px;color:#426044}
+.notebook-formula{font:500 clamp(14px,1.35vw,20px)/1.3 "IBM Plex Mono",monospace;color:#253f34;background:#d4dbba45;padding:7px 9px;border-left:2px solid #8d9b6b;white-space:normal;overflow-wrap:anywhere;margin:5px 0}
+.book-reader .tech-notebook .calculation-note p{font:400 clamp(13px,1.3vw,18px)/1.34 "Newsreader",Georgia,serif;margin:5px 0 0}
+.notebook-refs{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-top:9px;border-top:1px solid #8e97714a}
+.notebook-refs h4{width:100%;margin:0}
+.notebook-refs .tech-ref{font:500 12px/1.3 "DM Sans",sans-serif;color:#2e5844;text-underline-offset:2px}
+@media(max-width:740px),(max-height:470px){.book-reader .reader-intro .reader-text-body>p{font-size:17px}.book-reader .reader-intro .reader-text-body li{font-size:15px}.book-reader .tech-notebook .calculation-note p{font-size:14px}.notebook-formula{font-size:13px}}
+#skills .skill-group-title{font:500 clamp(23px,2.5vw,34px)/1.2 "Newsreader",Georgia,serif;color:#f3f0dd;letter-spacing:-.025em;margin:26px 0 12px}
+#skills .skill-list+.skill-group-title{margin-top:42px}

@@ -1,0 +1,466 @@
+(() => {
+  'use strict';
+  const base = 'assets/journal/';
+  const photo = (file, note) => ({src:base+file,note});
+  const other = (src,note) => ({src,note});
+  const video = (file,note) => ({src:base+file,note,video:true});
+  const collage = (title, ...media) => ({type:'collage',title,media});
+  const notes = (title, text, points, note) => ({type:'text',title,text,points,note});
+  const books = {
+    robot: [
+      collage('Getting the motors to move',video('uga-motion-demo.mp4','Stepper motor and driver bench test from the research presentation.'),photo('uga-controls-original.png','Mega controller, DM556T drivers and NEMA 23 motors.')),
+      collage('From CAD to the gantry',photo('uga-design-original.png','**Inventor CAD** — gantry design from the research presentation.'),photo('uga-gantry-assembly.jpg','Physical gantry assembly.')),
+      collage('In the workshop',photo('uga-measure.jpg','Measuring the rail.'),photo('uga-stepper.jpg','Fitting the stepper motor.'),photo('uga-cnc.jpg','Machining in the workshop.')),
+      collage('A summer at UGA',photo('uga-robot.jpg','With the mobile research robot.'),photo('uga-presentation.jpg','Presenting the mechanical design.')),
+      collage('Out in the field',video('uga-field-demo.mp4','Stereo depth camera recording from the research presentation.')),
+      notes('My contribution','Most of my work was on the three-axis gantry. I learned how much patience it takes to get mechanical assembly, wiring and motor control working together.',['Motor control, fabrication, mechanical assembly, harnesses and continuity checks.','Plant perception and intervention were broader research goals, not completed individual contributions.'],'May–August 2026')
+    ],
+    future: [
+      collage('The first screen',photo('future-display.jpg','E-ink interface.'),photo('future-testing.jpg','Testing the device on the workbench.')),
+      collage('Living with the little screen',photo('future-handheld.jpg','Handheld display.'),photo('future-detail.jpg','Prototype detail.'),photo('future-finish.jpg','Later iteration.')),
+      notes('Under the hood','I wrote the firmware so the device could remember my routines without needing an internet connection.',['ESP32-S3 and PlatformIO firmware.','Touch controls, local tracking and timers.','Low-power operation and refresh behavior remain active development areas.'],'')
+    ],
+    film: [
+      collage('Through the viewfinder',video('film-demo3.mp4','Live camera viewfinder and filter testing.')),
+      collage('Playing with color',photo('film-camera.jpg','Classic chrome-inspired rendering.'),photo('film-winter.jpg','Winter DV study.'),photo('film-blackwhite.jpg','Monochrome study.')),
+      collage('Camera in action',video('film-demo.mp4','Live camera interface demonstration.')),
+      notes('How I built it','I used OpenCV to experiment with colors on a live camera feed before capturing an image.',['Python and OpenCV processing.','DJI webcam input and physical-control experiments.','Capture and display integration are prototype features.'],'')
+    ],
+    minitv: [
+      collage('The tiny TV in action',{...video('mini-tv-full-demo.mp4','**LCD playback** — original recording with sound.'),audio:true}),
+      collage('On the workbench',photo('mini-tv-wiring.jpg','Display and wiring.'),photo('mini-tv-build1.jpg','Prototype assembly.'),photo('mini-tv-display.jpg','LCD test.')),
+      notes('What worked and what did not','A 320 × 240 LCD plays converted video from a Raspberry Pi.',['Audio amplification and physical button experiments.','Audio-video synchronization and button integration remained in progress.'],'')
+    ],
+    eco: [
+      collage('Testing the solar station',video('eco-demo2.mp4','Outdoor equipment and monitoring setup during the December test.'),photo('eco-field-0093.jpg','With the prototype test equipment.')),
+      collage('How the power flows',photo('eco-system-diagram.png','System block diagram.'),photo('eco-schematic.png','**Revision G** — schematic from our report.')),
+      collage('Drawing the board',photo('eco-pcb-layout.jpg','**PCB layout** — Revision G.'),photo('eco-sense.png','Current-sensing design.')),
+      collage('From the schematic to the bench',photo('eco-prototype1.jpg','Monitoring-board prototype.'),photo('eco-lcd.jpg','LCD bench test.')),
+      collage('Outside with the prototype',photo('eco-field-0076.jpg','Panel, meter and laptop.'),photo('eco-field-0083.jpg','MPPT controller and PV panel.')),
+      collage('A closer look at the setup',video('eco-demo1.mp4','Controller and test equipment.'),video('eco-demo3.mp4','Outdoor prototype setup.')),
+      notes('Where we left off in December','By the end of the semester, we had two separate bench demonstrations: the controller talking to a PC and the PIC18 LCD showing fixed text.',['The controller handles energy conversion; the custom board is for monitoring.','PCB release, calibrated sensing and reliable standalone telemetry are next steps.','Outdoor charging performance and delivered energy are not yet verified.'],'')
+    ],
+    microgrid: [
+      collage('Exploring the island',video('solar-demo2.mp4','Interactive island: simulated generation, demand, storage and load priority.')),
+      collage('From the control room',video('solar-demo1.mp4','Earlier control-room interface showing simulated power flow.')),
+      notes('What the simulation can show','I can change generation, demand and priorities and watch the island respond. It is a way to explore the behavior of a microgrid, not a real power system.',['Manual control remains available without hardware.','Optional serial input can map a PIC18 potentiometer to simulated solar output.','This is an educational model, not a deployed electrical system.'],'')
+    ],
+    contest: [
+      collage('Competition day',photo('rc-gripper-01.jpg','With my teammate and our RC gripper robot.')),
+      collage('The robot up close',photo('rc-gripper-02.jpg','Onboard electronics and wiring.'),photo('rc-gripper-03.jpg','Chassis and custom gripper.'),photo('rc-gripper-04.jpg','Assembled robot from the side.')),
+      collage('Getting the robot moving',video('rc-clip-8759.mp4','Competition footage.'),video('rc-clip-8765.mp4','Additional recording from the robot build.')),
+      collage('More from competition day',video('rc-clip-8789.mp4','Robot project footage.'),video('rc-clip-8794.mp4','Robot project footage.'))
+    ],
+    vex: [
+      collage('At the workshop',photo('vex-team-1.jpg','Our team robot on the workbench.'),photo('vex-team-2.jpg','A look around the competition field.')),
+      collage('A moment from VEX',{...video('vex-team-alternate.mp4','**VEX team session** — December 10, 2026.'),audio:true})
+    ]
+  };
+  const shelf=document.getElementById('book-shelf');
+  const dialog=document.getElementById('project-dialog'),stage=document.getElementById('reader-stage'),spread=document.getElementById('reader-spread'),pageLabel=document.getElementById('reader-page'),prev=document.getElementById('reader-prev'),next=document.getElementById('reader-next'),title=document.getElementById('reader-title');
+
+  // Original, synthesized paper rustle: no external music or audio files.
+  let audioCtx;
+  function unlockAudio(){
+    try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+    audioCtx ||= new Audio();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    }catch(e){}
+  }
+  document.addEventListener('pointerdown',unlockAudio,{passive:true});
+  document.addEventListener('keydown',unlockAudio);
+  function paperSound(kind){
+    if(!audioCtx||audioCtx.state!=='running')return;
+    try{
+      const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+      audioCtx ||= new Audio();
+      if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+      const pageTurn=kind==='page',duration=pageTurn?.68:.19,t=audioCtx.currentTime;
+      const buffer=audioCtx.createBuffer(1,Math.round(audioCtx.sampleRate*duration),audioCtx.sampleRate);
+      const noise=buffer.getChannelData(0);let last=0;
+      for(let i=0;i<noise.length;i++){
+        last=.48*last+.52*(Math.random()*2-1);
+        const k=i/noise.length;
+        noise[i]=last*(pageTurn?(0.6+0.4*Math.sin(k*21)**2):1);
+      }
+      const source=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+      source.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(pageTurn?1000:620,t);filter.frequency.linearRampToValueAtTime(pageTurn?2300:410,t+duration*.8);filter.Q.value=.65;
+      gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(pageTurn?.105:.095,t+.035);if(pageTurn){gain.gain.linearRampToValueAtTime(.035,t+.2);gain.gain.linearRampToValueAtTime(.09,t+.33);gain.gain.linearRampToValueAtTime(.025,t+.52);}gain.gain.exponentialRampToValueAtTime(.001,t+duration);
+      source.connect(filter).connect(gain).connect(audioCtx.destination);source.start(t);source.stop(t+duration);
+    }catch(e){}
+  }
+  const narrow=matchMedia('(max-width: 740px), (max-height: 470px)');
+  const step=()=>narrow.matches?1:2;
+  let active=null,leaves=[],page=0,resumePortfolioMusic=false;
+  const el=(tag,className,text)=>{const n=document.createElement(tag); if(className)n.className=className;if(text)n.textContent=text;return n};
+
+  const technical = {
+  "eco": {
+    "title": "A few calculations",
+    "entries": [
+      {
+        "label": "Panel sizing",
+        "formula": "P = 2 × 110 W = 220 W",
+        "text": "Nameplate power of the two panels in parallel; not measured output."
+      },
+      {
+        "label": "Battery energy",
+        "formula": "E = 12 V × 20 Ah = 240 Wh",
+        "text": "Nominal energy, not usable capacity."
+      },
+      {
+        "label": "Charging current (report estimate)",
+        "formula": "I = (0.95 × 220 W) / 14.4 V ≈ 14.5 A",
+        "text": "This exceeds the battery label's initial-current boundary (< 6 A). The calculation is a screening result, not a validated operating point."
+      }
+    ],
+    "refs": [
+      [
+        "PIC18F47Q84 datasheet",
+        "https://www.microchip.com/en-us/product/PIC18F47Q84"
+      ],
+      [
+        "INA240 datasheet",
+        "https://www.ti.com/lit/ds/symlink/ina240.pdf"
+      ],
+      [
+        "TRIRON series datasheet",
+        "https://www.epever.com/wp-content/uploads/2021/05/EPEVER-Datasheet-TRIRON.pdf"
+      ]
+    ]
+  },
+  "robot": {
+    "title": "Notes from the gantry",
+    "entries": [
+      {
+        "label": "Motion",
+        "text": "The goal was to move the tool along X, Y and Z. The NEMA 23 motors were driven by DM556T drivers."
+      },
+      {
+        "label": "Stepper motion",
+        "formula": "travel = pulses × travel per pulse",
+        "text": "A useful relation for calibration; the actual travel per pulse depends on the drive and mechanics. No measured value claimed here."
+      },
+      {
+        "label": "On the bench",
+        "text": "I helped with mechanical fit, milling, harnesses and checking electrical continuity."
+      }
+    ]
+  },
+  "future": {
+    "title": "Things I had to think about",
+    "entries": [
+      {
+        "label": "E-ink",
+        "text": "The screen doesn't need to refresh continuously. I had to decide when it should update."
+      },
+      {
+        "label": "Offline",
+        "text": "Keep routine data locally instead of relying on a server."
+      },
+      {
+        "label": "Power",
+        "text": "Deep sleep and display refresh behavior were still being tested."
+      }
+    ],
+    "refs": [
+      [
+        "Sticky hardware guide",
+        "https://www.seeedstudio.com/sticky/docs/device-guide/hardware-overview/"
+      ]
+    ]
+  },
+  "film": {
+    "title": "The camera behind the colors",
+    "entries": [
+      {
+        "label": "Capture",
+        "text": "Read each frame from the DJI camera or laptop webcam."
+      },
+      {
+        "label": "Color",
+        "text": "Apply the selected film-inspired color adjustments live, then display the processed frame."
+      },
+      {
+        "label": "Capture controls",
+        "text": "Experimented with changing filters during recording and saving the result."
+      }
+    ],
+    "refs": [
+      [
+        "OpenCV video capture guide",
+        "https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html"
+      ]
+    ]
+  },
+  "minitv": {
+    "title": "Why playback was tricky",
+    "entries": [
+      {
+        "label": "One RGB565 frame",
+        "formula": "320 × 240 × 2 = 153,600 bytes",
+        "text": "16-bit color means two bytes per pixel."
+      },
+      {
+        "label": "15 frames per second",
+        "formula": "153,600 × 15 = 2.304 MB/s",
+        "text": "Raw pixel data only; this excludes transfer overhead."
+      },
+      {
+        "label": "Frame timing",
+        "formula": "1 / 15 s ≈ 66.7 ms",
+        "text": "Audio and video timing needed more work. These are calculated targets, not measured throughput."
+      }
+    ],
+    "refs": [
+      [
+        "Waveshare 2-inch LCD manual and specs",
+        "https://www.waveshare.com/2inch-LCD-Module.htm"
+      ]
+    ]
+  },
+  "microgrid": {
+    "title": "One step in the simulation",
+    "entries": [
+      {
+        "label": "Power available",
+        "formula": "P available = P solar + P grid + P battery",
+        "text": "I allocate that power to loads according to their simulated priority."
+      },
+      {
+        "label": "Energy over time",
+        "formula": "ΔE = P × Δt",
+        "text": "The battery changes with the simulation time step, not by physically charging anything."
+      },
+      {
+        "label": "Example",
+        "formula": "30 kW × (5 / 60 h) = 2.5 kWh",
+        "text": "Idealized energy for one five-minute step. This is an illustrative calculation."
+      }
+    ],
+    "refs": [
+      [
+        "Web Serial API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API"
+      ]
+    ]
+  }
+};
+  function rich(tag,className,value=''){
+    const node=el(tag,className);String(value).split(/(\*\*[^*]+\*\*)/).forEach(text=>{if(text.startsWith('**')&&text.endsWith('**'))node.append(el('strong','',text.slice(2,-2)));else node.append(document.createTextNode(text));});return node;
+  }
+  function blueprintLeaf(data){
+    const leaf=el('section','reader-leaf tech-notebook');
+    leaf.append(el('h3','',data.title));
+    const content=el('div','tech-content');
+    for(const entry of data.entries){
+      const block=el('div','calculation-note');block.append(el('h4','',entry.label));
+      if(entry.formula)block.append(el('div','notebook-formula',entry.formula));
+      if(entry.text)block.append(rich('p','',entry.text));
+      content.append(block);
+    }
+    if(data.refs?.length){const refs=el('div','notebook-refs');refs.append(el('h4','','References'));for(const [label,url] of data.refs){const a=el('a','tech-ref',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a);}content.append(refs);}
+    leaf.append(content);return leaf;
+  }
+
+  function textLeaf(data){
+    const leaf=el('section','reader-leaf reader-text'+(data.intro?' reader-intro':''));
+    if(data.kicker)leaf.append(el('p','leaf-kicker',data.kicker));
+    leaf.append(el('h3','',data.title));
+    const body=el('div','reader-text-body');
+    if(data.text)body.append(rich('p','',data.text));
+    if(data.points?.length){const ul=el('ul');data.points.forEach(point=>ul.append(rich('li','',point)));body.append(ul)}
+    leaf.append(body);
+    if(data.picture){const img=el('img','reader-cover-picture');img.src=data.picture;img.alt='Project photograph';leaf.append(img)}
+    if(data.link){const a=el('a','reader-live-link','Open interactive demo ↗');a.href='solarpunk.html';leaf.append(a)}
+    if(data.note)leaf.append(el('p','leaf-note',data.note));
+    return leaf;
+  }
+  function collageLeaf(data){
+    const leaf=el('section','reader-leaf reader-collage');leaf.append(el('h3','',data.title));
+    const grid=el('div','collage-grid');grid.dataset.count=data.media.length;
+    data.media.forEach(item=>{
+      const slot=el('div','media-slot');const fig=el('figure',item.video?'book-video':'');const fit=(w,h)=>{if(w&&h){fig.style.setProperty('--media-ratio',String(w/h));slot.dataset.orientation=w>=h?'landscape':'portrait';if(data.media.length===2&&[...grid.children].every(n=>n.dataset.orientation==='landscape'))grid.classList.add('stacked-pair')}};
+      if(item.video){const v=el('video');v.src=item.src;v.controls=true;v.preload='metadata';v.playsInline=true;v.muted=!item.audio;v.defaultMuted=!item.audio;v.addEventListener('loadedmetadata',()=>fit(v.videoWidth,v.videoHeight));fig.append(v)}
+      else{const a=el('a');a.href=item.src;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','View photo: '+item.note);const img=el('img');img.src=item.src;img.alt=item.note;img.decoding='async';img.draggable=false;img.onload=()=>fit(img.naturalWidth,img.naturalHeight);a.append(img);fig.append(a)}
+      const caption=rich('figcaption','',item.note);if(item.source){const a=el('a','tech-ref','Source ↗');a.href=item.source;a.target='_blank';a.rel='noopener';caption.append(a)}if(item.license){const a=el('a','tech-ref','CC BY 4.0');a.href=item.license;a.target='_blank';a.rel='noopener';caption.append(a)}fig.append(caption);slot.append(fig);grid.append(slot);
+    });
+    leaf.append(grid);return leaf;
+  }
+  function buildLeaf(d){return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf(d):d.type==='blueprint'?blueprintLeaf(d):textLeaf(d)}
+  const finishVideoMusic=()=>{if(resumePortfolioMusic&&![...dialog.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)){resumePortfolioMusic=false;document.getElementById('portfolio-music')?.play().catch(()=>{});}};
+  function pauseProjectVideos(){dialog.querySelectorAll('video').forEach(v=>v.pause());finishVideoMusic();}
+  dialog.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;const background=document.getElementById('portfolio-music');if(background&&!background.paused){resumePortfolioMusic=true;background.pause();}dialog.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause();});},true);
+  for(const event of ['pause','ended','error'])dialog.addEventListener(event,e=>{if(e.target.tagName==='VIDEO')queueMicrotask(finishVideoMusic)},true);
+  function render(direction=0){
+    pauseProjectVideos();
+    spread.replaceChildren();spread.className='reader-spread';
+    const size=step(),end=Math.min(page+size,leaves.length);
+    for(let i=page;i<end;i++){const d=leaves[i];spread.append(buildLeaf(d))}
+    if(size===2&&end-page===1){spread.append(buildLeaf(null))}
+    prev.disabled=page===0;next.disabled=end>=leaves.length;
+    pageLabel.title='Swipe across the book or tap either side to turn a page';pageLabel.textContent=size===1?'Page '+(page+1)+' of '+leaves.length:'Pages '+(page+1)+(end>page+1?'–'+end:'')+' of '+leaves.length;
+    
+  }
+  function openBook(button){
+    active=button;const key=button.dataset.project,p=projects[key];if(!p)return;dialog.dataset.project=key;
+    title.textContent=key==='robot'?'University of Georgia · Plant Surgery Robot':p.title;
+    const cover=button.querySelector('.cover-main');
+    const first={type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'};
+    const pages=books[key]||[];
+    leaves=[first,...pages];if(technical[key])leaves.splice(Math.min(2,leaves.length),0,{type:'blueprint',...technical[key]});
+    page=0;render();if(!dialog.open)dialog.showModal();
+  }
+  shelf.addEventListener('click',e=>{const button=e.target.closest('.book-cover');if(!button||!shelf.contains(button))return;const original=originalBooks.find(book=>book.dataset.project===button.dataset.project);if(original)openBook(original);});
+  let sheet=null,sheetDirection=0,sheetAngle=0,turnAnimation=null;
+  function snapshot(leaf){
+    const clone=leaf.cloneNode(true);
+    clone.querySelectorAll('video').forEach((video,i)=>{
+      const src=leaf.querySelectorAll('video')[i];let poster=src.poster;
+      try{if(src.readyState>=2){const c=document.createElement('canvas');c.width=src.videoWidth;c.height=src.videoHeight;c.getContext('2d').drawImage(src,0,0);poster=c.toDataURL('image/jpeg',.75)}}catch{}
+      if(poster){const img=el('img');img.src=poster;img.alt='';video.replaceWith(img)}else{video.removeAttribute('controls');video.removeAttribute('autoplay');video.preload='none';}
+    });return clone;
+  }
+  function prepareTurn(d){
+    if(sheet&&sheetDirection===d)return;
+    resetCurl();if(!canTurn(d))return;
+    const target=page+d*step(),old=turnLeaf(d);if(!old)return;
+    const front=snapshot(old);pauseProjectVideos();const back=buildLeaf(leaves[d>0?target:target+step()-1]);
+    const faceA=el('div','paper-face paper-front'),faceB=el('div','paper-face paper-back');faceA.append(front);faceB.append(back);
+    sheet=el('div','paper-turn-sheet '+(d>0?'forward':'backward')+(step()===1?' single':''));sheet.setAttribute('aria-hidden','true');sheet.append(faceA,faceB);
+    old.replaceWith(buildLeaf(leaves[d>0?target+step()-1:target]));stage.append(sheet);sheetDirection=d;sheetAngle=0;
+  }
+  function turn(d){
+    const target=page+d*step();if(!canTurn(d)||turning)return;turning=true;paperSound('page');
+    if(reduced.matches){page=target;render();turning=false;return;}
+    prepareTurn(d);if(!sheet){page=target;render();turning=false;return;}
+    turnAnimation=sheet.animate([{transform:'rotateY('+sheetAngle+'deg)'},{transform:'rotateY('+(d>0?-180:180)+'deg)'}],{duration:Math.max(280,720*(1-Math.abs(sheetAngle)/180)),easing:'cubic-bezier(.3,.1,.2,1)',fill:'forwards'});
+    turnAnimation.onfinish=()=>{sheet?.remove();sheet=null;turnAnimation=null;page=target;render();turning=false;};
+  }
+  prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
+  document.getElementById('reader-close').onclick=()=>dialog.close();document.getElementById('reader-x').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{resetCurl();turning=false;spread.querySelectorAll('video').forEach(v=>v.pause());active?.focus({preventScroll:true});finishVideoMusic()});
+  dialog.addEventListener('keydown',e=>{if(e.target.closest('video'))return;if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}else if(e.key==='ArrowRight'){e.preventDefault();turn(1)}});
+  narrow.addEventListener('change',()=>{if(dialog.open){resetCurl();turning=false;page=Math.floor(page/step())*step();render()}});
+  let touch=null,swiped=false,turning=false;
+  const turnLeaf=d=>d>0?spread.lastElementChild:spread.firstElementChild;
+  const canTurn=d=>page+d*step()>=0&&page+d*step()<leaves.length;
+  function resetCurl(){if(turnAnimation){turnAnimation.cancel();turnAnimation=null;}if(sheet){sheet.remove();sheet=null;render();}sheetAngle=0;sheetDirection=0;}
+  stage.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||turning||e.button!==0||e.target.closest('video,button,.reader-live-link,.tech-ref'))return;
+    const box=stage.getBoundingClientRect();
+    touch={x:e.clientX,y:e.clientY,id:e.pointerId,side:e.clientX-box.left<box.width/2?-1:1,drag:false};swiped=false;
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!touch||e.pointerId!==touch.id||turning)return;
+    const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
+    if(!touch.drag&&Math.abs(dx)<12)return;
+    if(!touch.drag&&Math.abs(dx)<=Math.abs(dy)*1.15)return;
+    touch.drag=true;swiped=true;stage.setPointerCapture(e.pointerId);
+    const dir=dx<0?1:-1;if(!canTurn(dir)||reduced.matches){resetCurl();return;}
+    prepareTurn(dir);if(!sheet)return;sheetAngle=(dir>0?-1:1)*Math.min(120,Math.abs(dx)/stage.clientWidth*220);sheet.style.transform='rotateY('+sheetAngle+'deg)';
+    e.preventDefault();
+  });
+  stage.addEventListener('pointerup',e=>{
+    if(!touch||e.pointerId!==touch.id)return;
+    const dx=e.clientX-touch.x,dy=e.clientY-touch.y,wasDrag=touch.drag;
+    touch=null;
+    if(wasDrag){swiped=true;if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.15&&canTurn(dx<0?1:-1)){turn(dx<0?1:-1)}else resetCurl();e.preventDefault();return;}
+    const box=stage.getBoundingClientRect(),ratio=(e.clientX-box.left)/box.width,interactive=e.target.closest('video,button,.reader-live-link,.tech-ref')||e.ctrlKey||e.metaKey;
+    if(Math.abs(dx)<10&&Math.abs(dy)<10&&!interactive){
+      const dir=ratio<.5?-1:1;if(canTurn(dir)){swiped=true;turn(dir);}
+    }
+  });
+  stage.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch'){touch=null;resetCurl()}});
+  // Native touch gestures: follow the finger across the page, not just edge taps.
+  let finger=null;
+  stage.addEventListener('touchstart',e=>{
+    if(turning||e.touches.length!==1||e.target.closest('video,button,.reader-live-link,.tech-ref'))return;
+    const p=e.touches[0];finger={x:p.clientX,y:p.clientY,id:p.identifier,drag:false};swiped=false;
+  },{passive:true});
+  stage.addEventListener('touchmove',e=>{
+    if(!finger||turning)return;const p=[...e.touches].find(t=>t.identifier===finger.id);if(!p)return;
+    const dx=p.clientX-finger.x,dy=p.clientY-finger.y;
+    if(!finger.drag){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){finger=null;return;}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.1)return;finger.drag=true;}
+    if(e.cancelable)e.preventDefault();swiped=true;
+    const dir=dx<0?1:-1;if(!canTurn(dir)||reduced.matches){resetCurl();return;}
+    prepareTurn(dir);if(sheet){sheetAngle=(dir>0?-1:1)*Math.min(150,Math.abs(dx)/stage.clientWidth*300);sheet.style.transform='rotateY('+sheetAngle+'deg)';}
+  },{passive:false});
+  stage.addEventListener('touchend',e=>{
+    if(!finger)return;const p=[...e.changedTouches].find(t=>t.identifier===finger.id);if(!p)return;
+    const dx=p.clientX-finger.x,dy=p.clientY-finger.y,dragged=finger.drag;finger=null;
+    if(dragged||Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15){
+      if(e.cancelable)e.preventDefault();swiped=true;const d=dx<0?1:-1;
+      if(Math.abs(dx)>35&&canTurn(d))turn(d);else resetCurl();return;
+    }
+    if(Math.abs(dx)<10&&Math.abs(dy)<10){const r=stage.getBoundingClientRect(),d=p.clientX<r.left+r.width/2?-1:1;if(canTurn(d)){if(e.cancelable)e.preventDefault();swiped=true;turn(d);}}
+  },{passive:false});
+  stage.addEventListener('touchcancel',()=>{finger=null;if(!turning)resetCurl()});
+  stage.addEventListener('dragstart',e=>{if(!e.target.closest('video'))e.preventDefault()});
+  stage.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true);
+  const labels={microgrid:'Solarpunk Lab',eco:'Campus Eco Charge',robot:'Plant Surgery Robot',future:'future.me',film:'film.me',minitv:'Mini TV',contest:'RC Gripper Robot',vex:'VEX Robotics'};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let auto=!reduced.matches,interactionUntil=0,hovered=false,drag=null,hadDrag=false,current=null,scrollFrame=0,shelfVisible=true;
+  const originalBooks=[...shelf.querySelectorAll('.book-cover')];
+  const coverBooks=()=>[...shelf.querySelectorAll('.book-cover:not([hidden])')];
+  const visibleOriginals=()=>originalBooks.filter(book=>!book.hidden);
+  let settleTimer=0,touchingShelf=false;
+  function decorate(){
+    shelf.querySelectorAll('.book-cover').forEach(book=>{
+      const key=book.dataset.project;
+      const badge=el('span','book-motion-title',labels[key]||projects[key].title);badge.setAttribute('aria-hidden','true');book.prepend(badge);
+      const head=book.querySelector('h3'),kind=book.querySelector('.cover-kind'),sub=book.querySelector('.cover-subtitle');
+      if(head&&kind){kind.after(head);if(sub)head.after(sub);head.hidden=true;book.classList.add('title-outside');}
+      const photos=book.querySelector('.cover-photos'),lines=book.querySelector('.cover-lines');
+      const art=el('div','cover-art');
+      if(photos){book.classList.add('photo-cover');photos.before(art);art.append(photos);}else if(lines){book.classList.add('text-cover');lines.replaceWith(art);}else{book.classList.add('text-cover');(sub||head).after(art);}
+
+    });
+  }
+  decorate();
+  function rebuildLoop(){
+    shelf.querySelectorAll('[data-loop-copy]').forEach(book=>book.remove());
+    const originals=visibleOriginals();
+    shelf.classList.toggle('looping',originals.length>1);
+    if(originals.length<2)return;
+    const copy=book=>{const clone=book.cloneNode(true);clone.dataset.loopCopy='true';clone.removeAttribute('data-category');clone.setAttribute('aria-hidden','true');clone.tabIndex=-1;return clone;};
+    shelf.prepend(...originals.map(copy));shelf.append(...originals.map(copy));
+  }
+  const centerOffset=book=>book.offsetLeft+book.offsetWidth/2-shelf.clientWidth/2;
+  function normalizeLoop(){
+    if(drag||touchingShelf||!current?.hasAttribute('data-loop-copy'))return;
+    const original=visibleOriginals().find(book=>book.dataset.project===current.dataset.project);if(!original)return;
+    const shift=centerOffset(original)-centerOffset(current);
+    shelf.scrollTo({left:shelf.scrollLeft+shift,behavior:'instant'});current=original;updateShelf();
+  }
+  function updateShelf(){
+    const list=coverBooks();
+    if(!list.length)return;
+    const center=shelf.scrollLeft+shelf.clientWidth/2;
+    let closest=null,best=Infinity;
+    list.forEach(book=>{const delta=book.offsetLeft+book.offsetWidth/2-center;const abs=Math.abs(delta);if(abs<best){best=abs;closest=book;}
+      const distance=Math.min(1,abs/(book.offsetWidth+42));book.style.setProperty('--book-tilt',Math.max(-8,Math.min(8,delta/75))+'deg');book.style.setProperty('--book-scale',String(1.04-distance*.22));book.style.setProperty('--title-opacity',String(1-distance*.36));book.style.setProperty('--book-drop',distance*21+'px');});
+    current=closest;list.forEach(book=>book.classList.toggle('is-current',book===closest));
+
+  }
+  function centerBook(book,smooth=true){
+    if(!book)return;
+    shelf.scrollTo({left:centerOffset(book),behavior:smooth&&!reduced.matches?'smooth':'instant'});
+  }
+  function slide(d,manual=false){normalizeLoop();const list=coverBooks();if(visibleOriginals().length<2)return;const i=list.indexOf(current);const target=list[i+d];if(!target)return;centerBook(target);}
+  const bump=()=>{interactionUntil=Date.now()+3500};
+
+  shelf.addEventListener('scroll',()=>{if(!scrollFrame){scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;updateShelf()})}clearTimeout(settleTimer);settleTimer=setTimeout(()=>{updateShelf();normalizeLoop()},170)},{passive:true});
+  function resizeShelf(){const originals=visibleOriginals(),first=originals[0];if(!first)return;const selected=originals.find(book=>book.dataset.project===current?.dataset.project)||first;shelf.style.setProperty('--shelf-pad',originals.length>1?'7px':Math.max(7,(shelf.clientWidth-first.offsetWidth)/2)+'px');centerBook(selected,false);updateShelf();}
+  window.addEventListener('resize',resizeShelf);rebuildLoop();requestAnimationFrame(resizeShelf);
+  shelf.addEventListener('mouseenter',()=>hovered=true);shelf.addEventListener('mouseleave',()=>{hovered=false;bump()});
+  shelf.addEventListener('touchstart',()=>{touchingShelf=true;bump()},{passive:true});shelf.addEventListener('touchend',()=>{touchingShelf=false;clearTimeout(settleTimer);settleTimer=setTimeout(()=>{updateShelf();normalizeLoop()},170)},{passive:true});shelf.addEventListener('touchcancel',()=>{touchingShelf=false;normalizeLoop()},{passive:true});shelf.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>4){bump();}},{passive:true});shelf.addEventListener('focusin',bump);
+  shelf.addEventListener('keydown',e=>{if(e.target!==shelf&&!e.target.classList.contains('book-cover'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();bump();slide(e.key==='ArrowLeft'?-1:1,true)}});
+  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{current=null;bump();rebuildLoop();requestAnimationFrame(resizeShelf)}));
+  shelf.addEventListener('pointerdown',e=>{bump();if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,y:e.clientY,left:shelf.scrollLeft};hadDrag=false});
+  shelf.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-drag.y)*1.3){hadDrag=true;shelf.setPointerCapture(e.pointerId);shelf.style.scrollSnapType='none';shelf.scrollLeft=drag.left-dx;e.preventDefault()}});
+  const endDrag=()=>{drag=null;shelf.style.scrollSnapType='';bump();};
+  shelf.addEventListener('pointerup',endDrag);shelf.addEventListener('pointercancel',endDrag);shelf.addEventListener('lostpointercapture',endDrag);
+  shelf.addEventListener('click',e=>{if(hadDrag){e.preventDefault();e.stopPropagation();hadDrag=false}},true);
+  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{shelfVisible=entries[0].isIntersecting},{threshold:.35}).observe(shelf);
+  setInterval(()=>{if(auto&&!hovered&&!drag&&!dialog.open&&!document.hidden&&shelfVisible&&Date.now()>interactionUntil&&!shelf.closest('[hidden]'))slide(1)},2000);
+})();

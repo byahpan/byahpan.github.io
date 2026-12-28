@@ -670,10 +670,23 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
 .portfolio-glass{max-width:1560px;margin-inline:auto}
 @media(max-width:700px){.portfolio-nav{flex-wrap:wrap;gap:6px}.portfolio-hero{min-height:100svh;padding:105px 0 70px}.portfolio-wordmark{font-size:clamp(28px,7.1vw,52px);gap:8px}}
 </style>
-</head>
-<body><div class="pondWallpaper" aria-hidden="true"><canvas id="landscapeWallpaper" aria-hidden="true"></canvas><div class="pondWash"></div><canvas id="pondAtmosphere"></canvas></div><div class="ambientField" aria-hidden="true"><i style="--x:0.0%;--y:0.0%;--duration:12s;--delay:0s"></i><i style="--x:19.7%;--y:33.7%;--duration:13s;--delay:-3s"></i><i style="--x:39.4%;--y:67.4%;--duration:14s;--delay:-6s"></i><i style="--x:59.099999999999994%;--y:1.1000000000000085%;--duration:15s;--delay:-9s"></i><i style="--x:78.8%;--y:34.80000000000001%;--duration:16s;--delay:-12s"></i><i style="--x:98.5%;--y:68.5%;--duration:17s;--delay:-15s"></i><i style="--x:18.19999999999999%;--y:2.200000000000017%;--duration:18s;--delay:-18s"></i><i style="--x:37.900000000000006%;--y:35.900000000000034%;--duration:12s;--delay:-21s"></i><i style="--x:57.599999999999994%;--y:69.60000000000002%;--duration:13s;--delay:-24s"></i><i style="--x:77.29999999999998%;--y:3.3000000000000114%;--duration:14s;--delay:-27s"></i><i style="--x:97.0%;--y:37.0%;--duration:15s;--delay:-30s"></i><i style="--x:16.69999999999999%;--y:70.70000000000005%;--duration:16s;--delay:-33s"></i><i style="--x:36.39999999999998%;--y:4.400000000000034%;--duration:17s;--delay:-36s"></i><i style="--x:56.099999999999966%;--y:38.10000000000002%;--duration:18s;--delay:-39s"></i><i style="--x:75.80000000000001%;--y:71.80000000000007%;--duration:12s;--delay:-42s"></i></div>
+<style>
+.solar-music-toggle{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;width:46px;height:46px;display:grid;place-items:center;border:1px solid #d2eeae68;border-radius:50%;background:#173d34e8;color:#f1fadf;cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 4px 20px #10282055}
+.solar-music-toggle svg{width:20px;height:20px;fill:currentColor}
+.solar-music-toggle .pause-icon,.solar-music-toggle[aria-pressed="true"] .play-icon{display:none}
+.solar-music-toggle[aria-pressed="true"] .pause-icon{display:block}
+.solar-music-toggle:focus-visible{outline:2px solid #e0f4bd;outline-offset:3px}
+.solar-return{display:inline-block;color:inherit;text-decoration:underline;margin-top:12px}
+</style><style>
+/* User-provided portrait-rotated landscape, displayed upright. */
+#landscapeWallpaper{visibility:hidden!important}
+.solar-landscape-image{position:absolute;left:50%;top:50%;width:100vh;height:100vw;background:url('assets/solarpunk-landscape.jpg') center/cover no-repeat;transform:translate(-50%,-50%) rotate(-90deg)}
+.pondWallpaper .pondWash{background:linear-gradient(180deg,rgba(7,31,29,.13),rgba(7,36,30,.30));}
+@supports(height:100dvh){.solar-landscape-image{width:100dvh}}
+</style></head>
+<body><div class="pondWallpaper" aria-hidden="true"><div class="solar-landscape-image"></div><canvas id="landscapeWallpaper" aria-hidden="true"></canvas><div class="pondWash"></div><canvas id="pondAtmosphere"></canvas></div><div class="ambientField" aria-hidden="true"><i style="--x:0.0%;--y:0.0%;--duration:12s;--delay:0s"></i><i style="--x:19.7%;--y:33.7%;--duration:13s;--delay:-3s"></i><i style="--x:39.4%;--y:67.4%;--duration:14s;--delay:-6s"></i><i style="--x:59.099999999999994%;--y:1.1000000000000085%;--duration:15s;--delay:-9s"></i><i style="--x:78.8%;--y:34.80000000000001%;--duration:16s;--delay:-12s"></i><i style="--x:98.5%;--y:68.5%;--duration:17s;--delay:-15s"></i><i style="--x:18.19999999999999%;--y:2.200000000000017%;--duration:18s;--delay:-18s"></i><i style="--x:37.900000000000006%;--y:35.900000000000034%;--duration:12s;--delay:-21s"></i><i style="--x:57.599999999999994%;--y:69.60000000000002%;--duration:13s;--delay:-24s"></i><i style="--x:77.29999999999998%;--y:3.3000000000000114%;--duration:14s;--delay:-27s"></i><i style="--x:97.0%;--y:37.0%;--duration:15s;--delay:-30s"></i><i style="--x:16.69999999999999%;--y:70.70000000000005%;--duration:16s;--delay:-33s"></i><i style="--x:36.39999999999998%;--y:4.400000000000034%;--duration:17s;--delay:-36s"></i><i style="--x:56.099999999999966%;--y:38.10000000000002%;--duration:18s;--delay:-39s"></i><i style="--x:75.80000000000001%;--y:71.80000000000007%;--duration:12s;--delay:-42s"></i></div>
 <section class="portfolio-welcome" aria-label="Welcome">
-<nav class="portfolio-nav" aria-label="Project navigation"><a href="#welcome">solarpunk.lab</a><div class="portfolio-nav-links"><a href="#about">Introduction</a><a href="#interactive-island">Live demo</a><a href="#project-brief">Project brief</a></div></nav>
+<nav class="portfolio-nav" aria-label="Project navigation"><a href="#welcome">solarpunk.lab</a><div class="portfolio-nav-links"><a href="index.html">&#8592; Portfolio</a><a href="#about">Introduction</a><a href="#interactive-island">Live demo</a><a href="#project-brief">Project brief</a></div></nav>
 <div class="portfolio-hero" id="welcome"><div class="portfolio-wordmark" role="heading" aria-level="1"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3L7.3 32.7"/></svg>solarpunk.lab</div><p class="portfolio-tagline">an experiment for a better tomorrow.</p><a class="portfolio-button" href="#interactive-island">Explore the island &darr;</a></div>
 <div class="portfolio-glass" id="about"><h2>A living island, powered together.</h2><p>What if renewable energy could be explored through a world that feels alive? Solarpunk Lab is an interactive educational microgrid experiment combining embedded systems, energy management and a miniature animated community.</p><p>Change solar output, experience a power shortage, and discover how an island keeps its hospital, homes and factory powered.</p><a class="portfolio-button" href="#interactive-island">Try the live demo &darr;</a></div></section>
 <main id="interactive-island">
@@ -703,7 +716,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
 </section><section class="panel buildings"><h2>Community needs</h2><div class="flow" id="loads"></div></section><section class="panel eventPanel"><div class="row"><h2>Event log</h2><button id="export">Export CSV</button></div><div id="log" class="log" aria-live="polite"></div></section></aside>
 </div>
 
-<footer>Illustrative weather follows solar input; wallpaper is decorative and its animation settings are embedded as JSON; island ferries, sailboats, beach visitors, ocean wildlife, railways, hills and interface ecology are decorative and do not alter electrical demand; nighttime lights represent served electrical loads (no separate lamp demand); transport (including decorative train vapor), farm and tethered airborne wind turbines are visual concepts, not separately modeled loads or generation. Educational simulated microgrid only. 60 kWh idealized battery, 30 kW maximum charge/discharge, 5-minute steps; no losses, protection coordination, real electrical connections or grid synchronization. Values are illustrative, not engineering ratings.</footer>
+<footer>Illustrative weather follows solar input; wallpaper is decorative and its animation settings are embedded as JSON; island ferries, sailboats, beach visitors, ocean wildlife, railways, hills and interface ecology are decorative and do not alter electrical demand; nighttime lights represent served electrical loads (no separate lamp demand); transport (including decorative train vapor), farm and tethered airborne wind turbines are visual concepts, not separately modeled loads or generation. Educational simulated microgrid only. 60 kWh idealized battery, 30 kW maximum charge/discharge, 5-minute steps; no losses, protection coordination, real electrical connections or grid synchronization. Values are illustrative, not engineering ratings.<br><a class="solar-return" href="index.html">&#8592; Back to portfolio</a></footer>
 </main>
 <section class="portfolio-prd" id="project-brief"><div class="portfolio-glass"><h2>Project brief</h2><p><strong>The goal:</strong> make renewable energy and community load management easier to understand through a hands-on visual experiment.</p><div class="portfolio-grid">
 <article class="portfolio-feature"><h3>The problem</h3><p>Microgrid power balance and load shedding can be difficult to visualize, especially during changing sunlight or supply outages.</p></article>
@@ -1545,5 +1558,28 @@ h.addEventListener('pointermove',e=>{if(active!==e.pointerId)return;let d=e.clie
 function stop(e){if(active!==e.pointerId)return;active=null;row.classList.remove('dragging');if(!moved&&e.type==='pointerup'){let base=scene.getBoundingClientRect().height;setHeight(base<innerHeight*.78?Math.min(max(),innerHeight*.88):Math.max(min(),innerHeight*.52));}}h.addEventListener('pointerup',stop);h.addEventListener('pointercancel',stop);
 h.addEventListener('keydown',e=>{let v=scene.getBoundingClientRect().height;if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();setHeight(v-36)}else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();setHeight(v+36)}else if(e.key==='Home'){e.preventDefault();scene.style.height='';custom=false;sync()}else if(e.key==='End'){e.preventDefault();setHeight(max())}else if(e.key==='Enter'||e.key===' '){e.preventDefault();setHeight(v<innerHeight*.78?innerHeight*.88:innerHeight*.52)}});
 h.addEventListener('dblclick',()=>{scene.style.height='';custom=false;sync()});window.addEventListener('resize',()=>{if(custom)setHeight(scene.getBoundingClientRect().height);sync()});if(window.ResizeObserver)new ResizeObserver(sync).observe(scene);sync();
+})();
+</script><audio id="solar-music" autoplay loop preload="auto" src="assets/solarpunk-music.webm"></audio>
+<button id="solar-music-toggle" class="solar-music-toggle" type="button" aria-pressed="false" aria-label="Play background music" title="Play background music">
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+<svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+</button>
+<script>
+(()=>{
+ const audio=document.getElementById('solar-music'),toggle=document.getElementById('solar-music-toggle');
+ audio.volume=.18;
+ const update=()=>{const playing=!audio.paused&&!audio.ended,label=playing?'Pause background music':'Play background music';toggle.setAttribute('aria-pressed',String(playing));toggle.setAttribute('aria-label',label);toggle.title=label};
+ toggle.addEventListener('click',()=>{if(audio.paused)audio.play().catch(update);else audio.pause()});
+ ['play','pause','ended','error'].forEach(event=>audio.addEventListener(event,update));update();audio.play().catch(update);
+})();
+</script><script>
+(()=>{const audio=document.getElementById('solar-music'),toggle=document.getElementById('solar-music-toggle');if(!audio)return;let pending=true;
+const attempt=()=>{if(!pending||!audio.paused)return;audio.play().then(()=>{pending=false;clean()}).catch(()=>{})};
+const retry=e=>{if(toggle?.contains(e.target))return;attempt()};
+const clean=()=>{document.removeEventListener('pointerdown',retry,true);document.removeEventListener('touchend',retry,true);document.removeEventListener('keydown',retry,true)};
+audio.addEventListener('playing',()=>{pending=false;clean()});
+toggle?.addEventListener('click',()=>{pending=false;clean()});
+document.addEventListener('pointerdown',retry,true);document.addEventListener('touchend',retry,true);document.addEventListener('keydown',retry,true);
+window.addEventListener('pageshow',attempt,{once:true});attempt();
 })();
 </script></body></html>
