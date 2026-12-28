@@ -1,0 +1,80 @@
+/* A restrained, warm shimmer on the portfolio's header lettering. */
+@keyframes header-glimmer {
+  0%, 28%, 100% { text-shadow: 0 1px 9px #101d0faa; }
+  42%, 49% { text-shadow: 0 0 5px #f5fbd5a8, 0 0 15px #dcec9c80, 0 1px 9px #102a19; }
+  64% { text-shadow: 0 0 3px #e7f2bf55, 0 1px 9px #102a19; }
+}
+.header .wordmark, .header .wordmark span, .header .header-right,
+.header .nav a, .top .brand, .top nav a {
+  animation: header-glimmer 6.4s ease-in-out infinite;
+}
+.header .header-right { animation-delay: 1.1s; }
+.header .nav a, .top nav a { animation-delay: .35s; }
+.header .nav a:nth-child(2n), .top nav a:nth-child(2n) { animation-delay: .7s; }
+.header .wordmark:hover, .header .nav a:hover, .top .brand:hover, .top nav a:hover {
+  animation: none;
+  text-shadow: 0 0 7px #f4fbd5d0, 0 0 18px #bdde8680;
+}
+
+/* Browsers don't reliably animate native GIF cursors: this miniature butterfly
+   is drawn with CSS and follows only an actual mouse on interactive elements. */
+.butterfly-cursor {
+  position: fixed; top: 0; left: 0; z-index: 2147483647;
+  width: 26px; height: 24px; margin: 0; padding: 0;
+  pointer-events: none !important; user-select: none;
+  transform: translate3d(-100px,-100px,0);
+  filter: drop-shadow(0 0 3px #e5f8b0b0) drop-shadow(0 0 7px #e3e7a380);
+}
+.butterfly-cursor[hidden] { display: none !important; }
+.butterfly-wing { position: absolute; top: 4px; width: 11px; height: 17px; transform-origin: 100% 50%; }
+.butterfly-wing::before, .butterfly-wing::after {
+  content: ""; position: absolute; right: 0;
+  border: 1px solid #fff2c8; box-sizing: border-box;
+  background: radial-gradient(ellipse at 29% 22%,#ffffde 0 9%,transparent 12%),
+              radial-gradient(ellipse at 59% 57%,#dbf3b2 0 14%,transparent 17%),
+              linear-gradient(135deg,#fff4bf 1%,#cee99e 32%,#7ba77a 70%,#376851);
+}
+.butterfly-wing::before { width: 11px; height: 11px; top: 0; border-radius: 85% 45% 50% 20%; transform: rotate(13deg); }
+.butterfly-wing::after { width: 8px; height: 8px; bottom: 0; border-radius: 35% 10% 85% 65%; }
+.butterfly-wing.left { left: 2px; animation: flutter-left .38s ease-in-out infinite alternate; }
+.butterfly-wing.right { right: 2px; transform-origin: 0 50%; animation: flutter-right .38s ease-in-out infinite alternate; }
+.butterfly-wing.right::before, .butterfly-wing.right::after { right: auto; left: 0; transform: scaleX(-1) rotate(13deg); }
+.butterfly-wing.right::after { transform: scaleX(-1); }
+@keyframes flutter-left { from { transform: scaleX(1) rotate(-9deg); } to { transform: scaleX(.38) rotate(10deg); } }
+@keyframes flutter-right { from { transform: scaleX(1) rotate(9deg); } to { transform: scaleX(.38) rotate(-10deg); } }
+.butterfly-body { position: absolute; top: 6px; left: 12px; width: 2px; height: 14px; border-radius: 99px; background: #fff3bd; box-shadow: 0 0 2px #314f38; }
+.butterfly-body::before, .butterfly-body::after { content: ""; position: absolute; width: 4px; height: 5px; border-top: 1px solid #fff2bf; top: -3px; }
+.butterfly-body::before { right: 1px; border-left: 1px solid #fff2bf; border-radius: 4px 0 0 0; transform: rotate(24deg); }
+.butterfly-body::after { left: 1px; border-right: 1px solid #fff2bf; border-radius: 0 4px 0 0; transform: rotate(-24deg); }
+.butterfly-spark { position: absolute; width: 7px; height: 7px; background: #fffbd7; clip-path: polygon(50% 0%,57% 40%,100% 50%,57% 60%,50% 100%,43% 60%,0% 50%,43% 40%); animation: butterfly-twinkle 1.3s ease-in-out infinite alternate; }
+.butterfly-spark.one { top: -2px; right: -1px; }
+.butterfly-spark.two { bottom: -1px; left: -1px; width: 5px; height: 5px; animation-delay: -.7s; }
+@keyframes butterfly-twinkle { 0%, 30% { opacity: .2; transform: scale(.5); } 100% { opacity: 1; transform: scale(1.2); } }
+.butterfly-cursor.flutter-click .butterfly-spark { animation: butterfly-click .36s ease-out; }
+@keyframes butterfly-click { 0% { transform: scale(.5); opacity: .5; } 35% { transform: scale(2.3); opacity: 1; } 100% { transform: scale(.65); opacity: .15; } }
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .butterfly-target, .butterfly-target * { cursor: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .wordmark, .header .wordmark span, .header .header-right, .header .nav a, .top .brand, .top nav a { animation: none; }
+  .butterfly-cursor { display: none !important; }
+}
+
+/* Illustrated butterfly sprite and tiny, independently fading doodle particles. */
+.butterfly-cursor { width: 34px; height: 34px; filter: drop-shadow(0 0 3px #c3e3f2a0) drop-shadow(0 0 6px #ebf5d570); }
+.butterfly-sprite { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; display:none; }
+.butterfly-cursor.has-sprite .butterfly-sprite { display:block; }
+.butterfly-cursor.has-sprite .butterfly-wing, .butterfly-cursor.has-sprite .butterfly-body { display:none; }
+.butterfly-cursor .butterfly-spark { background:#e8f4ff; }
+.butterfly-cursor.flutter-click .butterfly-sprite { animation: butterfly-pop .32s ease-out; }
+@keyframes butterfly-pop { 0%,100% { transform:scale(1); } 40% { transform:scale(1.23); } }
+.butterfly-trail { position:fixed; inset:0; pointer-events:none !important; z-index:2147483646; overflow:hidden; }
+.butterfly-particle { position:absolute; width:var(--size); height:var(--size); pointer-events:none !important; animation: doodle-fade var(--life) ease-out forwards; }
+.butterfly-particle.bubble { border:1.1px solid #c5e4ff; border-radius:50%; background:radial-gradient(circle at 25% 21%,#faffedaa 0 11%,transparent 18%), radial-gradient(circle at 72% 80%,#b2d8e33d,transparent 60%); box-shadow:0 0 4px #add9f78f,inset 0 0 2px #f2f9e666; }
+.butterfly-particle.star { background:#e9f3ff; clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%); filter:drop-shadow(0 0 4px #d7f0ff); }
+@keyframes doodle-fade {
+  0% { opacity:.9; transform:translate(-50%,-50%) scale(.65) rotate(0); }
+  27% { opacity:.85; transform:translate(calc(-50% + var(--dx)*.25),calc(-50% + var(--dy)*.25)) scale(1) rotate(calc(var(--tilt)*.25)); }
+  100% { opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.5) rotate(var(--tilt)); }
+}
+@media (prefers-reduced-motion:reduce) { .butterfly-trail { display:none !important; } }
