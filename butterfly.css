@@ -1,11 +1,11 @@
 /* Shared header shimmer: bright at rest, quiet on interaction. */
 @keyframes header-glimmer {
-  0%, 100% { text-shadow: 0 0 5px #fcffe2bd, 0 0 12px #f0f9c480, 0 1px 5px #102a19; }
-  50% { text-shadow: 0 0 8px #ffffe9e0, 0 0 20px #e6f6c39c, 0 1px 5px #102a19; }
+  0%, 100% { text-shadow: 0 0 5px #fcffe2aa, 0 0 12px #f0f9c473, 0 1px 5px #102a19; }
+  50% { text-shadow: 0 0 8px #ffffe9ca, 0 0 20px #e6f6c38c, 0 1px 5px #102a19; }
 }
 :is(.header .wordmark,.header .wordmark span,.header .header-right,.header .nav a,
     .top .brand,.top nav a,.portfolio-nav a,.glimmer-link) {
-  text-shadow: 0 0 6px #fcffe2bd, 0 0 14px #e6f6c380, 0 1px 5px #102a19;
+  text-shadow: 0 0 6px #fcffe2aa, 0 0 14px #e6f6c373, 0 1px 5px #102a19;
   animation: header-glimmer 6.4s ease-in-out infinite;
 }
 .header .header-right { animation-delay: 1.1s; }
@@ -72,20 +72,20 @@
 }
 
 /* Illustrated butterfly sprite and tiny, independently fading doodle particles. */
-.butterfly-cursor { width: 34px; height: 34px; filter: drop-shadow(0 0 3px #ffffffa0) drop-shadow(0 0 6px #f3f7e570); }
-.butterfly-sprite { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; display:none; filter:grayscale(1) brightness(1.45); }
+.butterfly-cursor { width: 34px; height: 34px; filter: drop-shadow(0 0 3px #ffffff90) drop-shadow(0 0 6px #f3f7e565); }
+.butterfly-sprite { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; display:none; filter:url(#butterfly-ink-outline); }
 .butterfly-cursor.has-sprite .butterfly-sprite { display:block; }
 .butterfly-cursor.has-sprite .butterfly-wing, .butterfly-cursor.has-sprite .butterfly-body { display:none; }
-.butterfly-cursor .butterfly-spark { background:#fff; }
+.butterfly-cursor .butterfly-spark { background:#ffffffe6; }
 .butterfly-cursor.flutter-click .butterfly-sprite { animation: butterfly-pop .32s ease-out; }
 @keyframes butterfly-pop { 0%,100% { transform:scale(1); } 40% { transform:scale(1.23); } }
 .butterfly-trail { position:fixed; inset:0; pointer-events:none !important; z-index:2147483646; overflow:hidden; }
 .butterfly-particle { position:absolute; width:var(--size); height:var(--size); pointer-events:none !important; animation: doodle-fade var(--life) ease-out forwards; }
-.butterfly-particle.bubble { border:1.1px solid #c5e4ff; border-radius:50%; background:radial-gradient(circle at 25% 21%,#faffedaa 0 11%,transparent 18%), radial-gradient(circle at 72% 80%,#b2d8e33d,transparent 60%); box-shadow:0 0 4px #add9f78f,inset 0 0 2px #f2f9e666; }
-.butterfly-particle.star { background:#e9f3ff; clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%); filter:drop-shadow(0 0 4px #d7f0ff); }
+.butterfly-particle.bubble { border:1.1px solid #c5e4ff; border-radius:50%; background:radial-gradient(circle at 25% 21%,#faffed99 0 11%,transparent 18%), radial-gradient(circle at 72% 80%,#b2d8e33d,transparent 60%); box-shadow:0 0 4px #add9f781,inset 0 0 2px #f2f9e65c; }
+.butterfly-particle.star { background:#e9f3ff; clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%); filter:drop-shadow(0 0 4px #d7f0ffe6); }
 @keyframes doodle-fade {
-  0% { opacity:.9; transform:translate(-50%,-50%) scale(.65) rotate(0); }
-  27% { opacity:.85; transform:translate(calc(-50% + var(--dx)*.25),calc(-50% + var(--dy)*.25)) scale(1) rotate(calc(var(--tilt)*.25)); }
+  0% { opacity:.81; transform:translate(-50%,-50%) scale(.65) rotate(0); }
+  27% { opacity:.765; transform:translate(calc(-50% + var(--dx)*.25),calc(-50% + var(--dy)*.25)) scale(1) rotate(calc(var(--tilt)*.25)); }
   100% { opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.5) rotate(var(--tilt)); }
 }
 @media (prefers-reduced-motion:reduce) { .butterfly-trail { display:none !important; } }

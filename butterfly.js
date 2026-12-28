@@ -8,6 +8,21 @@
   for (const c of ['butterfly-wing left','butterfly-wing right','butterfly-body','butterfly-spark one','butterfly-spark two']) {
     const el = document.createElement('span'); el.className = c; cursor.append(el);
   }
+  // Convert blue pencil strokes to ivory while making the pale wing fill transparent.
+  // Alpha is derived from both the original transparency and the pixel luminance,
+  // preserving the exact animated contour without covering the landscape.
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('width','0');svg.setAttribute('height','0');
+  svg.style.cssText='position:absolute;pointer-events:none;width:0;height:0;overflow:hidden';
+  const defs=document.createElementNS(ns,'defs'),outline=document.createElementNS(ns,'filter');
+  outline.setAttribute('id','butterfly-ink-outline');
+  outline.setAttribute('color-interpolation-filters','sRGB');
+  const matrix=document.createElementNS(ns,'feColorMatrix');
+  matrix.setAttribute('type','matrix');
+  matrix.setAttribute('values','0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .87  -.66 -2.22 -.22 2.7 0');
+  outline.append(matrix);defs.append(outline);svg.append(defs);document.body.append(svg);
   const sprite = document.createElement('img');
   sprite.className = 'butterfly-sprite'; sprite.alt = ''; sprite.draggable = false;
   sprite.addEventListener('load', () => cursor.classList.add('has-sprite'));
