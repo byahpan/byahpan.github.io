@@ -1,19 +1,30 @@
-/* A restrained, warm shimmer on the portfolio's header lettering. */
+/* Shared header shimmer: bright at rest, quiet on interaction. */
 @keyframes header-glimmer {
-  0%, 28%, 100% { text-shadow: 0 1px 9px #101d0faa; }
-  42%, 49% { text-shadow: 0 0 5px #f5fbd5a8, 0 0 15px #dcec9c80, 0 1px 9px #102a19; }
-  64% { text-shadow: 0 0 3px #e7f2bf55, 0 1px 9px #102a19; }
+  0%, 100% { text-shadow: 0 0 5px #fcffe2bd, 0 0 12px #f0f9c480, 0 1px 5px #102a19; }
+  50% { text-shadow: 0 0 8px #ffffe9e0, 0 0 20px #e6f6c39c, 0 1px 5px #102a19; }
 }
-.header .wordmark, .header .wordmark span, .header .header-right,
-.header .nav a, .top .brand, .top nav a {
+:is(.header .wordmark,.header .wordmark span,.header .header-right,.header .nav a,
+    .top .brand,.top nav a,.portfolio-nav a,.glimmer-link) {
+  text-shadow: 0 0 6px #fcffe2bd, 0 0 14px #e6f6c380, 0 1px 5px #102a19;
   animation: header-glimmer 6.4s ease-in-out infinite;
 }
 .header .header-right { animation-delay: 1.1s; }
-.header .nav a, .top nav a { animation-delay: .35s; }
-.header .nav a:nth-child(2n), .top nav a:nth-child(2n) { animation-delay: .7s; }
-.header .wordmark:hover, .header .nav a:hover, .top .brand:hover, .top nav a:hover {
-  animation: none;
-  text-shadow: 0 0 7px #f4fbd5d0, 0 0 18px #bdde8680;
+.header .nav a,.top nav a,.portfolio-nav a { animation-delay: .35s; }
+.header .nav a:nth-child(2n),.top nav a:nth-child(2n),.portfolio-nav a:nth-child(2n) { animation-delay: .7s; }
+/* Hover is intentionally softer than the idle shine. Touch uses :active below. */
+@media (any-hover:hover) {
+  :is(.header .wordmark:hover,.header .wordmark:hover span,.header .header-right:hover,
+      .header .nav a:hover,.top .brand:hover,.top nav a:hover,.portfolio-nav a:hover,.glimmer-link:hover) {
+    animation:none; text-shadow:0 1px 4px #102a1980;
+  }
+}
+:is(.header .wordmark:active,.header .wordmark:active span,.header .header-right:active,
+    .header .nav a:active,.top .brand:active,.top nav a:active,.portfolio-nav a:active,.glimmer-link:active) {
+  animation:none; text-shadow:0 1px 4px #102a1980;
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.header .wordmark,.header .wordmark span,.header .header-right,.header .nav a,
+      .top .brand,.top nav a,.portfolio-nav a,.glimmer-link) { animation:none; }
 }
 
 /* Browsers don't reliably animate native GIF cursors: this miniature butterfly
