@@ -59,35 +59,71 @@
   const shelf=document.getElementById('book-shelf');
   const dialog=document.getElementById('project-dialog'),stage=document.getElementById('reader-stage'),spread=document.getElementById('reader-spread'),pageLabel=document.getElementById('reader-page'),prev=document.getElementById('reader-prev'),next=document.getElementById('reader-next'),title=document.getElementById('reader-title');
 
-  // Original, synthesized paper rustle: no external music or audio files.
+  // Short UI ticks and a separate page-flip effect, unlocked by user interaction.
   let audioCtx;
   function unlockAudio(){
-    try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
-    audioCtx ||= new Audio();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    try{
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)return;
+      audioCtx ||= new Audio();
+      if(audioCtx.state==='suspended')return audioCtx.resume().catch(()=>{});
     }catch(e){}
   }
   document.addEventListener('pointerdown',unlockAudio,{passive:true});
   document.addEventListener('keydown',unlockAudio);
-  function paperSound(kind){
-    if(!audioCtx||audioCtx.state!=='running')return;
-    try{
-      const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
-      audioCtx ||= new Audio();
-      if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
-      const pageTurn=kind==='page',duration=pageTurn?.68:.19,t=audioCtx.currentTime;
-      const buffer=audioCtx.createBuffer(1,Math.round(audioCtx.sampleRate*duration),audioCtx.sampleRate);
-      const noise=buffer.getChannelData(0);let last=0;
-      for(let i=0;i<noise.length;i++){
-        last=.48*last+.52*(Math.random()*2-1);
-        const k=i/noise.length;
-        noise[i]=last*(pageTurn?(0.6+0.4*Math.sin(k*21)**2):1);
-      }
-      const source=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
-      source.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(pageTurn?1000:620,t);filter.frequency.linearRampToValueAtTime(pageTurn?2300:410,t+duration*.8);filter.Q.value=.65;
-      gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(pageTurn?.105:.095,t+.035);if(pageTurn){gain.gain.linearRampToValueAtTime(.035,t+.2);gain.gain.linearRampToValueAtTime(.09,t+.33);gain.gain.linearRampToValueAtTime(.025,t+.52);}gain.gain.exponentialRampToValueAtTime(.001,t+duration);
-      source.connect(filter).connect(gain).connect(audioCtx.destination);source.start(t);source.stop(t+duration);
-    }catch(e){}
+  function noiseBurst(t,duration,volume,band,shape){
+    const buffer=audioCtx.createBuffer(1,Math.round(audioCtx.sampleRate*duration),audioCtx.sampleRate);
+    const data=buffer.getChannelData(0);
+    let last=0;
+    for(let i=0;i<data.length;i++){
+      const white=Math.random()*2-1;
+      last=.35*last+.65*white;
+      data[i]=last*(shape?shape(i/data.length):1);
+    }
+    const source=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+    source.buffer=buffer;filter.type='bandpass';filter.frequency.value=band;filter.Q.value=.65;
+    gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(volume,t+.004);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    source.connect(filter).connect(gain).connect(audioCtx.destination);
+    source.start(t);source.stop(t+duration);
   }
+  function paperSound(kind){
+    if(kind!=='page'||!audioCtx||audioCtx.state!=='running')return;
+    const t=audioCtx.currentTime;
+    // A soft lift, fluttering paper sweep, then the sheet settling.
+    noiseBurst(t,.16,.065,1250,x=>.65+.35*Math.sin(x*19)**2);
+    noiseBurst(t+.075,.36,.11,2300,x=>Math.sin(Math.PI*x)*(.55+.45*Math.sin(x*33)**2));
+    noiseBurst(t+.29,.18,.045,700);
+    noiseBurst(t+.38,.055,.035,1600);
+  }
+  function uiTick(volume){
+    if(!audioCtx||audioCtx.state!=='running')return;
+    const t=audioCtx.currentTime;
+    noiseBurst(t,.045,volume,2400);
+    noiseBurst(t,.025,volume*.35,800);
+  }
+  const interactive='a[href], button:not(:disabled), summary, [role="button"], [role="link"]';
+  const hit=e=>e.target instanceof Element?e.target.closest(interactive):null;
+  const eligible=node=>node&&!node.closest('[aria-disabled="true"],[disabled],video,audio,#reader-prev,#reader-next');
+  const videoPlaying=()=>[...dialog.querySelectorAll('video')].some(v=>!v.paused&&!v.ended);
+  let soundHovered=null,lastHoverAt=-Infinity,lastX,lastY;
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||e.buttons|| (lastX===e.clientX&&lastY===e.clientY))return;
+    lastX=e.clientX;lastY=e.clientY;
+    const node=hit(e);
+    if(node===soundHovered)return;
+    soundHovered=node;
+    if(!eligible(node)||videoPlaying()||performance.now()-lastHoverAt<95)return;
+    if(audioCtx?.state==='running'){uiTick(.033);lastHoverAt=performance.now();}
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{soundHovered=null;lastX=lastY=undefined;});
+  document.addEventListener('click',e=>{
+    const node=hit(e);
+    if(e.defaultPrevented||!eligible(node)||videoPlaying())return;
+    if(node===soundHovered&&performance.now()-lastHoverAt<150)return; // no double tick
+    if(audioCtx?.state==='running')uiTick(.065);
+    else {const ready=unlockAudio();if(ready)ready.then(()=>uiTick(.065));}
+  });
   const narrow=matchMedia('(max-width: 740px), (max-height: 470px)');
   const step=()=>narrow.matches?1:2;
   let active=null,leaves=[],page=0,resumePortfolioMusic=false;
