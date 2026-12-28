@@ -32,6 +32,8 @@
   trail.className = 'butterfly-trail'; trail.setAttribute('aria-hidden','true');
   document.body.append(trail,cursor);
   let target = null, x = 0, y = 0, mouse = false, pressed = false, clickTimer;
+  let rotation=0, touchPair=null, trackpadBase=null;
+  const motionAllowed=matchMedia('(prefers-reduced-motion: no-preference)');
   let lastTrailX = -1000, lastTrailY = -1000, lastTrailAt = 0, serial = 0;
   const controls = 'a[href],button:not(:disabled),[role="button"],summary,input[type="button"],input[type="submit"]';
   function getTarget(node) {
@@ -55,7 +57,7 @@
     if (cursor.parentElement !== host) {
       trail.replaceChildren(); host.append(trail,cursor);
     }
-    cursor.style.transform = 'translate3d('+(x-13)+'px,'+(y-13)+'px,0)';
+    cursor.style.transform = 'translate3d('+(x-13)+'px,'+(y-13)+'px,0) rotate('+rotation+'deg)';
     cursor.hidden = false;
   }
   function particle(px,py,kind,burst=false) {
@@ -78,10 +80,12 @@
     lastTrailX=x;lastTrailY=y;lastTrailAt=now;
   }
   document.addEventListener('pointermove', e => {
+    if(touchPair && e.pointerType==='touch')return;
     mouse = e.pointerType === 'mouse';
     x = e.clientX; y = e.clientY; update(e.target); leaveTrail();
   }, {passive:true});
   document.addEventListener('pointerover', e => {
+    if(touchPair && e.pointerType==='touch')return;
     mouse = e.pointerType === 'mouse';
     x = e.clientX; y = e.clientY; update(e.target);
   }, {passive:true});
@@ -94,6 +98,51 @@
     pressed = false; if (e.pointerType !== 'mouse') return;
     mouse = true; x = e.clientX; y = e.clientY; update(document.elementFromPoint(x,y));
   }, {passive:true});
+  // Two-finger rotation on touchscreens. Single taps and native pinch zoom stay intact.
+  const pairGeometry=(a,b)=>({x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,
+    angle:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX)*180/Math.PI,
+    distance:Math.hypot(b.clientX-a.clientX,b.clientY-a.clientY)});
+  const angularDifference=(a,b)=>((a-b+540)%360)-180;
+  function showTouchButterfly(geometry,host){
+    if(target){target.classList.remove('butterfly-target');target=null;}
+    if(cursor.parentElement!==host){trail.replaceChildren();host.append(trail,cursor);}
+    cursor.classList.add('two-finger');
+    cursor.style.transform='translate3d('+(geometry.x-24)+'px,'+(geometry.y-24)+'px,0) rotate('+rotation+'deg)';
+    cursor.hidden=false;
+  }
+  function finishTouchRotation(){
+    if(!touchPair)return;touchPair=null;cursor.classList.remove('two-finger');hide();
+  }
+  document.addEventListener('touchstart',e=>{
+    if(!motionAllowed.matches||e.touches.length!==2||!getTarget(e.target))return;
+    const a=e.touches[0],b=e.touches[1],g=pairGeometry(a,b);
+    if(g.distance<10)return;
+    mouse=false;trail.replaceChildren();
+    touchPair={ids:[a.identifier,b.identifier],angle:g.angle,distance:g.distance,rotation,
+      host:e.target.closest('dialog[open]')||document.body,rotating:false};
+    showTouchButterfly(g,touchPair.host);
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!touchPair||e.touches.length!==2)return;
+    const a=Array.from(e.touches).find(t=>t.identifier===touchPair.ids[0]);
+    const b=Array.from(e.touches).find(t=>t.identifier===touchPair.ids[1]);
+    if(!a||!b)return finishTouchRotation();
+    const g=pairGeometry(a,b),change=angularDifference(g.angle,touchPair.angle),scale=g.distance/touchPair.distance;
+    // Only claim a deliberate twist; an in/out pinch remains a browser zoom.
+    if(!touchPair.rotating&&Math.abs(change)>8&&Math.abs(scale-1)<.15)touchPair.rotating=true;
+    if(touchPair.rotating&&Math.abs(scale-1)<.22&&e.cancelable)e.preventDefault();
+    rotation=touchPair.rotation+change;
+    showTouchButterfly(g,touchPair.host);
+  },{passive:false});
+  document.addEventListener('touchend',e=>{if(e.touches.length<2)finishTouchRotation();},{passive:true});
+  document.addEventListener('touchcancel',finishTouchRotation,{passive:true});
+  // Safari can also expose two-finger trackpad rotation through gesture events.
+  document.addEventListener('gesturestart',()=>{if(mouse&&!cursor.hidden&&!touchPair)trackpadBase=rotation;},{passive:true});
+  document.addEventListener('gesturechange',e=>{
+    if(trackpadBase===null||touchPair||!Number.isFinite(e.rotation))return;
+    rotation=trackpadBase+e.rotation;update(document.elementFromPoint(x,y));
+  },{passive:true});
+  document.addEventListener('gestureend',()=>{trackpadBase=null;},{passive:true});
   document.addEventListener('click', e => {
     if (!mouse || cursor.hidden || !getTarget(e.target)) return;
     cursor.classList.remove('flutter-click'); void cursor.offsetWidth;
@@ -103,8 +152,8 @@
   }, {passive:true});
   document.addEventListener('scroll', () => { if(mouse) update(document.elementFromPoint(x,y)); }, {capture:true,passive:true});
   document.addEventListener('pointerout', e => { if (!e.relatedTarget) { mouse = false; hide(); } }, {passive:true});
-  document.addEventListener('pointercancel', () => { pressed = false; hide(); trail.replaceChildren(); }, {passive:true});
-  window.addEventListener('blur', () => { pressed = false; mouse = false; hide(); trail.replaceChildren(); });
+  document.addEventListener('pointercancel', () => { pressed = false; if(!touchPair)hide(); trail.replaceChildren(); }, {passive:true});
+  window.addEventListener('blur', () => { pressed = false; mouse = false; finishTouchRotation();hide(); trail.replaceChildren(); });
   document.addEventListener('close', () => { hide(); trail.replaceChildren(); document.body.append(trail,cursor); }, true);
   enabled.addEventListener?.('change', () => { hide(); trail.replaceChildren(); });
 })();
