@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f1e6">
+<meta name="theme-color" content="#263f2f">
 <meta name="description" content="Meet the dogs Ah-Pan has cared for in Franklin and Brentwood, Tennessee, and learn about pet sitting with Ah-Pan.">
 <title>Pet sitting with Ah-Pan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,17 +20,50 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:var(--serif);font-weight:500;letter-sp
 @media(max-width:800px){.hero{gap:35px;min-height:unset;padding:54px 0 65px}.services{grid-template-columns:repeat(2,1fr)}.story{gap:26px}.contact-grid{gap:30px}.top nav{gap:14px}}
 @media(max-width:590px){.top{align-items:flex-start;padding:19px 0;gap:10px}.top nav{gap:11px;flex-wrap:wrap;justify-content:flex-end;font-size:12px}.back{font-size:11px}.hero{grid-template-columns:1fr;gap:36px;padding:43px 0 55px}.hero h1{font-size:clamp(50px,13vw,67px)}.hero-photo{width:87%;max-width:330px}.hero-photo img{aspect-ratio:4/4}.lead{font-size:17px}.services{gap:20px}.service-band{padding:39px 0}.stories{padding:55px 0}.story{grid-template-columns:1fr;padding:34px 0 43px;gap:25px}.story:nth-of-type(even) .story-copy,.story:nth-of-type(even) .story-photos{order:unset}.story-photos{gap:10px}.snapshot figcaption{font-size:17px}.section-intro{margin-bottom:28px}.contact{padding:46px 0}.contact-grid{grid-template-columns:1fr}.contact-form{padding:18px}h3{font-size:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+/* Shared visual identity with the engineering portfolio. */
+:root{--paper:#142b1b;--ink:#f7f5e9;--muted:#cbd9cb;--forest:#244534;--line:#e6ecce38;--cream:#fffdf3}
+body{background:#142b1b;color:var(--ink)}
+.pet-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#142b1b url('forest-light-poster.jpg') center/cover no-repeat}
+.pet-world video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1}
+.pet-world video.failed{opacity:0}
+.pet-veil{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(9,25,15,.78),rgba(15,34,22,.46) 56%,rgba(10,27,19,.34)),linear-gradient(0deg,rgba(15,30,19,.38),transparent 65%)}
+.top,main,.footer{position:relative;z-index:2}
+.top{border-bottom:1px solid var(--line);padding:24px 0}
+.top nav{padding:8px 16px;gap:24px;border:1px solid var(--line);border-radius:40px;background:#162c20ad;backdrop-filter:blur(14px)}
+.brand{color:#f7f5e9;font-size:33px}.back{color:#e4edce}
+.hero{grid-template-columns:1.12fr .88fr;gap:70px;min-height:calc(100svh - 100px);padding:44px 0 70px}
+.kicker{font:500 15px/1.4 var(--hand);letter-spacing:0;text-transform:none;color:#e4efc6;margin-bottom:17px}
+.hero h1{font:500 clamp(66px,7.5vw,110px)/.92 var(--serif);letter-spacing:-.055em;margin-bottom:26px}
+h1 em,h2 em{color:#e4efc6}.hero .lead{max-width:520px;color:#f1f3e7;font-size:clamp(16px,1.6vw,20px)}
+.hero-photo{max-width:375px;transform:none;padding:5px;border-radius:12px;background:#f3f0dd30;border:1px solid #f0f1d647;box-shadow:0 26px 65px #091a125c;overflow:hidden}
+.hero-photo:before{display:none}.hero-photo img{aspect-ratio:4/4.9;border-radius:8px;object-position:50% 38%}
+.hero-photo figcaption{font-size:17px;color:#f1f3e7;padding:8px 4px}
+.button{border-color:#e8f0d1;background:#e9efcf;color:#203a29}.button:hover{background:#f5f8e4;color:#203a29}
+.button.secondary{background:transparent;color:#f7f5e9;border-color:#eaf0d76e}.button.secondary:hover{background:#284a37d9}
+.service-band{background:#172e24cc;border-color:var(--line);backdrop-filter:blur(10px)}
+.service-band h2{color:var(--ink)}.service{border-color:var(--line)}.service p,.section-intro,.story p{color:#e0e9da}
+.stories{padding:90px 0}.story{border-color:var(--line)}
+.meta{color:#d5e0bd}.story .ages{color:#dae5be}.routine li{border-color:#c9dcaf47;color:#e4edce;background:#122a1f75}
+.snapshot{background:#f7f3e3;box-shadow:0 10px 25px #07180d60}.snapshot figcaption{color:#476047}
+.contact{background:#132a20e8;border-block:1px solid var(--line);backdrop-filter:blur(10px)}.footer{color:#d6e3d0;padding-bottom:72px}
+.music-player{position:fixed;bottom:20px;left:22px;z-index:12;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);backdrop-filter:blur(22px);background:#223f2ce6;border-radius:50%;color:var(--ink);cursor:pointer}
+.music-player svg{width:19px;height:19px;fill:currentColor}.music-player .pause-icon{display:none}.music-player[aria-pressed=true] .play-icon{display:none}.music-player[aria-pressed=true] .pause-icon{display:block}
+.motion-retry{position:fixed;bottom:20px;left:78px;z-index:12;border:1px solid var(--line);border-radius:24px;padding:10px 15px;background:#223f2ce6;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.motion-retry[hidden]{display:none}
+@media(max-width:800px){.hero{gap:30px;min-height:unset;padding:55px 0 70px}.hero-photo{max-width:330px}.top nav{gap:12px;padding:8px 10px}.pet-veil{background:linear-gradient(90deg,#0b1d13b0,#142c1d80),linear-gradient(0deg,#08241777,transparent 65%)}}
+@media(max-width:590px){.top{align-items:center;gap:10px;padding:18px 0}.brand{font-size:27px;white-space:nowrap}.top nav{gap:9px;font-size:11px;border-radius:26px;padding:7px 10px}.top nav a{white-space:nowrap}.top nav .back{display:none}.hero{grid-template-columns:1fr;gap:28px;padding:46px 0 55px}.hero h1{font-size:clamp(57px,15vw,79px);margin-bottom:20px}.hero .lead{font-size:16px}.hero-photo{width:82%;max-width:310px}.hero-photo img{aspect-ratio:4/4.1}.stories{padding:58px 0}.music-player{bottom:12px;left:12px;width:42px;height:42px}.motion-retry{bottom:12px;left:62px}}
+@media(prefers-reduced-motion:reduce){.pet-world video{display:none}body.motion-override .pet-world video:not(.failed){display:block}}
 </style>
 </head>
 <body>
+<div class="pet-world" aria-hidden="true"><video id="pet-background" muted autoplay loop playsinline webkit-playsinline preload="auto" poster="forest-light-poster.jpg"></video></div><div class="pet-veil" aria-hidden="true"></div>
 <header class="top wrap">
 <a class="brand" href="index.html" aria-label="Ah-Pan engineering portfolio">ah-pan /</a>
 <nav aria-label="Pet sitting navigation"><a href="#care">Care</a><a href="#friends">My little friends</a><a href="#inquire">Contact</a><a class="back" href="index.html">Portfolio ↗</a></nav>
 </header>
 <main>
 <section class="hero wrap">
-<div><p class="kicker">Pet sitting · Franklin &amp; Brentwood, TN</p><h1>Little paws,<br><em>big hearts.</em></h1><p class="lead">Hi, I'm Ah-Pan. Outside the engineering lab, some of my favorite moments are spent with dogs — morning walks, backyard games, quiet evenings, and all the little things that make them feel at home.</p><p class="lead">I know how much a pet means to a family. I like getting to know their personalities and keeping the routines they already love.</p><div class="actions"><a class="button" href="#inquire">Ask about pet care <span aria-hidden="true">↗</span></a><a class="button secondary" href="#friends">Meet my little friends</a></div></div>
-<figure class="hero-photo"><img src="assets/pets/belly-baxter-img_8825.jpg" alt="Ah-Pan smiling with one of the rescue dogs" width="1050" height="1400" fetchpriority="high"><figcaption>Little moments like these.</figcaption></figure>
+<div><p class="kicker">Pet sitting · Franklin &amp; Brentwood, Tennessee</p><h1>Pet sitting,<br><em>with care.</em></h1><p class="lead">Hi, I'm Ah-Pan. Thoughtful pet care, from daily walks and playtime to overnight companionship — keeping your little friend comfortable while you are away.</p><div class="actions"><a class="button" href="#inquire">Ask about pet care <span aria-hidden="true">↗</span></a><a class="button secondary" href="#friends">Meet the dogs</a></div></div>
+<figure class="hero-photo"><img src="assets/pets/belly-baxter-img_8825.jpg" alt="Ah-Pan smiling with one of the rescue dogs" width="1050" height="1400" fetchpriority="high"><figcaption>Ah-Pan &amp; a little friend.</figcaption></figure>
 </section>
 <section class="service-band" id="care"><div class="wrap"><h2>Care that feels like home.</h2><div class="services">
 <div class="service"><strong>Daily walks</strong><p>Morning and evening strolls, with breaks to sniff and explore.</p></div>
@@ -58,7 +91,33 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:var(--serif);font-weight:500;letter-sp
 </div></section>
 </main>
 <footer class="footer wrap"><span>Jap Ja Mun Pan (Ah-Pan)</span><a href="index.html">Back to engineering portfolio ↗</a></footer>
+<audio id="pet-music" src="assets/portfolio-music.webm" autoplay loop preload="metadata"></audio>
+<button id="motion-retry" class="motion-retry" type="button" hidden>Play background</button>
+<button id="music-toggle" class="music-player" type="button" aria-pressed="false" aria-label="Play background music" title="Play background music"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 <script>
+const petMusic=document.getElementById('pet-music'),musicToggle=document.getElementById('music-toggle');petMusic.volume=.3;let musicWanted=true;
+function syncMusic(){const playing=!petMusic.paused;musicToggle.setAttribute('aria-pressed',String(playing));const label=playing?'Pause background music':'Play background music';musicToggle.setAttribute('aria-label',label);musicToggle.title=label;}
+function playMusic(){if(musicWanted&&petMusic.paused)petMusic.play().catch(syncMusic);}
+musicToggle.addEventListener('click',()=>{musicWanted=petMusic.paused;if(musicWanted)playMusic();else petMusic.pause();syncMusic();});
+['play','pause','ended'].forEach(type=>petMusic.addEventListener(type,syncMusic));playMusic();
+['pointerup','touchend','keydown','click'].forEach(type=>document.addEventListener(type,e=>{if(!musicToggle.contains(e.target))playMusic();},{passive:true,capture:true}));
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');let motionOverride=false,paused=motionPreference.matches;
+const video=document.getElementById('pet-background'),motionRetry=document.getElementById('motion-retry');
+const mobile=matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+const mobileSource='forest-light-mobile.mp4?v=3';let fallback=mobile,retryTimer=0;
+video.muted=true;video.defaultMuted=true;video.playsInline=true;
+function showMotionRetry(){clearTimeout(retryTimer);if(!document.hidden)retryTimer=setTimeout(()=>{motionRetry.hidden=!video.paused&&!video.error&&video.currentTime>0;},2000);}
+function attemptMotion(){if(paused||document.hidden||video.error||!video.paused)return;video.muted=true;video.play().catch(showMotionRetry);}
+function setSource(){if(!video.getAttribute('src')){video.src=mobile?mobileSource:'forest-light-enhanced-4k.mp4';video.load();}}
+video.addEventListener('playing',()=>{clearTimeout(retryTimer);motionRetry.hidden=true;video.classList.remove('failed');});
+video.addEventListener('error',()=>{if(!fallback){fallback=true;video.src=mobileSource;video.load();attemptMotion();}else{video.classList.add('failed');showMotionRetry();}});
+video.addEventListener('canplay',attemptMotion);video.addEventListener('pause',showMotionRetry);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(retryTimer);video.pause();}else{attemptMotion();if(video.paused)showMotionRetry();}});
+window.addEventListener('pageshow',()=>{attemptMotion();playMusic();if(video.paused)showMotionRetry();});
+['pointerdown','pointerup','touchend','click','keydown'].forEach(type=>document.addEventListener(type,attemptMotion,{capture:true,passive:true}));
+motionRetry.addEventListener('click',()=>{motionOverride=true;paused=false;document.body.classList.add('motion-override');video.classList.remove('failed');if(video.error)video.load();else setSource();attemptMotion();showMotionRetry();});
+motionPreference.addEventListener?.('change',e=>{paused=e.matches&&!motionOverride;if(paused){video.pause();showMotionRetry();}else{setSource();attemptMotion();}});
+if(!paused){setSource();attemptMotion();}showMotionRetry();
 document.getElementById('inquiry-form').addEventListener('submit',e=>{
 e.preventDefault();const data=new FormData(e.currentTarget);
 const body='Hi Ah-Pan,\n\nI would like to ask about pet care.\n\nLocation: '+data.get('place')+'\nDates: '+data.get('dates')+'\nAbout my pet(s): '+data.get('pets')+'\n\nThank you!';
