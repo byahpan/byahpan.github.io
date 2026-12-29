@@ -442,3 +442,208 @@ figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
   #project-dialog.book-reader .reader-controls:after{position:static;font-size:12px}
 }
 @media(max-height:470px){#project-dialog.book-reader .reader-controls:after{display:none}}
+
+
+
+/* EDITORIAL STYLE START */
+
+#project-dialog.book-reader {
+    --editorial-accent: #284b70;
+}
+
+#project-dialog[data-project="vision"] {
+    --editorial-accent: #244b88;
+}
+
+#project-dialog[data-project="microgrid"],
+#project-dialog[data-project="eco"] {
+    --editorial-accent: #3c6047;
+}
+
+#project-dialog[data-project="film"],
+#project-dialog[data-project="minitv"] {
+    --editorial-accent: #79504b;
+}
+
+#project-dialog.book-reader .reader-leaf {
+    background: #faf7ef;
+    color: #202522;
+}
+
+#project-dialog.book-reader .reader-leaf:nth-child(2) {
+    background: linear-gradient(90deg,#e5dfd1,#faf7ef 5%);
+}
+
+#project-dialog.book-reader .reader-text:before,
+#project-dialog.book-reader .reader-leaf:after {
+    display: none;
+}
+
+#project-dialog.book-reader .reader-leaf h3 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    color: #202522;
+    transform: none;
+}
+
+#project-dialog.book-reader .reader-leaf:not(.tech-leaf) p,
+#project-dialog.book-reader .reader-leaf:not(.tech-leaf) li {
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.55;
+    color: #30332e;
+}
+
+#project-dialog.book-reader .reader-leaf .leaf-kicker {
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--editorial-accent);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: .03em;
+    margin-bottom: 15px;
+}
+
+#project-dialog.book-reader .reader-leaf .collage-grid figcaption {
+    font-family: "DM Sans", Arial, sans-serif;
+    color: #535951;
+    line-height: 1.35;
+    font-size: 12px;
+}
+
+#project-dialog.book-reader .reader-leaf .leaf-note {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--editorial-accent);
+    background: transparent;
+    transform: none;
+    border-top: 1px solid #cfcbc1;
+}
+
+#project-dialog.book-reader .reader-live-link {
+    font-family: "DM Sans", Arial, sans-serif;
+    background: var(--editorial-accent);
+    color: white;
+    border-radius: 6px;
+}
+
+#project-dialog.book-reader .reader-toolbar h2 {
+    font-family: "DM Sans", Arial, sans-serif !important;
+}
+
+#work .book-shelf .book-motion-title {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 500;
+}
+
+#work .book-shelf .book-cover h3 {
+    font-family: "Bodoni Moda", Georgia, serif;
+}
+
+@media(max-width:740px) {
+    #project-dialog.book-reader .reader-leaf h3 {
+        font-size: 28px;
+    }
+    #project-dialog.book-reader .reader-leaf:not(.tech-leaf) p,
+    #project-dialog.book-reader .reader-leaf:not(.tech-leaf) li {
+        font-size: 14px;
+    }
+}
+
+/* EDITORIAL STYLE END */
+
+/* Readable engineering case studies */
+
+#project-dialog.book-reader .reader-leaf h3 {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-weight: 650;
+    letter-spacing: -.04em;
+    line-height: 1.15;
+}
+
+#project-dialog.book-reader .calculation-note h4 {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+#project-dialog.book-reader .notebook-formula {
+    background: #eeeee4;
+    color: #233b3b;
+    padding: 14px 10px;
+    border-left: 2px solid #526e59;
+    overflow-x: auto;
+    text-align: center;
+    font-size: clamp(15px, 1.4vw, 20px);
+}
+
+#project-dialog.book-reader .reader-leaf strong {
+    font-weight: 700;
+    color: #1c372e;
+}
+
+#project-dialog.book-reader .reader-cover-picture {
+    object-fit: contain;
+    width: 100%;
+    max-height: 38%;
+    margin-top: 14px;
+}
+
+#work .book-shelf .book-motion-title,
+#work .book-shelf .book-cover h3 {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-weight: 600;
+}
+
+/* Technical portfolio typography */
+
+#project-dialog.book-reader .reader-leaf h3 {
+    font-family: "Space Grotesk", Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.12;
+}
+
+#project-dialog.book-reader .reader-leaf:not(.tech-leaf) p,
+#project-dialog.book-reader .reader-leaf:not(.tech-leaf) li {
+    font-family: "IBM Plex Sans", Arial, sans-serif;
+    line-height: 1.45;
+}
+
+#project-dialog.book-reader .reader-intro ul {
+    list-style: none;
+    padding: 0;
+}
+
+#project-dialog.book-reader .reader-intro .reader-text-body li {
+    border-top: 1px solid #d1d0c6;
+    padding: 12px 0;
+    margin: 0;
+}
+
+#project-dialog.book-reader .reader-intro li strong {
+    display: block;
+    font: 600 11px/1.4 "IBM Plex Mono", monospace;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+    color: #36594c;
+    margin-bottom: 4px;
+}
+
+#project-dialog.book-reader .reader-leaf .collage-grid figcaption {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+#project-dialog.book-reader .reader-cover-picture {
+    max-height: 55%;
+    object-fit: contain;
+    margin-top: 12px;
+}
+
+#work .book-shelf .book-motion-title {
+    font-family: "Space Grotesk", Arial, sans-serif;
+    font-weight: 600;
+}

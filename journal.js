@@ -80,7 +80,170 @@
       collage('A moment from VEX',{...video('vex-team-alternate.mp4','**VEX team session** — December 10, 2026.'),audio:true})
     ]
   };
-  const shelf=document.getElementById('book-shelf');
+  
+
+
+
+/* EDITORIAL START */
+const editorialData = {"vision": {"summary": "I wanted to see if computer vision could help engineers inspect circuit boards without manually checking every component. So I built an experimental optical inspection system.", "points": ["**The challenge:** Comparing two PCB photographs that do not perfectly align.", "**My approach:** OpenCV image alignment, YOLO component detection and component matching.", "**The prototype:** A Flask interface that presents inspection results for human review."], "next": "I would like to turn this into a real-time inspection station with controlled lighting, a fixed camera and more reliable component verification."}, "microgrid": {"summary": "I have always been curious about how renewable energy could change the way we live. Solarpunk Lab became my way of exploring that idea through an interactive island simulation.", "points": ["**The question:** What happens when electricity demand exceeds generation?", "**What I built:** A browser-based simulation of generation, storage and load priorities.", "**Hardware exploration:** Optional PIC18 potentiometer input."], "next": "I want to explore more realistic battery models, changing weather conditions and hardware-in-the-loop experiments."}, "eco": {"summary": "Joshua and I wanted to build a solar charging station that could work on campus without relying on an internet connection. My focus was the electronics and embedded monitoring system.", "points": ["**My role:** Lead systems engineering and custom PCB development.", "**Hardware:** Solar panels, MPPT charge controller, battery and PIC18 microcontroller.", "**Progress:** Controller communication and separate LCD bench testing."], "next": "The next challenge is bringing the monitoring system together, calibrating the sensors and validating charging performance outdoors."}, "robot": {"summary": "During my summer at the University of Georgia, I worked on a mobile agricultural research robot. It was an opportunity to learn how mechanical design, electronics and motor control come together in a real research environment.", "points": ["**My contribution:** Three-axis gantry assembly and motor control.", "**Hands-on work:** CNC machining, wiring, harness assembly and continuity testing.", "**Hardware:** Stepper motors, motor drivers and microcontroller-based control."], "next": "The experience made me interested in improving motion accuracy, reliability and coordination between mechanical and electrical subsystems."}, "future": {"summary": "I found myself checking my phone for simple things and getting distracted. I wanted to build a small device that would help me spend less time looking at my phone.", "points": ["**Hardware:** XIAO ESP32-S3 and an e-ink touchscreen.", "**Software:** Offline tracking, timers and daily routines.", "**Design goal:** Make technology useful without making it distracting."], "next": "I want to improve battery life, display refresh behavior and make the interface easier to use every day."}, "film": {"summary": "I love the feeling of old film photographs. Instead of buying another camera, I wanted to experiment with the camera I already owned and see how much of that experience I could recreate through software.", "points": ["**Hardware:** DJI Osmo Action 4 as a camera input.", "**Software:** Python, OpenCV and real-time color processing.", "**Design:** A custom digital viewfinder inspired by film photography."], "next": "I want to improve the color processing, physical camera controls and the overall capture experience."}, "minitv": {"summary": "I wanted something a little unusual for Christmas break, so I decided to build my own miniature television. A simple idea turned into an interesting experiment with embedded video playback.", "points": ["**Hardware:** Raspberry Pi and a 320 x 240 LCD.", "**Challenge:** Converting video and displaying frames efficiently.", "**Progress:** Video playback worked; audio synchronization and controls remained in development."], "next": "I would improve audio-video synchronization, integrate physical buttons and design a complete enclosure."}, "contest": {"summary": "Elijah and I built a radio-controlled robot for our university engineering competition. Getting the gripper and drivetrain to work together took plenty of trial and error.", "points": ["**Hardware:** Arduino, radio control and custom mechanical parts.", "**Engineering challenge:** Reliable movement and object manipulation.", "**Result:** We reached the final round of the competition."], "next": "I would focus on improving gripper alignment, mechanical reliability and testing under competition conditions."}, "vex": {"summary": "I joined our university robotics team because I wanted more experience building robots with other engineers. It gave me another opportunity to learn through hands-on teamwork.", "points": ["**Experience:** Drivetrain and manipulator assembly.", "**Technical exposure:** Robot programming and mechanical integration.", "**What mattered:** Learning how different subsystems work together."], "next": "I want to become more confident in robot control, autonomous behavior and mechanical design."}};
+
+Object.entries(editorialData).forEach(([key, data]) => {
+    if (!projects[key]) return;
+    projects[key].summary = data.summary;
+    projects[key].points = data.points;
+
+    if (key !== 'vision' && books[key]) {
+        books[key].push(
+            notes('Where I want to take it', data.next, [], '')
+        );
+    }
+});
+
+if (projects.vision) {
+    books.vision = [
+        collage('The two circuit boards',
+            other('vision-lab/static/reference.jpg','Reference board'),
+            other('vision-lab/static/test.jpg','Test board')
+        ),
+        notes('Teaching a computer to see',
+            'Before comparing components, I needed to align the photographs so that perspective differences would not interfere with the inspection.',
+            [
+                'OpenCV feature matching and image alignment.',
+                'YOLO detection of electronic components.',
+                'Comparison between reference and test detections.'
+            ], ''
+        ),
+        collage('From detection to inspection',
+            other('vision-lab/static/detection.jpg','AI component detection'),
+            other('vision-lab/static/inspection.jpg','Inspection results')
+        ),
+        notes('What actually worked',
+            'The prototype detected 24 reference components and 18 test components.',
+            [
+                '15 matched detections.',
+                '9 potentially missing components.',
+                '3 unexpected detections.'
+            ],
+            'These are experimental results, not verified detection accuracy.'
+        ),
+        notes('Where I want to take it',
+            editorialData.vision.next, [], ''
+        )
+    ];
+}
+/* EDITORIAL END */
+
+
+/* CASE STUDY START */
+
+const caseStudyDetails = {
+    microgrid: [
+        'assets/solarpunk-landscape.jpg',
+        '**Energy balance:** Test changing solar generation and unpredictable demand.',
+        '**Storage:** Introduce battery capacity and charging constraints.',
+        '**Hardware:** Validate the PIC18 input and compare simulated responses.'
+    ],
+    vision: [
+        'vision-lab/static/inspection.jpg',
+        '**Accuracy:** Collect more labeled PCB photographs.',
+        '**Repeatability:** Control camera position and lighting.',
+        '**Validation:** Compare inspection predictions with manually verified components.'
+    ],
+    eco: [
+        'assets/journal/eco-field-0083.jpg',
+        '**Integration:** Connect monitoring hardware to the actual charging system.',
+        '**Calibration:** Compare voltage and current measurements with reference instruments.',
+        '**Validation:** Record outdoor energy and charging performance.'
+    ],
+    robot: [
+        'assets/journal/uga-gantry-assembly.jpg',
+        '**Motion:** Measure positioning repeatability.',
+        '**Integration:** Check mechanical alignment and motor coordination.',
+        '**Reliability:** Test wiring and repeated gantry movement.'
+    ],
+    future: [
+        'assets/journal/future-display.jpg',
+        '**Power:** Measure standby and active current.',
+        '**Interface:** Improve touchscreen response.',
+        '**Firmware:** Test local storage and display refresh.'
+    ],
+    film: [
+        'assets/journal/film-camera.jpg',
+        '**Image quality:** Compare processing under different lighting.',
+        '**Performance:** Measure live-frame processing speed.',
+        '**Controls:** Improve capture and filter-selection workflow.'
+    ],
+    minitv: [
+        'assets/journal/mini-tv-display.jpg',
+        '**Playback:** Measure sustainable frame rate.',
+        '**Audio:** Improve synchronization with video.',
+        '**Hardware:** Integrate buttons and enclosure.'
+    ],
+    contest: [
+        'assets/journal/rc-gripper-03.jpg',
+        '**Mechanics:** Improve gripper alignment.',
+        '**Control:** Test repeatable object manipulation.',
+        '**Reliability:** Run repeated competition-style trials.'
+    ],
+    vex: [
+        'assets/journal/vex-team-1.jpg',
+        '**Control:** Learn autonomous navigation and feedback.',
+        '**Mechanics:** Improve drivetrain and manipulator integration.',
+        '**Testing:** Develop repeatable robot test procedures.'
+    ]
+};
+
+Object.entries(caseStudyDetails).forEach(([key,data])=>{
+    const pages = books[key];
+
+    if(!pages) return;
+
+    const last = pages.find(p =>
+        p.title === 'Where I want to take it' ||
+        p.title === 'What I would test next'
+    );
+
+    if(last){
+        last.title = 'What I would test next';
+        last.points = data.slice(1);
+        last.picture = data[0];
+    }
+});
+
+/* CASE STUDY END */
+
+
+/* RECRUITER START */
+const recruiterRecords = {"vision": ["Computer vision for electronic assembly inspection.", "Designed the detection, alignment and inspection workflow.", "Python, OpenCV, YOLO, Flask.", "24 reference detections, 15 matched, 9 requiring review.", "Validate detection reliability with more labeled PCB images.", "vision-lab/static/inspection.jpg"], "microgrid": ["An interactive experiment in renewable energy management.", "Developed the microgrid simulation and hardware input interface.", "JavaScript, energy modeling, optional PIC18 input.", "Interactive generation, storage and load-priority simulation.", "Test more realistic battery models and hardware integration.", "assets/solarpunk-landscape.jpg"], "eco": ["Offline solar charging and embedded monitoring for campus use.", "Lead systems engineering and PCB development.", "PIC18, RS-485, KiCad, MPPT, embedded electronics.", "Controller communication and LCD bench demonstrations.", "Validate sensing, telemetry and outdoor charging performance.", "assets/journal/eco-field-0083.jpg"], "robot": ["Agricultural robotics research at the University of Georgia.", "Gantry assembly, motor control and electrical integration.", "Stepper motors, CNC, wiring and mechanical fabrication.", "Hands-on development and bench testing of the gantry.", "Measure positioning repeatability and motion reliability.", "assets/journal/uga-gantry-assembly.jpg"], "future": ["An offline e-ink device built to reduce phone distractions.", "Firmware development and touchscreen interface design.", "ESP32-S3, e-ink, PlatformIO.", "Functional tracking and timer prototype.", "Measure power consumption and improve display refresh.", "assets/journal/future-display.jpg"], "film": ["A digital camera experiment inspired by analog photography.", "Real-time image processing and custom viewfinder development.", "Python, OpenCV, DJI camera.", "Live camera feed with selectable color treatments.", "Improve processing performance and physical controls.", "assets/journal/film-camera.jpg"], "minitv": ["A miniature television built around a Raspberry Pi.", "Embedded video playback and hardware integration.", "Raspberry Pi, RGB565, FFmpeg, LCD.", "Functional LCD video playback.", "Improve audio synchronization and physical controls.", "assets/journal/mini-tv-display.jpg"], "contest": ["A radio-controlled robot designed for object manipulation.", "Robot assembly and gripper integration with my teammate.", "Arduino, radio control, 3D printing.", "Reached the final round of the engineering competition.", "Improve gripper repeatability and mechanical reliability.", "assets/journal/rc-gripper-03.jpg"], "vex": ["Hands-on university team robotics development.", "Contributed to drivetrain and manipulator assembly.", "VEX robotics, C programming, mechanical integration.", "Practical experience working on a team robot.", "Develop stronger autonomous control and testing skills.", "assets/journal/vex-team-1.jpg"]};
+
+Object.entries(recruiterRecords).forEach(([key,r])=>{
+    if(!projects[key]) return;
+
+    projects[key].summary=r[0];
+
+    projects[key].points=[
+        '**My contribution:** '+r[1],
+        '**Technical skills:** '+r[2],
+        '**Result:** '+r[3]
+    ];
+
+    const pages=books[key]||[];
+
+    const last=pages.find(p =>
+        p.title==='Where I want to take it' ||
+        p.title==='What I would test next'
+    );
+
+    if(last){
+        last.title='Next engineering challenge';
+        last.text=r[4];
+        last.points=[];
+        last.picture=r[5];
+    }
+});
+/* RECRUITER END */
+
+const shelf=document.getElementById('book-shelf');
   const dialog=document.getElementById('project-dialog'),stage=document.getElementById('reader-stage'),spread=document.getElementById('reader-spread'),pageLabel=document.getElementById('reader-page'),prev=document.getElementById('reader-prev'),next=document.getElementById('reader-next'),title=document.getElementById('reader-title');
 
   // Short UI ticks and a separate page-flip effect, unlocked by user interaction.
@@ -320,7 +483,34 @@
     const content=el('div','tech-content');
     for(const entry of data.entries){
       const block=el('div','calculation-note');block.append(el('h4','',entry.label));
-      if(entry.formula)block.append(el('div','notebook-formula',entry.formula));
+      
+if(entry.formula){
+    const equation = el('div','notebook-formula');
+
+    const formulas = {
+        'Power available': '<msub><mi>P</mi><mtext>avail</mtext></msub><mo>=</mo><msub><mi>P</mi><mtext>solar</mtext></msub><mo>+</mo><msub><mi>P</mi><mtext>grid</mtext></msub><mo>+</mo><msub><mi>P</mi><mtext>batt</mtext></msub>',
+        'Energy over time': '<mi>&#916;E</mi><mo>=</mo><mi>P</mi><mi>&#916;t</mi>',
+        'Example': '<mn>30</mn><mtext> kW</mtext><mo>&#215;</mo><mfrac><mn>5</mn><mn>60</mn></mfrac><mtext> h</mtext><mo>=</mo><mn>2.5</mn><mtext> kWh</mtext>',
+        'Panel sizing': '<mi>P</mi><mo>=</mo><mn>2</mn><mo>&#215;</mo><mn>110</mn><mtext> W</mtext><mo>=</mo><mn>220</mn><mtext> W</mtext>',
+        'Battery energy': '<mi>E</mi><mo>=</mo><mn>12</mn><mtext> V</mtext><mo>&#215;</mo><mn>20</mn><mtext> Ah</mtext><mo>=</mo><mn>240</mn><mtext> Wh</mtext>',
+        'Charging current (report estimate)': '<mi>I</mi><mo>=</mo><mfrac><mrow><mn>0.95</mn><mo>&#215;</mo><mn>220</mn><mtext> W</mtext></mrow><mrow><mn>14.4</mn><mtext> V</mtext></mrow></mfrac><mo>&#8776;</mo><mn>14.5</mn><mtext> A</mtext>',
+        'One RGB565 frame': '<mn>320</mn><mo>&#215;</mo><mn>240</mn><mo>&#215;</mo><mn>2</mn><mo>=</mo><mn>153600</mn><mtext> B</mtext>',
+        '15 frames per second': '<mn>153600</mn><mo>&#215;</mo><mn>15</mn><mo>=</mo><mn>2.304</mn><mtext> MB/s</mtext>',
+        'Frame timing': '<mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mn>15</mn></mfrac><mtext> s</mtext><mo>&#8776;</mo><mn>66.7</mn><mtext> ms</mtext>',
+        'Stepper motion': '<mi>d</mi><mo>=</mo><mi>N</mi><mo>&#215;</mo><msub><mi>d</mi><mtext>pulse</mtext></msub>'
+    };
+
+    if(formulas[entry.label]){
+        equation.innerHTML =
+            '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'
+            + formulas[entry.label] + '</math>';
+    } else {
+        equation.textContent = entry.formula;
+    }
+
+    block.append(equation);
+}
+
       if(entry.text)block.append(rich('p','',entry.text));
       content.append(block);
     }

@@ -205,9 +205,9 @@ dialog{width:min(620px,90vw);padding:32px;border:1px solid var(--line);border-ra
 .motion-retry{position:fixed;bottom:20px;left:78px;z-index:12;border:1px solid var(--line);border-radius:24px;padding:10px 15px;background:#223f2ce6;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
 .motion-retry[hidden]{display:none}
 @media(max-width:570px){.motion-retry{bottom:12px;left:62px}}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&amp;family=Pinyon+Script&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&amp;family=Kalam:wght@400;700&amp;family=Patrick+Hand&amp;family=Permanent+Marker&amp;family=Special+Elite&amp;family=Reenie+Beanie&amp;display=swap"><link rel="stylesheet" href="journal.css?v=bound-book-1"><link rel="stylesheet" href="butterfly.css?v=6"></head>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&amp;family=Pinyon+Script&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&amp;family=Kalam:wght@400;700&amp;family=Patrick+Hand&amp;family=Permanent+Marker&amp;family=Special+Elite&amp;family=Reenie+Beanie&amp;display=swap"><link rel="stylesheet" href="journal.css?v=recruiter-1"><link rel="stylesheet" href="butterfly.css?v=6"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap"></head>
 <body>
-<div class="world" aria-hidden="true"><video class="scene video-scene" id="pasture-video" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback src="forest-light-mobile.mp4?v=4" poster="forest-light-poster.jpg" aria-hidden="true"></video><script>(()=>{const v=document.getElementById("pasture-video");v.defaultMuted=true;v.muted=true;v.playsInline=true;if(!matchMedia("(max-width: 800px), (pointer: coarse)").matches)v.src="forest-light-enhanced-4k.mp4";if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.autoplay=false;v.pause();}})();</script></div><div class="veil"></div><div class="depth"></div>
+<div class="world" aria-hidden="true"><video class="scene video-scene" id="pasture-video" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback src="forest-light-mobile.mp4?v=phone-4" poster="forest-light-poster.jpg" aria-hidden="true"></video><script>(()=>{const v=document.getElementById("pasture-video");v.defaultMuted=true;v.muted=true;v.playsInline=true;if(!matchMedia("(max-width: 800px), (pointer: coarse)").matches)v.src="forest-light-enhanced-4k.mp4";if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.autoplay=false;v.pause();}})();</script></div><div class="veil"></div><div class="depth"></div>
 <header class="header"><a class="wordmark" href="#home">ah-pan<span> /</span></a><nav class="nav" aria-label="Main navigation"><a href="#home" class="active">Home</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav><span class="header-right">Nashville, TN</span></header>
 <main>
 <section class="chapter wrap" id="home"><div class="hero"><div>
@@ -344,7 +344,7 @@ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=motionPreference.matches,motionOverride=false;
 const video=document.querySelector('#pasture-video'),motionRetry=document.querySelector('#motion-retry');
 const mobile=matchMedia('(max-width: 800px), (pointer: coarse)').matches;
-const mobileSource='forest-light-mobile.mp4?v=4';
+const mobileSource='forest-light-mobile.mp4?v=phone-4';
 const backgroundSource=mobile?mobileSource:'forest-light-enhanced-4k.mp4';
 let fallback=mobile,retryTimer=0,hasAdvanced=false;
 video.muted=true;video.defaultMuted=true;video.playsInline=true;
@@ -390,14 +390,27 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeo
 window.addEventListener('pageshow',()=>{attemptMotion();showMotionRetry();});
 const retryOnGesture=e=>{if(motionRetry.contains(e.target)||musicToggle.contains(e.target))return;attemptMotion();};
 ['touchend','click','keydown'].forEach(type=>document.addEventListener(type,retryOnGesture,{capture:true,passive:true}));
+
 motionRetry.addEventListener('click',()=>{
-  motionOverride=true;paused=false;document.body.classList.add('motion-override');
-  video.classList.remove('failed');
-  video.autoplay=true;
-  if(video.error){video.load();}
-  // Call play directly within the trusted tap, without waiting on a promise or timer.
-  attemptMotion(true);showMotionRetry();
+    motionOverride=true;
+    paused=false;
+    document.body.classList.add('motion-override');
+    video.classList.remove('failed');
+    video.muted=true;
+    video.defaultMuted=true;
+    video.playsInline=true;
+
+    if(video.error || !video.getAttribute('src')){
+        video.src=backgroundSource;
+        video.load();
+    }
+
+    video.play().catch(()=>{
+        motionRetry.hidden=false;
+    });
+    showMotionRetry();
 });
+
 const changeMotion=e=>{paused=e.matches&&!motionOverride;if(paused){video.autoplay=false;video.pause();showMotionRetry();}else{video.autoplay=true;setBackgroundSource();attemptMotion();}};
 if(motionPreference.addEventListener)motionPreference.addEventListener('change',changeMotion);
 else if(motionPreference.addListener)motionPreference.addListener(changeMotion);
@@ -411,7 +424,7 @@ if(new URLSearchParams(location.search).has('motion-debug')){
 function render(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,scrollY/max));document.documentElement.style.setProperty('--travel',paused?'0px':(p*-34)+'px');document.documentElement.style.setProperty('--shade',String(.08+Math.sin(p*Math.PI)*.16))}
 let pending=false;addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{render();pending=false})}},{passive:true});addEventListener('resize',render);render();
 const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('main section').forEach(s=>observer.observe(s));
-</script><script src="sketch.js"></script><script src="journal.js?v=vision-2"></script><script>
+</script><script src="sketch.js"></script><script src="journal.js?v=recruiter-1"></script><script>
 (()=>{const audio=document.getElementById('portfolio-music'),toggle=document.getElementById('music-toggle');if(!audio)return;let pending=true;
 const attempt=()=>{if(!pending||!audio.paused)return;audio.play().then(()=>{pending=false;clean()}).catch(()=>{})};
 const retry=e=>{if(toggle?.contains(e.target)||document.getElementById('motion-retry')?.contains(e.target))return;attempt()};
