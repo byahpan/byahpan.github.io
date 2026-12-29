@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vision.lab â€” PCB Inspection</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #101216;
+    color: #e8e9ec;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 24px 5%;
+    border-bottom: 1px solid #30343b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 { margin: 0; letter-spacing: -2px; }
+h2 { font-size: 20px; }
+.online { color: #72e5a4; font-size: 12px; }
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+.subtitle { color: #9299a5; }
+
+.metrics, .boards {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.metrics {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.boards {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.panel {
+    background: #191c22;
+    border: 1px solid #30343b;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.label {
+    font-size: 12px;
+    color: #9299a5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.number {
+    font-size: 38px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.green { color: #72e5a4; }
+.red { color: #ff6565; }
+.yellow { color: #e8c46a; }
+
+img {
+    width: 100%;
+    height: 480px;
+    object-fit: contain;
+    margin-top: 15px;
+    background: #101216;
+    border-radius: 6px;
+}
+
+footer {
+    padding: 24px;
+    text-align: center;
+    color: #777f8a;
+    font-size: 12px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; }
+body { font-family: 'Manrope', sans-serif; }
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: #fffaf0;
+    background: #26251e;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#14140d35, #14140d70),
+                url('./static/architecture.jpg?v=4k2027') center/cover;
+    z-index: -2;
+    animation: cinematic 25s ease-in-out infinite alternate;
+}
+
+@keyframes cinematic {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+.hero-nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 32px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hero-nav div {
+    display: flex;
+    gap: 30px;
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    padding: 24px;
+    animation: appear 1.5s ease both;
+}
+
+.hero-content h1 {
+    font-size: clamp(64px, 12vw, 180px);
+    font-weight: 600;
+    letter-spacing: -0.085em;
+    line-height: 1;
+    margin: 0;
+}
+
+.hero-content p {
+    font-size: clamp(16px, 2vw, 26px);
+    margin: 26px 0 35px;
+}
+
+.enter-lab {
+    display: inline-block;
+    background: #f7f1e5;
+    color: #27251e;
+    padding: 14px 28px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .3s;
+}
+
+.enter-lab:hover {
+    transform: translateY(-4px);
+}
+
+.scan {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #f5e8c480;
+    box-shadow: 0 0 18px #e4d6b8;
+    animation: scanning 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanning {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+.focus-point {
+    position: absolute;
+    width: 12%;
+    height: 24%;
+    border: 1px solid #f5e8c480;
+    animation: tracking 6s infinite alternate;
+    pointer-events: none;
+}
+
+.point-one { left: 12%; top: 28%; }
+.point-two { right: 12%; top: 30%; animation-delay: 2s; }
+
+@keyframes tracking {
+    from { opacity: 0; }
+    to { opacity: .8; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; scroll-behavior: auto; }
+}
+</style>
+<style id="vision-refinement">
+
+.hero::before {
+    background: linear-gradient(
+        rgba(20,18,12,.08),
+        rgba(20,18,12,.16)
+    ), url('./static/architecture.jpg?v=4k2027') center/cover no-repeat;
+    filter: brightness(1.12);
+    animation: none;
+}
+
+.hero-content h1 {
+    text-shadow: 0 3px 25px #0005;
+}
+
+body {
+    background: #f2ede3;
+    color: #302d25;
+}
+
+.panel {
+    background: #faf7ef;
+    border-color: #d8cdbb;
+}
+
+.label, .subtitle {
+    color: #756b5b;
+}
+
+header {
+    border-color: #d8cdbb;
+}
+
+.green { color: #39764d; }
+.red { color: #ad443d; }
+.yellow { color: #997224; }
+
+</style>
+<style id="continuous-wallpaper">
+
+body {
+    background: url('./static/architecture.jpg?v=4k2027') center center / cover no-repeat fixed;
+    color: #fffaf0;
+}
+
+.hero {
+    background: transparent;
+}
+
+.hero::before {
+    background: none;
+}
+
+header, main, footer {
+    background: transparent;
+}
+
+.panel {
+    background: rgba(247, 240, 226, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 248, 232, 0.35);
+    color: #302d25;
+    border-radius: 16px;
+}
+
+.subtitle, main > .label {
+    color: #fffaf0;
+}
+
+main > h2, main > .subtitle {
+    text-shadow: 0 2px 12px #241b14;
+}
+
+.panel img {
+    background: transparent;
+}
+
+footer {
+    color: #fffaf0;
+}
+
+</style>
+<style id="glass-ui">
+
+.panel {
+    background: rgba(255, 250, 235, 0.16);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(255,255,255,0.38);
+    border-radius: 24px;
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.35),
+        0 8px 24px rgba(0,0,0,0.12);
+    color: #fffaf0;
+    transition: background .25s, transform .25s;
+}
+
+.panel:hover {
+    background: rgba(255,250,235,0.24);
+    transform: translateY(-3px);
+}
+
+.panel .label {
+    color: #fffaf0;
+    font-weight: 600;
+    text-shadow: 0 1px 5px #0008;
+}
+
+.number {
+    text-shadow: 0 2px 8px #0005;
+}
+
+.green { color: #a6efb8; }
+.red { color: #ffa69a; }
+.yellow { color: #ffe09b; }
+
+.panel img {
+    border-radius: 12px;
+    background: transparent;
+}
+
+</style>
+<style id="hero-refinement">
+
+.hero-content h1 {
+    font-size: clamp(42px, 4.2vw, 76px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+}
+
+.hero-content p {
+    font-size: clamp(15px, 1.2vw, 21px);
+    margin: 20px 0 28px;
+    font-weight: 400;
+}
+
+.enter-lab {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 22px;
+}
+
+body {
+    background: #342c21;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -3%;
+    background: url('./static/architecture.jpg?v=4k2027') center / cover no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.focus-point {
+    display: none;
+}
+
+.scan {
+    opacity: 0.3;
+    animation-duration: 14s;
+}
+
+</style>
+<style id="cobalt-theme">
+
+body {
+    background: #f4efe3;
+    color: #254b88;
+    font-family: 'Manrope', sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('./static/architecture.jpg?v=4k2027') center / cover no-repeat;
+    z-index: -1;
+}
+
+.hero {
+    background: transparent;
+    color: #254b88;
+}
+
+.hero::before {
+    display: none;
+}
+
+.hero-content {
+    transform: translateY(-12vh);
+    animation: none;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 4vw, 70px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    color: #254b88;
+    text-shadow: none;
+}
+
+.hero-content p {
+    color: #315687;
+    font-size: 17px;
+}
+
+.hero-nav a {
+    color: #254b88;
+    font-weight: 500;
+}
+
+.enter-lab {
+    background: #254b88;
+    color: #fffaf0;
+    border-radius: 8px;
+}
+
+.panel {
+    background: rgba(249,246,235,0.28);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.55);
+    color: #193c76;
+}
+
+.panel .label {
+    color: #193c76;
+    text-shadow: none;
+}
+
+.number {
+    text-shadow: none;
+}
+
+.green { color: #216447; }
+.red { color: #9f342e; }
+.yellow { color: #89621d; }
+
+.subtitle, main > .label, footer {
+    color: #193c76;
+    text-shadow: none;
+}
+
+.scan {
+    background: rgba(37,75,136,0.25);
+}
+
+</style>
+<style id="black-typography">
+
+body, .hero, .hero-content h1,
+.hero-content p, .hero-nav a,
+.panel, .panel .label,
+.subtitle, footer {
+    color: #171717;
+    text-shadow: none;
+}
+
+.enter-lab {
+    background: #fffaf0;
+    color: #171717;
+    border: 1px solid #171717;
+}
+
+</style>
+</head>
+
+<body id="top">
+<section class="hero">
+    <nav class="hero-nav">
+        <a href="#top">vision.lab</a>
+        <div>
+            <a href="https://byahpan.github.io/">← Portfolio</a>
+            <a href="#inspection">Inspection</a>
+        </div>
+    </nav>
+
+    <div class="scan"></div>
+    <div class="focus-point point-one"></div>
+    <div class="focus-point point-two"></div>
+
+    <div class="hero-content">
+        <h1>vision.lab</h1>
+        <p>a new perspective on engineering.</p>
+        <a class="enter-lab" href="#inspection">Enter the lab ↓</a>
+    </div>
+</section>
+
+<header>
+    <h1>vision.lab</h1>
+    <span class="online">Recorded inspection</span>
+</header>
+
+<main id="inspection">
+
+    <p class="label">Computer Vision / Electronics</p>
+    <h2>Intelligent PCB Inspection</h2>
+    <p class="subtitle">
+        Recorded PCB inspection using OpenCV and YOLO. Results are presented for human review.
+    </p>
+
+    <section class="metrics">
+
+        <div class="panel">
+            <div class="label">Reference</div>
+            <div class="number">24</div>
+        </div>
+
+        <div class="panel">
+            <div class="label">Test</div>
+            <div class="number">18</div>
+        </div>
+
+        <div class="panel">
+            <div class="label">Matched</div>
+            <div class="number green">15</div>
+        </div>
+
+        <div class="panel">
+            <div class="label">Review Required</div>
+            <div class="number red">9</div>
+        </div>
+
+        <div class="panel">
+            <div class="label">Unexpected</div>
+            <div class="number yellow">3</div>
+        </div>
+
+    </section>
+
+    <section class="boards">
+
+        <div class="panel">
+            <div class="label">01 / Reference PCB</div>
+            <img src="./static/reference.jpg">
+        </div>
+
+        <div class="panel">
+            <div class="label">02 / Test PCB</div>
+            <img src="./static/test.jpg">
+        </div>
+
+        <div class="panel">
+            <div class="label">03 / AI Detection</div>
+            <img src="./static/detection.jpg">
+        </div>
+
+        <div class="panel">
+            <div class="label">04 / Inspection Result</div>
+            <img src="./static/inspection.jpg">
+        </div>
+
+    </section>
+
+    <div class="panel">
+        <h2>Inspection Legend</h2>
+        <p class="green">&#9679; Matched components</p>
+        <p class="red">&#9679; Potentially missing components</p>
+        <p class="yellow">&#9679; Unexpected detections</p>
+    </div>
+
+</main>
+
+<footer>vision.lab &mdash; Experimental Automated Optical Inspection / Built by Ah-Pan</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
