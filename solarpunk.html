@@ -669,6 +669,12 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
 .portfolio-tagline{margin:0 auto;text-align:center;max-width:100%}
 .portfolio-glass{max-width:1560px;margin-inline:auto}
 @media(max-width:700px){.portfolio-nav{flex-wrap:wrap;gap:6px}.portfolio-hero{min-height:100svh;padding:105px 0 70px}.portfolio-wordmark{font-size:clamp(28px,7.1vw,52px);gap:8px}}
+@media(max-width:700px){
+  .portfolio-nav{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));flex-direction:column;align-items:center;gap:2px;font-size:13px;text-align:center}
+  .portfolio-nav>a{display:flex;align-items:center;min-height:32px}
+  .portfolio-nav-links{width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:clamp(4px,1.4vw,10px)}
+  .portfolio-nav-links a{display:flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;font-size:clamp(10px,3.1vw,13px);letter-spacing:-.015em}
+}
 </style>
 <style>
 .solar-music-toggle{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;width:46px;height:46px;display:grid;place-items:center;border:1px solid #d2eeae68;border-radius:50%;background:#173d34e8;color:#f1fadf;cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 4px 20px #10282055}
