@@ -9,6 +9,28 @@
   const collage = (title, ...media) => ({type:'collage',title,media});
   const notes = (title, text, points, note) => ({type:'text',title,text,points,note});
   const books = {
+    vision: [
+      collage('Comparing the circuit boards',
+        other('vision-lab/static/reference.jpg','Reference PCB'),
+        other('vision-lab/static/test.jpg','Test PCB')
+      ),
+      collage('Computer vision inspection',
+        other('vision-lab/static/detection.jpg','AI component detection'),
+        other('vision-lab/static/inspection.jpg','Components requiring review')
+      ),
+      notes('Inspection results',
+        'Comparing detected components between the reference and test boards.',
+        [
+          '24 reference detections',
+          '18 test detections',
+          '15 matched components',
+          '9 potentially missing components',
+          '3 unexpected detections'
+        ],
+        'Results require human verification.'
+      )
+    ],
+
     robot: [
       collage('Getting the motors to move',video('uga-motion-demo.mp4','Stepper motor and driver bench test from the research presentation.'),photo('uga-controls-original.png','Mega controller, DM556T drivers and NEMA 23 motors.')),
       collage('From CAD to the gantry',photo('uga-design-original.png','**Inventor CAD** — gantry design from the research presentation.'),photo('uga-gantry-assembly.jpg','Physical gantry assembly.')),
@@ -367,7 +389,7 @@
     active=button;const key=button.dataset.project,p=projects[key];if(!p)return;dialog.dataset.project=key;
     title.textContent=key==='robot'?'University of Georgia · Plant Surgery Robot':p.title;
     const cover=button.querySelector('.cover-main');
-    const first={type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'?'solarpunk.html':key==='vision'?'vision-lab/':null};
+    const first={type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'?'solarpunk.html':key==='vision'?'vision-lab/index.html':null};
     const pages=books[key]||[];
     leaves=[first,...pages];if(technical[key])leaves.splice(Math.min(2,leaves.length),0,{type:'blueprint',...technical[key]});
     page=0;render();if(!dialog.open)dialog.showModal();
