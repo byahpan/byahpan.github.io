@@ -315,7 +315,7 @@
     if(data.points?.length){const ul=el('ul');data.points.forEach(point=>ul.append(rich('li','',point)));body.append(ul)}
     leaf.append(body);
     if(data.picture){const img=el('img','reader-cover-picture');img.src=data.picture;img.alt='Project photograph';leaf.append(img)}
-    if(data.link){const a=el('a','reader-live-link','Open interactive demo ↗');a.href='solarpunk.html';leaf.append(a)}
+    if(data.link){const a=el('a','reader-live-link','Open interactive demo ↗');a.href=data.link;leaf.append(a)}
     if(data.note)leaf.append(el('p','leaf-note',data.note));
     return leaf;
   }
@@ -367,7 +367,7 @@
     active=button;const key=button.dataset.project,p=projects[key];if(!p)return;dialog.dataset.project=key;
     title.textContent=key==='robot'?'University of Georgia · Plant Surgery Robot':p.title;
     const cover=button.querySelector('.cover-main');
-    const first={type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'};
+    const first={type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'?'solarpunk.html':key==='vision'?'vision-lab/':null};
     const pages=books[key]||[];
     leaves=[first,...pages];if(technical[key])leaves.splice(Math.min(2,leaves.length),0,{type:'blueprint',...technical[key]});
     page=0;render();if(!dialog.open)dialog.showModal();

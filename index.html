@@ -207,7 +207,7 @@ dialog{width:min(620px,90vw);padding:32px;border:1px solid var(--line);border-ra
 @media(max-width:570px){.motion-retry{bottom:12px;left:62px}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&amp;family=Pinyon+Script&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&amp;family=Kalam:wght@400;700&amp;family=Patrick+Hand&amp;family=Permanent+Marker&amp;family=Special+Elite&amp;family=Reenie+Beanie&amp;display=swap"><link rel="stylesheet" href="journal.css?v=bound-book-1"><link rel="stylesheet" href="butterfly.css?v=6"></head>
 <body>
-<div class="world" aria-hidden="true"><video class="scene video-scene" id="pasture-video" muted autoplay loop playsinline webkit-playsinline preload="auto" poster="forest-light-poster.jpg" aria-hidden="true"></video></div><div class="veil"></div><div class="depth"></div>
+<div class="world" aria-hidden="true"><video class="scene video-scene" id="pasture-video" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback src="forest-light-mobile.mp4?v=4" poster="forest-light-poster.jpg" aria-hidden="true"></video><script>(()=>{const v=document.getElementById("pasture-video");v.defaultMuted=true;v.muted=true;v.playsInline=true;if(!matchMedia("(max-width: 800px), (pointer: coarse)").matches)v.src="forest-light-enhanced-4k.mp4";if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.autoplay=false;v.pause();}})();</script></div><div class="veil"></div><div class="depth"></div>
 <header class="header"><a class="wordmark" href="#home">ah-pan<span> /</span></a><nav class="nav" aria-label="Main navigation"><a href="#home" class="active">Home</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav><span class="header-right">Nashville, TN</span></header>
 <main>
 <section class="chapter wrap" id="home"><div class="hero"><div>
@@ -227,7 +227,21 @@ dialog{width:min(620px,90vw);padding:32px;border:1px solid var(--line);border-ra
 <button type="button" aria-pressed="false" data-filter="software">Software &amp; AI</button>
 <button type="button" aria-pressed="false" data-filter="creative">Creative builds</button>
 </div>
-<div class="field-journal book-library"><div class="project-grid book-shelf" id="book-shelf" tabindex="0" aria-label="Project books"><button class="book-cover" data-project="microgrid" data-project-date="Dec 2026 – Present" data-category="energy embedded" aria-label="Open Solarpunk Lab book"><span class="cover-kind">Renewable energy · Embedded systems</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/solarpunk-landscape.jpg" alt=""></div><h3>solarpunk.lab</h3><span class="cover-subtitle">A better tomorrow.</span><p>Interactive simulation of renewable generation, storage and load priorities.</p></button><button class="book-cover" data-project="eco" data-project-date="Fall 2026 – Present" data-category="energy embedded" aria-label="Open Campus Eco Charge book"><span class="cover-kind">Power systems · PCB design</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/eco-field-0083.jpg" alt=""></div><h3>Campus Eco Charge</h3><p>Solar charging and embedded monitoring prototype for campus use.</p></button><button class="book-cover" data-project="robot" data-project-date="May – Aug 2026" data-category="robotics embedded" aria-label="Open Plant Surgery Robot book"><span class="cover-kind">Undergraduate research · UGA</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/uga-robot.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/uga-gantry-assembly.jpg" alt=""></div><h3>University of Georgia</h3><p>Hardware integration and motion systems for agricultural research at UGA.</p></button><button class="book-cover" data-project="future" data-project-date="Dec 2026 – Present" data-category="embedded creative" aria-label="Open future.me book"><span class="cover-kind">Embedded systems · Personal</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/future-desk.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/future-testing.jpg" alt=""></div><h3>future.me</h3><p>An offline e-ink companion for intentional daily routines.</p></button><button class="book-cover" data-project="film" data-project-date="Dec 2026 – Present" data-category="software creative" aria-label="Open film.me book"><span class="cover-kind">Computer vision · Personal</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/film-camera.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/film-blackwhite.jpg" alt=""></div><h3>film.me</h3><p>A digital camera experiment with real-time film-inspired processing.</p></button><button class="book-cover" data-project="minitv" data-project-date="Dec 2026 – Present" data-category="embedded creative" aria-label="Open Mini TV book"><span class="cover-kind">Raspberry Pi · Personal</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/mini-tv.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/mini-tv-bench.jpg" alt=""></div><h3>Mini TV</h3><p>A miniature television with an LCD and custom audio experiments.</p></button><button class="book-cover" data-project="contest" data-project-date="Aug – Dec 2026" data-category="robotics embedded" aria-label="Open RC Gripper Robot book"><span class="cover-kind">Mechatronics · Competition</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/rc-gripper-01.jpg" alt="Ah-Pan and teammate with their RC gripper robot"></div><h3>RC Gripper Robot</h3><p>Arduino-controlled mobile robot with a custom manipulator.</p></button><button class="book-cover" data-project="vex" data-project-date="Fall 2026" data-category="robotics" aria-label="Open VEX Robotics book"><span class="cover-kind">Robotics · Team project</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/vex-team-1.jpg" alt="Our university VEX team robot in the workshop"></div><h3>VEX Robotics</h3><p>University robotics team · Fall 2026.</p></button></div></div><div class="repo-index" aria-labelledby="repo-title">
+<div class="field-journal book-library"><div class="project-grid book-shelf" id="book-shelf" tabindex="0" aria-label="Project books">
+<button class="book-cover" data-project="vision"
+data-project-date="Dec 2026"
+data-category="software embedded"
+aria-label="Open vision.lab book">
+<span class="cover-kind">Computer vision &amp; Electronics</span>
+<div class="cover-photos">
+<img class="cover-main" loading="lazy"
+src="vision-lab/static/architecture.jpg"
+alt="Vision Lab">
+</div>
+<h3>vision.lab</h3>
+<p>AI-assisted optical inspection of electronic circuit boards.</p>
+</button>
+<button class="book-cover" data-project="microgrid" data-project-date="Dec 2026 – Present" data-category="energy embedded" aria-label="Open Solarpunk Lab book"><span class="cover-kind">Renewable energy · Embedded systems</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/solarpunk-landscape.jpg" alt=""></div><h3>solarpunk.lab</h3><span class="cover-subtitle">A better tomorrow.</span><p>Interactive simulation of renewable generation, storage and load priorities.</p></button><button class="book-cover" data-project="eco" data-project-date="Fall 2026 – Present" data-category="energy embedded" aria-label="Open Campus Eco Charge book"><span class="cover-kind">Power systems · PCB design</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/eco-field-0083.jpg" alt=""></div><h3>Campus Eco Charge</h3><p>Solar charging and embedded monitoring prototype for campus use.</p></button><button class="book-cover" data-project="robot" data-project-date="May – Aug 2026" data-category="robotics embedded" aria-label="Open Plant Surgery Robot book"><span class="cover-kind">Undergraduate research · UGA</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/uga-robot.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/uga-gantry-assembly.jpg" alt=""></div><h3>University of Georgia</h3><p>Hardware integration and motion systems for agricultural research at UGA.</p></button><button class="book-cover" data-project="future" data-project-date="Dec 2026 – Present" data-category="embedded creative" aria-label="Open future.me book"><span class="cover-kind">Embedded systems · Personal</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/future-desk.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/future-testing.jpg" alt=""></div><h3>future.me</h3><p>An offline e-ink companion for intentional daily routines.</p></button><button class="book-cover" data-project="film" data-project-date="Dec 2026 – Present" data-category="software creative" aria-label="Open film.me book"><span class="cover-kind">Computer vision · Personal</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/film-camera.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/film-blackwhite.jpg" alt=""></div><h3>film.me</h3><p>A digital camera experiment with real-time film-inspired processing.</p></button><button class="book-cover" data-project="minitv" data-project-date="Dec 2026 – Present" data-category="embedded creative" aria-label="Open Mini TV book"><span class="cover-kind">Raspberry Pi · Personal</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/mini-tv.jpg" alt=""><img class="cover-secondary" loading="lazy" decoding="async" src="assets/journal/mini-tv-bench.jpg" alt=""></div><h3>Mini TV</h3><p>A miniature television with an LCD and custom audio experiments.</p></button><button class="book-cover" data-project="contest" data-project-date="Aug – Dec 2026" data-category="robotics embedded" aria-label="Open RC Gripper Robot book"><span class="cover-kind">Mechatronics · Competition</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/rc-gripper-01.jpg" alt="Ah-Pan and teammate with their RC gripper robot"></div><h3>RC Gripper Robot</h3><p>Arduino-controlled mobile robot with a custom manipulator.</p></button><button class="book-cover" data-project="vex" data-project-date="Fall 2026" data-category="robotics" aria-label="Open VEX Robotics book"><span class="cover-kind">Robotics · Team project</span><div class="cover-photos"><img class="cover-main" loading="lazy" decoding="async" src="assets/journal/vex-team-1.jpg" alt="Our university VEX team robot in the workshop"></div><h3>VEX Robotics</h3><p>University robotics team · Fall 2026.</p></button></div></div><div class="repo-index" aria-labelledby="repo-title">
 <div class="repo-head"><h3 id="repo-title">Code &amp; experiments.</h3><a href="https://github.com/byahpan" target="_blank" rel="noopener noreferrer">All repositories &#8599;</a></div>
 <a class="repo-row" data-category="embedded" href="https://github.com/byahpan/TNU_PIC18F_Microcontroller_Board" target="_blank" rel="noopener noreferrer"><div><strong>PIC18F Microcontroller Board</strong><small>Embedded systems</small></div><p>Microcontroller board repository from Trevecca.</p><span class="repo-arrow" aria-hidden="true">&#8599;</span></a>
 <a class="repo-row" data-category="digital software" href="https://github.com/byahpan/cuda-hardware-acceleration-benchmarks" target="_blank" rel="noopener noreferrer"><div><strong>CUDA &amp; hardware acceleration</strong><small>GPU computing / RTL design</small></div><p>Parallel computing benchmarks, warp divergence experiments, and structural Verilog logic.</p><span class="repo-arrow" aria-hidden="true">&#8599;</span></a>
@@ -306,6 +320,17 @@ filterButtons.forEach(button=>button.addEventListener('click',()=>{
   const journal=workSection.querySelector('.field-journal');journal.hidden=![...journal.querySelectorAll('[data-category]')].some(item=>!item.hidden);workSection.classList.toggle('is-filtered',category!=='all');
 }));
 const projects={
+vision:{
+    kind:'Independent engineering project - December 2026',
+    title:'vision.lab',
+    summary:"Exploring how computer vision can help engineers inspect circuit boards.",
+    points:[
+        "**Tools:** Python, OpenCV, YOLO and Flask.",
+        "**Approach:** Image alignment and component detection.",
+        "**Prototype:** Recorded PCB inspection with human review."
+    ]
+},
+
 microgrid:{kind:'Independent engineering project · December 2026',title:'Solarpunk Lab',summary:"What happens when a village has more demand than power? I wanted to see that for myself, so I built this little island simulation.",points:["**What I built:** solar generation, storage and load priorities in a browser.","**Hardware experiment:** optional PIC18 potentiometer input. No real electricity is switched."]},
  eco:{kind:'Junior design · Trevecca Nazarene University',title:'Campus Eco Charge',summary:"Joshua and I worked on a solar charging station last fall. I worked mostly on the electronics and PCB. Our biggest challenge was getting the monitoring board to work with the MPPT.",points:["**Parts:** 2 × 110 W panels, 12 V / 20 Ah battery, TRIRON 3210N.","**What worked:** PC communication with the controller, and LCD text in a separate bench test.","**Still working on:** standalone monitoring and field validation."]},
  robot:{kind:'Undergraduate research · University of Georgia',title:'Plant Surgery Robot',summary:"May to August, I spent most of my time in the UGA workshop working on a mobile research robot. I helped assemble the gantry and get its electronics working together.",points:["**My part:** stepper motor control, CNC/milling, wiring and continuity tests."]},
@@ -319,41 +344,64 @@ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=motionPreference.matches,motionOverride=false;
 const video=document.querySelector('#pasture-video'),motionRetry=document.querySelector('#motion-retry');
 const mobile=matchMedia('(max-width: 800px), (pointer: coarse)').matches;
-const mobileSource='forest-light-mobile.mp4?v=3';
+const mobileSource='forest-light-mobile.mp4?v=4';
 const backgroundSource=mobile?mobileSource:'forest-light-enhanced-4k.mp4';
-let fallback=mobile,retryTimer=0;
+let fallback=mobile,retryTimer=0,hasAdvanced=false;
 video.muted=true;video.defaultMuted=true;video.playsInline=true;
 video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
 function showMotionRetry(){
   clearTimeout(retryTimer);
   if(document.hidden)return;
-  retryTimer=setTimeout(()=>{motionRetry.hidden=!video.paused&&!video.error&&video.currentTime>0;},2000);
-}
-function attemptMotion(){
-  if(paused||document.hidden||video.error||!video.paused)return;
-  video.muted=true;
-  video.play().then(()=>{motionRetry.hidden=true;}).catch(showMotionRetry);
+  retryTimer=setTimeout(()=>{
+    motionRetry.hidden=!paused&&!video.paused&&!video.error&&hasAdvanced;
+  },1500);
 }
 function setBackgroundSource(){
-  if(!video.getAttribute('src')){video.src=backgroundSource;video.load();}
+  if(!video.getAttribute('src'))video.src=backgroundSource;
 }
-video.addEventListener('playing',()=>{clearTimeout(retryTimer);motionRetry.hidden=true;video.classList.remove('failed');video.classList.add('ready','active');document.body.classList.add('has-live-video')});
+function attemptMotion(force=false){
+  if(paused||document.hidden||video.error)return;
+  setBackgroundSource();
+  video.muted=true;
+  if(!force&&!video.paused)return;
+  const play=video.play();
+  if(play&&play.catch)play.catch(showMotionRetry);
+  showMotionRetry();
+}
+video.addEventListener('playing',()=>{
+  video.classList.remove('failed');
+  video.classList.add('ready','active');
+  document.body.classList.add('has-live-video');
+  showMotionRetry();
+});
+video.addEventListener('timeupdate',()=>{
+  if(!video.paused&&video.currentTime>0){hasAdvanced=true;motionRetry.hidden=true;clearTimeout(retryTimer);}
+});
 video.addEventListener('error',()=>{
+  hasAdvanced=false;
   if(!fallback){fallback=true;video.src=mobileSource;video.load();attemptMotion();}
   else{video.classList.add('failed');document.body.classList.remove('has-live-video');showMotionRetry();}
 });
-video.addEventListener('canplay',attemptMotion);
-video.addEventListener('pause',showMotionRetry);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(retryTimer);video.pause();}else{attemptMotion();if(video.paused)showMotionRetry();}});
-window.addEventListener('pageshow',()=>{attemptMotion();if(video.paused)showMotionRetry();});
-['pointerdown','pointerup','touchend','click','keydown'].forEach(type=>document.addEventListener(type,attemptMotion,{capture:true,passive:true}));
+video.addEventListener('canplay',()=>attemptMotion());
+video.addEventListener('pause',()=>{hasAdvanced=false;showMotionRetry();});
+video.addEventListener('waiting',()=>{hasAdvanced=false;showMotionRetry();});
+video.addEventListener('stalled',()=>{hasAdvanced=false;showMotionRetry();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(retryTimer);video.pause();}else{attemptMotion();showMotionRetry();}});
+window.addEventListener('pageshow',()=>{attemptMotion();showMotionRetry();});
+const retryOnGesture=e=>{if(motionRetry.contains(e.target)||musicToggle.contains(e.target))return;attemptMotion();};
+['touchend','click','keydown'].forEach(type=>document.addEventListener(type,retryOnGesture,{capture:true,passive:true}));
 motionRetry.addEventListener('click',()=>{
   motionOverride=true;paused=false;document.body.classList.add('motion-override');
-  video.classList.remove('failed');if(video.error){video.load();}else setBackgroundSource();
-  attemptMotion();showMotionRetry();
+  video.classList.remove('failed');
+  video.autoplay=true;
+  if(video.error){video.load();}
+  // Call play directly within the trusted tap, without waiting on a promise or timer.
+  attemptMotion(true);showMotionRetry();
 });
-motionPreference.addEventListener?.('change',e=>{paused=e.matches&&!motionOverride;if(paused){video.pause();showMotionRetry();}else{setBackgroundSource();attemptMotion();}});
-if(!paused){setBackgroundSource();attemptMotion();}showMotionRetry();
+const changeMotion=e=>{paused=e.matches&&!motionOverride;if(paused){video.autoplay=false;video.pause();showMotionRetry();}else{video.autoplay=true;setBackgroundSource();attemptMotion();}};
+if(motionPreference.addEventListener)motionPreference.addEventListener('change',changeMotion);
+else if(motionPreference.addListener)motionPreference.addListener(changeMotion);
+if(!paused){setBackgroundSource();attemptMotion();}else{video.autoplay=false;video.pause();}showMotionRetry();
 // Optional status readout for troubleshooting on a phone, not shown in the normal portfolio.
 if(new URLSearchParams(location.search).has('motion-debug')){
   const status=document.createElement('pre');status.style.cssText='position:fixed;z-index:9999;bottom:65px;left:8px;right:8px;margin:0;padding:10px;background:#102015;color:white;font:12px monospace;white-space:pre-wrap;pointer-events:none';document.body.append(status);
@@ -363,10 +411,10 @@ if(new URLSearchParams(location.search).has('motion-debug')){
 function render(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,scrollY/max));document.documentElement.style.setProperty('--travel',paused?'0px':(p*-34)+'px');document.documentElement.style.setProperty('--shade',String(.08+Math.sin(p*Math.PI)*.16))}
 let pending=false;addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{render();pending=false})}},{passive:true});addEventListener('resize',render);render();
 const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('main section').forEach(s=>observer.observe(s));
-</script><script src="sketch.js"></script><script src="journal.js?v=project-dates-1"></script><script>
+</script><script src="sketch.js"></script><script src="journal.js?v=vision-1"></script><script>
 (()=>{const audio=document.getElementById('portfolio-music'),toggle=document.getElementById('music-toggle');if(!audio)return;let pending=true;
 const attempt=()=>{if(!pending||!audio.paused)return;audio.play().then(()=>{pending=false;clean()}).catch(()=>{})};
-const retry=e=>{if(toggle?.contains(e.target))return;attempt()};
+const retry=e=>{if(toggle?.contains(e.target)||document.getElementById('motion-retry')?.contains(e.target))return;attempt()};
 const clean=()=>{document.removeEventListener('pointerdown',retry,true);document.removeEventListener('touchend',retry,true);document.removeEventListener('keydown',retry,true)};
 audio.addEventListener('playing',()=>{pending=false;clean()});
 toggle?.addEventListener('click',()=>{pending=false;clean()});
