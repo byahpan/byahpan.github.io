@@ -9,6 +9,68 @@
   const collage = (title, ...media) => ({type:'collage',title,media});
   const notes = (title, text, points, note) => ({type:'text',title,text,points,note});
   const books = {
+/* ELECTRICAL-TESTING:book:START */
+    electricaltest: [
+      notes('Engineering test workflow','A repeatable process for checking a circuit against its expected electrical behavior.',[
+        '**Design:** Draw the circuit and identify its measurement nodes.',
+        '**Calculate:** Predict equivalent inductance, damping, frequency and time constants.',
+        '**Simulate:** Apply a square-wave input and inspect transients in NI Multisim.',
+        '**Build:** Assemble the documented RLC circuit on a breadboard.',
+        '**Measure:** Capture input and response using an oscilloscope.',
+        '**Compare:** Check theory, simulation and physical waveform behavior.',
+        '**Conclude:** Identify limitations and plan quantitative follow-up tests.'
+      ],''),
+      collage('Lab 9 · RL circuit design',
+        photo('electrical-testing/lab9-schematic.png','Three RL branches with 1 kΩ resistors; 1 mH inductors arranged in parallel, alone and in series.')),
+      collage('Lab 9 · Simulated transients',
+        photo('electrical-testing/lab9-oscilloscope.png','NI Multisim virtual Tektronix scope: input and three node responses, 200 ms/div.')),
+      {type:'blueprint',title:'Lab 9 · Equivalent inductance',entries:[
+        {label:'Three parallel inductors',formula:'L_eq = 1 mH / 3 = 0.333 mH',text:'τ = L_eq / R = 0.333 µs (R = 1 kΩ).'},
+        {label:'Single inductor',formula:'L_eq = 1 mH',text:'τ = 1 µs.'},
+        {label:'Three series inductors',formula:'L_eq = 3 × 1 mH = 3 mH',text:'τ = 3 µs. The 200 ms/div capture is too broad to resolve these time constants.'}
+      ]},
+      collage('Lab 10 · Engineering notebook',
+        photo('electrical-testing/lab10-notebook.jpg','Original handwritten RLC calculations from the Lab 10 presentation. Open the image for detail.')),
+      {type:'blueprint',title:'Lab 10 · Damping predictions',entries:[
+        {label:'Nominal series RLC model',formula:'L = 10 mH; C = 40 nF',text:'The capacitor-node voltage is compared with a square-wave input.'},
+        {label:'Natural frequency',formula:'ω₀ = 1 / √(LC) = 50,000 rad/s',text:'Damping coefficient α = R / (2L).'},
+        {label:'Critical resistance',formula:'Rcrit = 2√(L/C) = 1,000 Ω',text:'α = ω₀ is critical damping; α < ω₀ is underdamping. The exponential decay envelope has τ = 1/α.'}
+      ]},
+      {type:'electrical-table',title:'Lab 10 · Calculated results',
+       columns:['R (Ω)','α (s⁻¹)','ζ','τ (µs)','Damping'],
+       rows:[['1,000','50,000','1.00','20','Critical'],['500','25,000','0.50','40','Under'],['200','10,000','0.20','100','Under'],['100','5,000','0.10','200','Under']],
+       explanation:'Ideal series RLC model using 10 mH and 40 nF. ζ = α/ω₀. The calculated τ is the decay-envelope time constant, not a measured settling time.'},
+      collage('Lab 10 · 1 kΩ',
+        photo('electrical-testing/lab10-1k-schematic.png','1 kΩ · critically damped · τ = 20 µs (ideal).'),
+        photo('electrical-testing/lab10-1k-rise.png','Simulated rising edge: smooth response.'),
+        photo('electrical-testing/lab10-1k-fall.png','Simulated falling edge: no ringing.')),
+      collage('Lab 10 · 500 Ω',
+        photo('electrical-testing/lab10-500-schematic.png','500 Ω · underdamped · τ = 40 µs (ideal).'),
+        photo('electrical-testing/lab10-500-rise.png','Simulated rising edge: overshoot.'),
+        photo('electrical-testing/lab10-500-fall.png','Simulated falling edge: undershoot.')),
+      collage('Lab 10 · 200 Ω',
+        photo('electrical-testing/lab10-200-schematic.png','200 Ω · underdamped · τ = 100 µs (ideal).'),
+        photo('electrical-testing/lab10-200-rise.png','Simulated rising edge: decaying oscillation.'),
+        photo('electrical-testing/lab10-200-fall.png','Simulated falling edge: decaying oscillation.')),
+      collage('Lab 10 · 100 Ω',
+        photo('electrical-testing/lab10-100-schematic.png','100 Ω · underdamped · τ = 200 µs (ideal).'),
+        photo('electrical-testing/lab10-100-rise.png','Simulated rising edge: persistent ringing.'),
+        photo('electrical-testing/lab10-100-fall.png','Simulated falling edge: persistent ringing.')),
+      collage('Lab 10 · Physical assembly',
+        photo('electrical-testing/lab10-breadboard.jpg','100 Ω nominal RLC breadboard and oscilloscope probes, documented in the lab presentation.')),
+      collage('Lab 10 · Bench instrumentation',
+        photo('electrical-testing/lab10-keysight.jpg','Physical Keysight DSOX1102G oscilloscope: captured input and damped output waveform. Open image to inspect the display.')),
+      collage('100 Ω · Simulation vs. bench',
+        photo('electrical-testing/lab10-100-rise.png','Multisim simulated capacitor-node response: ringing after the rising edge.'),
+        photo('electrical-testing/lab10-keysight.jpg','Physical measurement: damped overshoot and ringing are also visible. Test settings differ; comparison is qualitative.')),
+      notes('Validation and conclusions','The Lab 10 simulation shows increasing ringing as resistance decreases. The physical 100 Ω circuit also exhibited a damped oscillatory response; the input trace was not perfectly square.',[
+        '**Verified:** Four nominal RLC configurations in simulation; physical bench evidence for the 100 Ω case only.',
+        '**Limitations:** No exported oscilloscope traces or calibrated component tolerances are available in the reviewed evidence. Numerical simulation-to-bench error is not claimed.',
+        '**Next tests:** Record measured R, L and C; use matching stimulus and probe settings; export traces; compare peak overshoot, damped period and decay envelope with theory.'
+      ],'')
+    ],
+/* ELECTRICAL-TESTING:book:END */
+
     gaming:[collage('PIC18 course platform',photo('pic18-reference.png','Reference image of the PIC18 course board; not a photo of the completed game.')),notes('Integration and testing','The coursework combined display, memory, sound and input peripherals.',['Configure SPI and MCU peripherals in MPLAB X.','Debug embedded C firmware and verify each peripheral.'],'Fall 2026')],
     vision: [
       collage('Comparing the circuit boards',
@@ -570,7 +632,25 @@ if(entry.formula){
     });
     leaf.append(grid);return leaf;
   }
-  function buildLeaf(d){return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf(d):d.type==='blueprint'?blueprintLeaf(d):textLeaf(d)}
+  /* ELECTRICAL-TESTING:table-function:START */
+  function electricalTableLeaf(data){
+    const leaf=el('section','reader-leaf reader-text electrical-table-page');
+    leaf.append(el('h3','',data.title));
+    const body=el('div','reader-text-body electrical-table-body'),table=el('table','electrical-result-table');
+    const thead=el('thead'),header=el('tr');
+    data.columns.forEach(label=>{const th=el('th','',label);th.scope='col';header.append(th);});
+    thead.append(header);table.append(thead);
+    const tbody=el('tbody');
+    data.rows.forEach(row=>{const tr=el('tr');row.forEach((value,i)=>{const cell=el(i===0?'th':'td','',value);if(i===0)cell.scope='row';tr.append(cell);});tbody.append(tr);});
+    table.append(tbody);body.append(table,el('p','electrical-table-note',data.explanation));leaf.append(body);
+    return leaf;
+  }
+/* ELECTRICAL-TESTING:table-function:END */
+function buildLeaf(d){
+/* ELECTRICAL-TESTING:table-dispatch:START */
+if(d?.type==='electrical-table')return electricalTableLeaf(d);
+/* ELECTRICAL-TESTING:table-dispatch:END */
+return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf(d):d.type==='blueprint'?blueprintLeaf(d):textLeaf(d)}
   const finishVideoMusic=()=>{if(resumePortfolioMusic&&![...dialog.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)){resumePortfolioMusic=false;document.getElementById('portfolio-music')?.play().catch(()=>{});}};
   function pauseProjectVideos(){dialog.querySelectorAll('video').forEach(v=>v.pause());finishVideoMusic();}
   dialog.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;const background=document.getElementById('portfolio-music');if(background&&!background.paused){resumePortfolioMusic=true;background.pause();}dialog.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause();});},true);

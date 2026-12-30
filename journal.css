@@ -674,3 +674,47 @@ figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
     object-fit: cover;
     transform: translate(-50%, -50%) rotate(-90deg);
 }
+
+/* ELECTRICAL-TESTING:css:START */
+#work .book-shelf .book-cover[data-project="electricaltest"] .book-motion-title{
+  width:112%;left:-6%;
+}
+#work .book-shelf .book-cover[data-project="electricaltest"] .book-title-text{
+  font-size:clamp(19px,2vw,27px);line-height:1.12;white-space:normal;
+}
+#work .book-shelf .book-cover[data-project="electricaltest"].photo-cover .cover-main{
+  object-position:54% 49%;
+}
+#project-dialog[data-project="electricaltest"] .reader-toolbar h2{
+  font-size:clamp(15px,2vw,25px)!important;line-height:1.15;
+}
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-table-body{
+  overflow:auto;min-height:0;
+}
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table{
+  width:100%;border-collapse:collapse;table-layout:auto;margin:8px 0 20px;
+  color:#293a31;font-family:"IBM Plex Sans",Arial,sans-serif;
+  font-size:clamp(12px,1.3vw,16px);font-variant-numeric:tabular-nums;
+}
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table th,
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table td{
+  padding:12px 5px;text-align:left;white-space:nowrap;border-bottom:1px solid #c8c8ba;
+}
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table thead th{
+  background:#36594c;color:#fffdf5;font-weight:600;
+}
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table tbody th{
+  font-weight:650;
+}
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table tbody tr:nth-child(even){
+  background:#e9e9dd;
+}
+#project-dialog.book-reader[data-project="electricaltest"] .electrical-table-note{
+  color:#43554b;
+}
+@media(max-width:740px){
+  #project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table{font-size:clamp(10px,3.2vw,13px)}
+  #project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table th,
+  #project-dialog.book-reader[data-project="electricaltest"] .electrical-result-table td{padding:9px 3px}
+}
+/* ELECTRICAL-TESTING:css:END */
