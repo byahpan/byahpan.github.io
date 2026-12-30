@@ -647,3 +647,30 @@ figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
     font-family: "Space Grotesk", Arial, sans-serif;
     font-weight: 600;
 }
+
+
+/* Upright Solarpunk artwork on interior pages, without changing the source image. */
+#project-dialog.book-reader .reader-landscape-picture {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: min(100%, calc(var(--reader-page-height, 600px) * .48 * 1308 / 736));
+    aspect-ratio: 1308 / 736;
+    align-self: center;
+    overflow: hidden;
+    margin: 14px 0 10px;
+    border: 5px solid #fbf8ed;
+    box-shadow: 0 2px 7px #665d3840;
+}
+#project-dialog.book-reader .reader-landscape-picture img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56.2691%;
+    height: 177.7174%;
+    max-width: none;
+    max-height: none;
+    display: block;
+    object-fit: cover;
+    transform: translate(-50%, -50%) rotate(-90deg);
+}

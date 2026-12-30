@@ -527,7 +527,16 @@ if(entry.formula){
     if(data.text)body.append(rich('p','',data.text));
     if(data.points?.length){const ul=el('ul');data.points.forEach(point=>ul.append(rich('li','',point)));body.append(ul)}
     leaf.append(body);
-    if(data.picture){const img=el('img','reader-cover-picture');img.src=data.picture;img.alt='Project photograph';leaf.append(img)}
+    if(data.picture){
+      if(data.picture==='assets/solarpunk-landscape.jpg'){
+        // The original artwork is stored sideways; match the cover and simulator rotation.
+        const frame=el('div','reader-landscape-picture');
+        const img=el('img');img.src=data.picture;img.alt='Illustrated green valley and blue sky';
+        frame.append(img);leaf.append(frame);
+      }else{
+        const img=el('img','reader-cover-picture');img.src=data.picture;img.alt='Project photograph';leaf.append(img);
+      }
+    }
     if(data.link){const a=el('a','reader-live-link','Open interactive demo ↗');a.href=data.link;leaf.append(a)}
     if(data.note)leaf.append(el('p','leaf-note',data.note));
     return leaf;
