@@ -310,14 +310,14 @@ Object.entries(recruiterRecords).forEach(([key,r])=>{
 const engineeringCases = {
   "robot": {
     "status": "Research contribution completed",
-    "summary": "University of Georgia undergraduate research · integrating a three-axis gantry with an agricultural mobile robot.",
+    "summary": "Our team worked on integrating a three-axis gantry with a mobile robot for plant surgery research.",
     "contribution": "Gantry assembly, stepper motor setup, machining, electrical wiring and continuity checks.",
     "tools": "NEMA 23 steppers, DM556T drivers, Arduino Mega 2560, Inventor CAD, CNC and hand tools.",
     "approach": "Integrate independent motion axes, driver wiring and mechanical supports; check connections before motion.",
     "implementation": "Assemble rails and gantry, fit motors, connect drivers and controller, and work with the research team.",
     "testing": "Bench motor and driver movement demonstrations; continuity checks and mechanical fit checks.",
     "challenge": "Mechanical alignment, wiring and coordinated motion must work together.",
-    "result": "Documented gantry assembly and motor movement. The broader plant-surgery research was a team objective, not my individual completed system.",
+    "result": "I documented the gantry assembly and motor movement. The team’s broader goal was automated plant surgery.",
     "evidence": "Research CAD, control hardware illustration, assembly and machining photos, motion video and presentation in this book.",
     "next": "Measure axis repeatability and cable reliability through repeated motion tests."
   },
@@ -330,7 +330,7 @@ const engineeringCases = {
     "implementation": "Two 110 W PV panels, battery and controller; Revision G monitoring schematic, PCB layout and LCD prototype.",
     "testing": "Controller-to-PC communication and separate PIC18 LCD bench demonstrations; outdoor equipment setup.",
     "challenge": "Standalone telemetry, sensor calibration and integrated firmware are unresolved.",
-    "result": "Documented separate bench demonstrations; no claim of fully integrated charging validation or delivered-energy measurements.",
+    "result": "We tested subsystems separately on the bench. Full charging tests and delivered-energy measurements are pending.",
     "evidence": "System diagram, Revision G schematic and layout, sensing design, LCD and hardware photos, outdoor test videos.",
     "next": "Complete board verification, calibrate current and voltage sensing, log measured charging performance."
   },
@@ -343,7 +343,7 @@ const engineeringCases = {
     "implementation": "Lab 9 three RL branches; Lab 10 series RLC at 1 kΩ, 500 Ω, 200 Ω and 100 Ω in simulation; documented 100 Ω physical assembly.",
     "testing": "Four RLC simulation cases; compare the 100 Ω simulated transient qualitatively with the Keysight bench recording.",
     "challenge": "The RL capture time scale cannot resolve calculated microsecond transients; physical input differs from ideal simulation.",
-    "result": "1 kΩ critical damping and three underdamped cases predicted; ringing increases as resistance decreases. Physical 100 Ω ringing observed.",
+    "result": "The model predicted critical damping at 1 kΩ and stronger ringing at lower resistance. I observed ringing at 100 Ω on the bench.",
     "evidence": "Original notebook, schematics, virtual scope traces, breadboard photo, bench scope photo and ideal-model table.",
     "next": "Repeat all resistance cases on the bench; record component values, instrument settings, exported traces and quantitative error."
   },
@@ -356,7 +356,7 @@ const engineeringCases = {
     "implementation": "Capture/display reference and test boards; surface matching and potentially missing or unexpected detections.",
     "testing": "Recorded comparison: 24 reference detections, 18 test detections, 15 matches, 9 potentially missing, 3 unexpected.",
     "challenge": "Perspective, lighting, and detection uncertainty can create false differences.",
-    "result": "Recorded inspection workflow, not verified accuracy or automated production acceptance testing.",
+    "result": "The recording shows component matching for human review. Detection accuracy remains unverified.",
     "evidence": "Reference and test board photographs, detection/inspection visualizations and interactive demo.",
     "next": "Collect labeled images, control imaging conditions and compare detections with manually verified components."
   },
@@ -369,7 +369,7 @@ const engineeringCases = {
     "implementation": "Configure the course hardware and firmware interfaces.",
     "testing": "Peripheral debugging in coursework; the public reference board image is not evidence of a finished game.",
     "challenge": "Peripheral integration and timing require careful debugging.",
-    "result": "Documented embedded integration coursework, not a validated finished product.",
+    "result": "I documented peripheral integration for the course. Full system validation remains open.",
     "evidence": "Course platform reference image and linked course board repository in Code & experiments.",
     "next": "Publish original firmware, wiring details and individual peripheral test results where permitted."
   },
@@ -382,20 +382,20 @@ const engineeringCases = {
     "implementation": "Assemble chassis, onboard electronics, radio control and printed gripper components.",
     "testing": "Competition trials and motion footage; reached the final round.",
     "challenge": "Gripper alignment and reliable object manipulation.",
-    "result": "Built and operated the competition robot; final-round participation, not a competition win.",
+    "result": "We built and operated the robot and reached the final round.",
     "evidence": "Team/build photos, electronics and chassis views, competition videos.",
     "next": "Measure grab success rate over repeated trials and improve alignment and mechanical durability."
   },
   "vex": {
     "status": "Team participation",
     "summary": "Develop hands-on experience integrating mechanical and control subsystems on a university VEX robot.",
-    "contribution": "Helped with drivetrain and manipulator assembly; learned within the team.",
+    "contribution": "Helped assemble the drivetrain and manipulator.",
     "tools": "VEX robotics hardware, C programming exposure, mechanical assembly.",
     "approach": "Assemble and integrate mechanical components with the team's existing system.",
     "implementation": "Contributed to workshop assembly sessions.",
     "testing": "Team session and competition-field observations; no individual performance test dataset.",
     "challenge": "Coordinating drivetrain, manipulator and control subsystems.",
-    "result": "Team robotics integration experience, not ownership of the complete robot.",
+    "result": "Photos and video show our December team session.",
     "evidence": "Original workshop images and December team video.",
     "next": "Build repeatable drivetrain and manipulator tests and document my own control code."
   },
@@ -408,13 +408,13 @@ const engineeringCases = {
     "implementation": "Initial AFE-001 schematic development; PCB fabrication and firmware integration are not yet demonstrated.",
     "testing": "No completed hardware or live-battery testing claimed.",
     "challenge": "Select and verify scaling, input range, protection and component tolerances.",
-    "result": "Early design work only; no fabricated or validated battery electronics board claimed.",
+    "result": "The circuit is still in design. Fabrication and bench testing are pending.",
     "evidence": "Development scope and circuit identifier; original schematic and validation records are not yet published here.",
     "next": "Complete schematic review and simulation, then PCB review and safe low-voltage bench characterization."
   },
   "factory": {
     "status": "Planning · unvalidated",
-    "summary": "A planned miniature inspection and sorting system to learn industrial automation through a practical project.",
+    "summary": "A tabletop system for inspecting and sorting parts under PLC control.",
     "contribution": "Defined a learning and prototype scope for PLC-based inspection and sorting.",
     "tools": "PLC ladder logic, Structured Text, digital/analog I/O and HMI are learning targets, not verified deployed capabilities.",
     "approach": "Define a small process, its inputs/outputs, sequence, timing, interlocks and fault handling.",
@@ -434,7 +434,7 @@ const engineeringCases = {
     "implementation": "Interactive island, manual controls and optional mapped serial input.",
     "testing": "Change generation and demand and observe simulated responses; not real electrical switching.",
     "challenge": "Battery behavior and hardware integration are simplified.",
-    "result": "Interactive educational demonstration of dispatch, not a deployed microgrid.",
+    "result": "The simulator shows how available power and load priorities determine which loads receive energy.",
     "evidence": "Live demo, original videos and illustrative energy equations.",
     "next": "Test realistic battery models and repeatable serial-input scenarios."
   },
@@ -460,7 +460,7 @@ const engineeringCases = {
     "implementation": "Integrate live camera input, filters and control experiments.",
     "testing": "Recorded live camera feed and visual comparison of filters.",
     "challenge": "Real-time processing and physical controls need further refinement.",
-    "result": "Working live-feed prototype, not a calibrated imaging system.",
+    "result": "The prototype processes live video. The imaging system is uncalibrated.",
     "evidence": "Original camera footage, color examples and interface demonstrations.",
     "next": "Measure frame-processing speed and improve capture controls."
   },
