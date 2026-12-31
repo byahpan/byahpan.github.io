@@ -243,7 +243,7 @@
 .reader-leaf.page-dragging,.reader-leaf.page-releasing{transform-origin:var(--curl-origin,left center);transform:rotateY(var(--curl,0deg));filter:drop-shadow(9px 7px 11px #33250a55);z-index:7;backface-visibility:hidden;will-change:transform}
 .reader-leaf.page-releasing{transition:transform .24s ease-in,filter .24s ease-in}
 .reader-leaf.page-dragging{transition:none}
-.reader-controls button:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;white-space:nowrap}
+
 .reader-controls span{font-size:15px;opacity:.78}
 .collage-grid figure img{object-fit:contain;background:#e9e2cd}
 @media(max-width:570px){#work .book-library .book-shelf{padding-block:65px 34px}.book-motion-title{font-size:25px!important}.leaf-artwork .art-sticker{width:50%}.leaf-artwork .intro-photo{border-width:4px}}
@@ -752,3 +752,69 @@ figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
 @media(min-width:851px) and (max-height:800px){#home .hero h1{font-size:clamp(58px,6.8vw,88px)}#home.chapter{padding-top:102px;padding-bottom:70px}}
 @media(max-width:700px){#work .recruiter-shortlist,#capabilities .capability-grid{grid-template-columns:1fr}#work .recruiter-shortlist a,#capabilities .capability-tile{padding:14px 16px}#home .hero h1{font-size:clamp(49px,12vw,70px);margin-bottom:17px}#home .career-availability{font-size:12px}#home .actions{margin-top:16px}}
 /* RECRUITER-OPTIMIZATION:css:END */
+/* Featured evidence and reader controls */
+#work .recruiter-shortlist a{display:grid;grid-template-columns:clamp(94px,10vw,142px) 1fr;gap:6px 16px;align-content:center;background:#132d25ed;padding:14px}
+#work .recruiter-shortlist img{grid-row:1/4;width:100%;height:100%;min-height:114px;max-height:166px;object-fit:cover;border-radius:7px;align-self:center}
+#work .recruiter-shortlist .priority-proof,#capabilities .capability-tile p{color:#f3f6ea;font-size:15px;line-height:1.5}
+#capabilities .capability-tile,.header .nav{background:#132d25eb}
+#capabilities{scroll-margin-top:95px}
+#project-dialog .reader-controls:after{display:none}
+#project-dialog .reader-controls{gap:10px;flex-shrink:0}
+#project-dialog .reader-controls button,#lab-jump{position:static;clip-path:none;width:auto;height:42px;padding:0 14px;white-space:nowrap;border:1px solid #c5d8b5;border-radius:22px;color:#fff;background:#244735;font:600 14px system-ui;cursor:pointer}
+#project-dialog .reader-controls button:disabled{opacity:.55;cursor:default}
+#project-dialog .reader-controls button:enabled:hover{background:#416445}
+#project-dialog .reader-controls span{font:600 14px system-ui;opacity:1;color:white;min-width:0}
+#project-dialog .reader-text-body{overflow-y:auto;min-height:0}
+#project-dialog.book-reader .reader-leaf .reader-text-body :is(p,li),#project-dialog.book-reader .reader-leaf .collage-grid figcaption{font-family:"IBM Plex Sans",system-ui,sans-serif;color:#182b22;line-height:1.4}
+#project-dialog .collage-grid a:has(img){cursor:zoom-in}
+@media(max-width:900px){
+.header .nav a{padding-inline:7px;font-size:12px}
+#work .recruiter-shortlist a{grid-template-columns:80px 1fr;gap:6px 12px}
+}
+@media(max-width:740px){
+.header .nav a[href="#capabilities"]{font-size:0}
+.header .nav a[href="#capabilities"]:after{content:"Capabilities";font-size:12px}
+#project-dialog .reader-controls{gap:6px}
+#project-dialog .reader-controls button,#lab-jump{font-size:12px;padding:0 9px;height:38px}
+#project-dialog .reader-controls span{font-size:12px}
+#project-dialog[data-project="electricaltest"] .reader-toolbar h2{display:none}
+#lab-jump{max-width:48vw}
+}
+
+#project-dialog.book-reader .reader-leaf .collage-grid figcaption{font-size:clamp(12px,1vw,14px)}
+#project-dialog .reader-controls span{font-variant-numeric:tabular-nums}
+@media(min-width:741px) and (min-height:471px){
+  #project-dialog.book-reader[data-project="electricaltest"] .reader-toolbar{grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px}
+  #lab-jump{width:164px}
+}
+@media(max-height:470px){
+  #project-dialog[data-project="electricaltest"] .reader-toolbar h2{display:none}
+}
+@media(max-width:570px){
+  .header .nav a[href="#capabilities"]:after{font-size:10px}
+}
+
+/* Let captions take their natural height before sizing the photograph. */
+#project-dialog .media-slot figure:not(.book-video)>a{flex:1 1 auto;min-height:0}
+#project-dialog .media-slot figure>a img{height:100%;object-fit:contain}
+#project-dialog .media-slot figcaption{flex:none}
+
+/* Keep discipline choices visible without horizontal scrolling. */
+#work .project-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;overflow:visible}
+#work .project-filters button{border:1px solid #e6efce65;border-radius:18px;background:#112b22e8;color:#f5f6e9;padding:7px 12px;font:500 14px/1.25 "IBM Plex Sans",system-ui;min-height:36px;white-space:normal}
+#work .project-filters button:is(:hover,:focus-visible){border-color:#fff}
+#work .project-filters button[aria-pressed=true]{background:#e4efd4;color:#122d22;font-weight:650}
+#filter-summary{font:500 14px/1.45 system-ui;text-align:center;color:#fff;text-shadow:0 1px 4px #071809;margin:12px auto 0}
+@media(max-width:600px){
+  #work .project-filters{gap:5px}
+  #work .project-filters button{font-size:12px;padding:6px 9px}
+}
+
+#work .project-filters{touch-action:pan-y}
+.reader-cover-link{display:contents;cursor:zoom-in}
+.reader-cover-link:focus-visible img{outline:3px solid #315744}
+#project-dialog .reader-leaf :is(.reader-text-body,.tech-content){scrollbar-width:thin;scrollbar-color:#527058 #dcdccf}
+@media(max-width:740px){
+  #project-dialog.book-reader .reader-intro .reader-text-body li{padding-block:8px}
+  #project-dialog.book-reader .reader-intro .reader-text-body>p{margin-bottom:9px}
+}
