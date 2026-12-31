@@ -306,6 +306,202 @@ Object.entries(recruiterRecords).forEach(([key,r])=>{
 });
 /* RECRUITER END */
 
+/* RECRUITER-OPTIMIZATION:case-data:START */
+const engineeringCases = {
+  "robot": {
+    "status": "Research contribution completed",
+    "summary": "University of Georgia undergraduate research · integrating a three-axis gantry with an agricultural mobile robot.",
+    "contribution": "Gantry assembly, stepper motor setup, machining, electrical wiring and continuity checks.",
+    "tools": "NEMA 23 steppers, DM556T drivers, Arduino Mega 2560, Inventor CAD, CNC and hand tools.",
+    "approach": "Integrate independent motion axes, driver wiring and mechanical supports; check connections before motion.",
+    "implementation": "Assemble rails and gantry, fit motors, connect drivers and controller, and work with the research team.",
+    "testing": "Bench motor and driver movement demonstrations; continuity checks and mechanical fit checks.",
+    "challenge": "Mechanical alignment, wiring and coordinated motion must work together.",
+    "result": "Documented gantry assembly and motor movement. The broader plant-surgery research was a team objective, not my individual completed system.",
+    "evidence": "Research CAD, control hardware illustration, assembly and machining photos, motion video and presentation in this book.",
+    "next": "Measure axis repeatability and cable reliability through repeated motion tests."
+  },
+  "eco": {
+    "status": "Ongoing prototype",
+    "summary": "Design an offline campus solar charging station with embedded electrical monitoring.",
+    "contribution": "Lead systems engineering and PCB development with teammate Joshua Novotny.",
+    "tools": "KiCad, PIC18F47Q84, INA240, RS-485 Modbus, EPEVER TRIRON 3210N MPPT, 12 V / 20 Ah battery.",
+    "approach": "Keep energy conversion in the charge controller; use a separate monitoring board for sensing and telemetry.",
+    "implementation": "Two 110 W PV panels, battery and controller; Revision G monitoring schematic, PCB layout and LCD prototype.",
+    "testing": "Controller-to-PC communication and separate PIC18 LCD bench demonstrations; outdoor equipment setup.",
+    "challenge": "Standalone telemetry, sensor calibration and integrated firmware are unresolved.",
+    "result": "Documented separate bench demonstrations; no claim of fully integrated charging validation or delivered-energy measurements.",
+    "evidence": "System diagram, Revision G schematic and layout, sensing design, LCD and hardware photos, outdoor test videos.",
+    "next": "Complete board verification, calibrate current and voltage sensing, log measured charging performance."
+  },
+  "electricaltest": {
+    "status": "Coursework completed",
+    "summary": "Characterize RL and RLC transient behavior through calculation, NI Multisim simulation and bench instrumentation.",
+    "contribution": "Circuit modeling, handwritten analysis and waveform characterization; Lab 10 with Elijah Nicholson.",
+    "tools": "NI Multisim, virtual Tektronix scope, physical Keysight DSOX1102G oscilloscope, function generator, breadboard.",
+    "approach": "Predict equivalent inductance, time constants and damping; vary resistance and compare waveform behavior.",
+    "implementation": "Lab 9 three RL branches; Lab 10 series RLC at 1 kΩ, 500 Ω, 200 Ω and 100 Ω in simulation; documented 100 Ω physical assembly.",
+    "testing": "Four RLC simulation cases; compare the 100 Ω simulated transient qualitatively with the Keysight bench recording.",
+    "challenge": "The RL capture time scale cannot resolve calculated microsecond transients; physical input differs from ideal simulation.",
+    "result": "1 kΩ critical damping and three underdamped cases predicted; ringing increases as resistance decreases. Physical 100 Ω ringing observed.",
+    "evidence": "Original notebook, schematics, virtual scope traces, breadboard photo, bench scope photo and ideal-model table.",
+    "next": "Repeat all resistance cases on the bench; record component values, instrument settings, exported traces and quantitative error."
+  },
+  "vision": {
+    "status": "Recorded demo",
+    "summary": "Explore camera-based PCB component detection and comparison as a human-reviewed inspection aid.",
+    "contribution": "Developed an experimental detection, image alignment and component-matching workflow.",
+    "tools": "Python, OpenCV, YOLO, Flask prototype; browser-hosted demo.",
+    "approach": "Align reference and test images before comparing detected component classes and locations.",
+    "implementation": "Capture/display reference and test boards; surface matching and potentially missing or unexpected detections.",
+    "testing": "Recorded comparison: 24 reference detections, 18 test detections, 15 matches, 9 potentially missing, 3 unexpected.",
+    "challenge": "Perspective, lighting, and detection uncertainty can create false differences.",
+    "result": "Recorded inspection workflow, not verified accuracy or automated production acceptance testing.",
+    "evidence": "Reference and test board photographs, detection/inspection visualizations and interactive demo.",
+    "next": "Collect labeled images, control imaging conditions and compare detections with manually verified components."
+  },
+  "gaming": {
+    "status": "Coursework",
+    "summary": "Integrate display, memory, audio and physical controls on a PIC18 microcontroller platform.",
+    "contribution": "MCU peripheral configuration and embedded C firmware debugging.",
+    "tools": "PIC18, MPLAB X, SPI LCD, EEPROM and audio amplifier.",
+    "approach": "Bring up each peripheral independently before integrating input, display and memory.",
+    "implementation": "Configure the course hardware and firmware interfaces.",
+    "testing": "Peripheral debugging in coursework; the public reference board image is not evidence of a finished game.",
+    "challenge": "Peripheral integration and timing require careful debugging.",
+    "result": "Documented embedded integration coursework, not a validated finished product.",
+    "evidence": "Course platform reference image and linked course board repository in Code & experiments.",
+    "next": "Publish original firmware, wiring details and individual peripheral test results where permitted."
+  },
+  "contest": {
+    "status": "Competition completed",
+    "summary": "Build an Arduino-controlled mobile robot capable of object manipulation in a university competition.",
+    "contribution": "Robot assembly and custom gripper integration with teammate Elijah.",
+    "tools": "Arduino, radio control, 3D-printed mechanical parts.",
+    "approach": "Combine drivetrain control with a manipulator and iteratively adjust its alignment.",
+    "implementation": "Assemble chassis, onboard electronics, radio control and printed gripper components.",
+    "testing": "Competition trials and motion footage; reached the final round.",
+    "challenge": "Gripper alignment and reliable object manipulation.",
+    "result": "Built and operated the competition robot; final-round participation, not a competition win.",
+    "evidence": "Team/build photos, electronics and chassis views, competition videos.",
+    "next": "Measure grab success rate over repeated trials and improve alignment and mechanical durability."
+  },
+  "vex": {
+    "status": "Team participation",
+    "summary": "Develop hands-on experience integrating mechanical and control subsystems on a university VEX robot.",
+    "contribution": "Helped with drivetrain and manipulator assembly; learned within the team.",
+    "tools": "VEX robotics hardware, C programming exposure, mechanical assembly.",
+    "approach": "Assemble and integrate mechanical components with the team's existing system.",
+    "implementation": "Contributed to workshop assembly sessions.",
+    "testing": "Team session and competition-field observations; no individual performance test dataset.",
+    "challenge": "Coordinating drivetrain, manipulator and control subsystems.",
+    "result": "Team robotics integration experience, not ownership of the complete robot.",
+    "evidence": "Original workshop images and December team video.",
+    "next": "Build repeatable drivetrain and manipulator tests and document my own control code."
+  },
+  "cellwatch": {
+    "status": "Early development · unvalidated",
+    "summary": "Independent battery electronics project exploring analog sensing, filtering, protection and embedded diagnostics.",
+    "contribution": "Started AFE-001, a voltage-sensing and filtering circuit development project.",
+    "tools": "KiCad and PIC18F47Q84 course board planned for integration.",
+    "approach": "Begin with low-voltage simulated sources and calculate sensing ratios and filter response before hardware testing.",
+    "implementation": "Initial AFE-001 schematic development; PCB fabrication and firmware integration are not yet demonstrated.",
+    "testing": "No completed hardware or live-battery testing claimed.",
+    "challenge": "Select and verify scaling, input range, protection and component tolerances.",
+    "result": "Early design work only; no fabricated or validated battery electronics board claimed.",
+    "evidence": "Development scope and circuit identifier; original schematic and validation records are not yet published here.",
+    "next": "Complete schematic review and simulation, then PCB review and safe low-voltage bench characterization."
+  },
+  "factory": {
+    "status": "Planning · unvalidated",
+    "summary": "A planned miniature inspection and sorting system to learn industrial automation through a practical project.",
+    "contribution": "Defined a learning and prototype scope for PLC-based inspection and sorting.",
+    "tools": "PLC ladder logic, Structured Text, digital/analog I/O and HMI are learning targets, not verified deployed capabilities.",
+    "approach": "Define a small process, its inputs/outputs, sequence, timing, interlocks and fault handling.",
+    "implementation": "Planning stage; hardware and PLC integration are not yet demonstrated.",
+    "testing": "No physical PLC validation, automated hardware testing or production operation claimed.",
+    "challenge": "Select suitable controller and sensors; define safe and repeatable fault cases.",
+    "result": "Development plan only.",
+    "evidence": "Project concept and planned workflow; original implementation and test evidence will be added when available.",
+    "next": "Create the I/O list and sequence, simulate logic, then document a small physical prototype and repeatable tests."
+  },
+  "microgrid": {
+    "status": "Interactive simulation",
+    "summary": "Explore renewable generation, storage and load prioritization with an educational microgrid simulator.",
+    "contribution": "Built the interactive browser simulation and optional PIC18 input interface.",
+    "tools": "JavaScript, energy modeling, optional Web Serial and PIC18 potentiometer.",
+    "approach": "Allocate simulated power to loads by priority and update battery energy over time.",
+    "implementation": "Interactive island, manual controls and optional mapped serial input.",
+    "testing": "Change generation and demand and observe simulated responses; not real electrical switching.",
+    "challenge": "Battery behavior and hardware integration are simplified.",
+    "result": "Interactive educational demonstration of dispatch, not a deployed microgrid.",
+    "evidence": "Live demo, original videos and illustrative energy equations.",
+    "next": "Test realistic battery models and repeatable serial-input scenarios."
+  },
+  "future": {
+    "status": "Ongoing prototype",
+    "summary": "Build a small offline e-ink companion for routines without phone distractions.",
+    "contribution": "Firmware development and touchscreen interface design.",
+    "tools": "ESP32-S3, e-ink display, PlatformIO.",
+    "approach": "Keep routine tracking local and make the interface focused and low-power.",
+    "implementation": "Integrate display, touch input, timers and tracking firmware.",
+    "testing": "Prototype interface and timer/tracking demonstrations.",
+    "challenge": "Display refresh, sleep behavior and power consumption.",
+    "result": "Functional prototype features; battery performance is not yet characterized.",
+    "evidence": "Display, bench and handheld prototype photographs.",
+    "next": "Measure standby/active current and improve refresh and touch responsiveness."
+  },
+  "film": {
+    "status": "Ongoing prototype",
+    "summary": "Create a live digital viewfinder with selectable film-inspired color processing.",
+    "contribution": "Developed the image-processing experiment and viewfinder interface.",
+    "tools": "Python, OpenCV, DJI Osmo Action 4 webcam input.",
+    "approach": "Process live frames with selectable color treatments before capture.",
+    "implementation": "Integrate live camera input, filters and control experiments.",
+    "testing": "Recorded live camera feed and visual comparison of filters.",
+    "challenge": "Real-time processing and physical controls need further refinement.",
+    "result": "Working live-feed prototype, not a calibrated imaging system.",
+    "evidence": "Original camera footage, color examples and interface demonstrations.",
+    "next": "Measure frame-processing speed and improve capture controls."
+  },
+  "minitv": {
+    "status": "Ongoing prototype",
+    "summary": "Build a miniature Raspberry Pi display and playback device.",
+    "contribution": "Embedded playback integration, display wiring and audio/control experiments.",
+    "tools": "Raspberry Pi, 320 × 240 LCD, RGB565, FFmpeg, speaker and pushbuttons.",
+    "approach": "Convert video into a display-friendly pixel format and manage data throughput.",
+    "implementation": "Integrate LCD wiring and software video playback; experiment with audio and buttons.",
+    "testing": "Recorded working LCD video playback.",
+    "challenge": "Audio-video synchronization, frame rate and button integration.",
+    "result": "LCD playback demonstrated; complete audio/control integration remains unfinished.",
+    "evidence": "Original playback recording, wiring and bench photographs, illustrative throughput calculation.",
+    "next": "Measure sustainable frame rate and finish synchronized audio and controls."
+  }
+};
+function engineeringIntro(key, project) {
+  const record = engineeringCases[key];
+  if (!record) return null;
+  const title = key==='robot' ? 'Plant Surgery Robot' : key==='eco' ? 'Campus Eco Charge' : key==='vision' ? 'vision.lab · PCB Component Detection' : project.title;
+  return {type:'text',intro:true,title,kicker:project.kind+' · '+record.status,
+    text:record.summary,points:['**My contribution:** '+record.contribution,'**Tools and equipment:** '+record.tools],
+    link:key==='microgrid'?'solarpunk.html':key==='vision'?'vision-lab/index.html':null};
+}
+function engineeringPages(key) {
+  const r=engineeringCases[key];
+  if(!r)return [];
+  const approach=notes('Engineering approach','',[
+    '**Design decision:** '+r.approach,'**Implementation:** '+r.implementation,
+    '**Testing and validation:** '+r.testing,'**Challenges:** '+r.challenge
+  ],'');
+  const evidence=notes('Results and evidence','',[
+    '**Result:** '+r.result,'**Technical evidence:** '+r.evidence,'**Next steps:** '+r.next
+  ],'');
+  if(key==='gaming')evidence.sourceLink=['Course board repository','https://github.com/byahpan/TNU_PIC18F_Microcontroller_Board'];
+  return [approach,evidence];
+}
+/* RECRUITER-OPTIMIZATION:case-data:END */
+
+
 const shelf=document.getElementById('book-shelf');
   const dialog=document.getElementById('project-dialog'),stage=document.getElementById('reader-stage'),spread=document.getElementById('reader-spread'),pageLabel=document.getElementById('reader-page'),prev=document.getElementById('reader-prev'),next=document.getElementById('reader-next'),title=document.getElementById('reader-title');
 
@@ -600,6 +796,7 @@ if(entry.formula){
       }
     }
     if(data.link){const a=el('a','reader-live-link','Open interactive demo ↗');a.href=data.link;leaf.append(a)}
+    if(data.sourceLink){const a=el('a','reader-evidence-link',data.sourceLink[0]+' ↗');a.href=data.sourceLink[1];a.target='_blank';a.rel='noopener noreferrer';leaf.append(a);}
     if(data.note)leaf.append(el('p','leaf-note',data.note));
     return leaf;
   }
@@ -667,11 +864,11 @@ return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf
   }
   function openBook(button){
     active=button;const key=button.dataset.project,p=projects[key];if(!p)return;dialog.dataset.project=key;
-    title.textContent=key==='robot'?'University of Georgia · Plant Surgery Robot':p.title;
+    title.textContent=key==='robot'?'University of Georgia · Plant Surgery Robot':key==='eco'?'Campus Eco Charge':key==='vision'?'vision.lab · PCB Component Detection':p.title;
     const cover=button.querySelector('.cover-main');
-    const first={type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'?'solarpunk.html':key==='vision'?'vision-lab/index.html':null};
+    const first=engineeringIntro(key,p)||{type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'?'solarpunk.html':key==='vision'?'vision-lab/index.html':null};
     const pages=books[key]||[];
-    leaves=[first,...pages];if(technical[key])leaves.splice(Math.min(2,leaves.length),0,{type:'blueprint',...technical[key]});
+    const overview=engineeringPages(key);leaves=[first,...overview,...pages];if(technical[key])leaves.splice(Math.min(2+overview.length,leaves.length),0,{type:'blueprint',...technical[key]});
     page=0;render();if(!dialog.open)dialog.showModal();
   }
   shelf.addEventListener('click',e=>{const button=e.target.closest('.book-cover');if(!button||!shelf.contains(button))return;const original=originalBooks.find(book=>book.dataset.project===button.dataset.project);if(original)openBook(original);});
@@ -761,7 +958,7 @@ return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf
   stage.addEventListener('touchcancel',()=>{finger=null;if(!turning)resetCurl()});
   stage.addEventListener('dragstart',e=>{if(!e.target.closest('video'))e.preventDefault()});
   stage.addEventListener('click',e=>{if(swiped){swiped=false;if(!e.target.closest('.video-preview,video')){e.preventDefault();e.stopPropagation();}}},true);
-  const labels={microgrid:'Solarpunk Lab',eco:'Campus Eco Charge',robot:'Plant Surgery Robot',future:'future.me',film:'film.me',minitv:'Mini TV',contest:'RC Gripper Robot',vex:'VEX Robotics'};
+  const labels={electricaltest:'Electrical Testing & Validation',vision:'vision.lab',cellwatch:'cellwatch.lab',factory:'factory.lab',gaming:'PIC18 Gaming System',microgrid:'Solarpunk Lab',eco:'Campus Eco Charge',robot:'Plant Surgery Robot',future:'future.me',film:'film.me',minitv:'Mini TV',contest:'RC Gripper Robot',vex:'VEX Robotics'};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let auto=!reduced.matches,interactionUntil=0,hovered=false,drag=null,hadDrag=false,current=null,scrollFrame=0,shelfVisible=true;
   const originalBooks=[...shelf.querySelectorAll('.book-cover')];
@@ -783,7 +980,7 @@ return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf
       if(head&&kind){kind.after(head);if(sub)head.after(sub);head.hidden=true;book.classList.add('title-outside');}
       const photos=book.querySelector('.cover-photos'),lines=book.querySelector('.cover-lines');
       const art=el('div','cover-art');
-      if(photos){book.classList.add('photo-cover');photos.before(art);art.append(photos);}else if(lines){book.classList.add('text-cover');lines.replaceWith(art);}else{book.classList.add('text-cover');(sub||head).after(art);}
+      if(photos){book.classList.add('photo-cover');photos.before(art);art.append(photos);}else if(lines){book.classList.add('text-cover');lines.replaceWith(art);}else{book.classList.add('text-cover');(sub||head).after(art);if(key==='cellwatch'||key==='factory'){const label=el('div','development-art',key==='cellwatch'?'AFE-001':'PLC / I/O');label.append(el('small','',key==='cellwatch'?'Voltage sensing & filtering':'Inspection & sorting concept'));art.append(label);}}
 
     });
   }
@@ -852,7 +1049,7 @@ return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf
   }
   document.querySelectorAll('[data-open-project]').forEach(link=>link.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    if(openLinkedProject(link.dataset.openProject))event.preventDefault();
+    if(openLinkedProject(link.dataset.openProject)){event.preventDefault();active=link;}
   }));
   const linkedProject=new URLSearchParams(location.search).get('project');
   if(linkedProject)requestAnimationFrame(()=>openLinkedProject(linkedProject));
