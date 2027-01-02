@@ -1591,7 +1591,7 @@ function stop(e){if(active!==e.pointerId)return;active=null;row.classList.remove
 h.addEventListener('keydown',e=>{let v=scene.getBoundingClientRect().height;if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();setHeight(v-36)}else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();setHeight(v+36)}else if(e.key==='Home'){e.preventDefault();scene.style.height='';custom=false;sync()}else if(e.key==='End'){e.preventDefault();setHeight(max())}else if(e.key==='Enter'||e.key===' '){e.preventDefault();setHeight(v<innerHeight*.78?innerHeight*.88:innerHeight*.52)}});
 h.addEventListener('dblclick',()=>{scene.style.height='';custom=false;sync()});window.addEventListener('resize',()=>{if(custom)setHeight(scene.getBoundingClientRect().height);sync()});if(window.ResizeObserver)new ResizeObserver(sync).observe(scene);sync();
 })();
-</script><audio id="solar-music" autoplay loop preload="auto" src="assets/solarpunk-music.webm"></audio>
+</script><audio id="solar-music" loop preload="none" src="assets/solarpunk-music.webm"></audio>
 <button id="solar-music-toggle" class="solar-music-toggle" type="button" aria-pressed="false" aria-label="Play background music" title="Play background music">
 <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
 <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
@@ -1602,16 +1602,6 @@ h.addEventListener('dblclick',()=>{scene.style.height='';custom=false;sync()});w
  audio.volume=.18;
  const update=()=>{const playing=!audio.paused&&!audio.ended,label=playing?'Pause background music':'Play background music';toggle.setAttribute('aria-pressed',String(playing));toggle.setAttribute('aria-label',label);toggle.title=label};
  toggle.addEventListener('click',()=>{if(audio.paused)audio.play().catch(update);else audio.pause()});
- ['play','pause','ended','error'].forEach(event=>audio.addEventListener(event,update));update();audio.play().catch(update);
-})();
-</script><script>
-(()=>{const audio=document.getElementById('solar-music'),toggle=document.getElementById('solar-music-toggle');if(!audio)return;let pending=true;
-const attempt=()=>{if(!pending||!audio.paused)return;audio.play().then(()=>{pending=false;clean()}).catch(()=>{})};
-const retry=e=>{if(toggle?.contains(e.target))return;attempt()};
-const clean=()=>{document.removeEventListener('pointerdown',retry,true);document.removeEventListener('touchend',retry,true);document.removeEventListener('keydown',retry,true)};
-audio.addEventListener('playing',()=>{pending=false;clean()});
-toggle?.addEventListener('click',()=>{pending=false;clean()});
-document.addEventListener('pointerdown',retry,true);document.addEventListener('touchend',retry,true);document.addEventListener('keydown',retry,true);
-window.addEventListener('pageshow',attempt,{once:true});attempt();
+ ['play','pause','ended','error'].forEach(event=>audio.addEventListener(event,update));update();
 })();
 </script></body></html>
