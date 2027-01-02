@@ -777,18 +777,18 @@ figcaption .tech-ref{display:block;color:#345c44;margin-top:2px}
 #project-dialog .reader-controls{gap:6px}
 #project-dialog .reader-controls button,#lab-jump{font-size:12px;padding:0 9px;height:38px}
 #project-dialog .reader-controls span{font-size:12px}
-#project-dialog[data-project="electricaltest"] .reader-toolbar h2{display:none}
+#project-dialog.has-evidence-menu .reader-toolbar h2{display:none}
 #lab-jump{max-width:48vw}
 }
 
 #project-dialog.book-reader .reader-leaf .collage-grid figcaption{font-size:clamp(12px,1vw,14px)}
 #project-dialog .reader-controls span{font-variant-numeric:tabular-nums}
 @media(min-width:741px) and (min-height:471px){
-  #project-dialog.book-reader[data-project="electricaltest"] .reader-toolbar{grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px}
+  #project-dialog.book-reader.has-evidence-menu .reader-toolbar{grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px}
   #lab-jump{width:164px}
 }
 @media(max-height:470px){
-  #project-dialog[data-project="electricaltest"] .reader-toolbar h2{display:none}
+  #project-dialog.has-evidence-menu .reader-toolbar h2{display:none}
 }
 @media(max-width:570px){
   .header .nav a[href="#capabilities"]:after{font-size:10px}

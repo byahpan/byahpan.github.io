@@ -71,7 +71,7 @@
     ],
 /* ELECTRICAL-TESTING:book:END */
 
-    gaming:[collage('PIC18 course platform',photo('pic18-reference.png','Reference image of the PIC18 course board; not a photo of the completed game.')),notes('Integration and testing','The coursework combined display, memory, sound and input peripherals.',['Configure SPI and MCU peripherals in MPLAB X.','Debug embedded C firmware and verify each peripheral.'],'Fall 2026')],
+    gaming:[collage('PIC18 course platform',photo('pic18-reference.png','PIC18F47Q84 package illustration. See the course repository for the KiCad schematic and PCB layout.')),notes('Integration and testing','The coursework combined display, memory, sound and input peripherals.',['Configure SPI and MCU peripherals in MPLAB X.','Proposed test: write a known value to EEPROM, restart the board and compare the readback. Record the SPI transfer separately.'],'Fall 2026')],
     vision: [
       collage('Comparing the circuit boards',
         other('vision-lab/static/reference.jpg','Reference PCB'),
@@ -99,8 +99,8 @@
       collage('From CAD to the gantry',photo('uga-design-original.png','**Inventor CAD** — gantry design from the research presentation.'),photo('uga-gantry-assembly.jpg','Physical gantry assembly.')),
       collage('In the workshop',photo('uga-measure.jpg','Measuring the rail.'),photo('uga-stepper.jpg','Fitting the stepper motor.'),photo('uga-cnc.jpg','Machining in the workshop.')),
       collage('A summer at UGA',photo('uga-robot.jpg','With the mobile research robot.'),photo('uga-presentation.jpg','Presenting the mechanical design.')),
-      collage('Out in the field',video('uga-field-demo.mp4','Stereo depth camera recording from the research presentation.')),
-      notes('Research scope','My work covered the mechanical and electrical path from driver to carriage.',['The workshop photos show rail measurement, machining and stepper fit. The motion clip shows the driver test.','The stereo recording provides field context. It does not establish autonomous intervention.'],'May–August 2026')
+      collage('Out in the field',video('uga-field-demo.mp4','Field data collection using a ZED stereo depth camera, supporting computer vision research for agricultural robotics.')),
+      notes('Research scope','I contributed to both computer vision research and the electromechanical integration of the three-axis Cartesian gantry.',['**Computer vision:** I collected field images and depth data with a ZED stereo camera and trained a YOLO object detection model for the agricultural robotics research.','**Gantry integration:** I used Inventor drawings, machined parts on a CNC mill, assembled wiring harnesses and checked continuity while troubleshooting the motor controls and mechanical fit.'],'May–August 2026')
     ],
     future: [
       collage('The first screen',photo('future-display.jpg','E-ink interface.'),photo('future-testing.jpg','Testing the device on the workbench.')),
@@ -130,7 +130,7 @@
     microgrid: [
       collage('Exploring the island',video('solar-demo2.mp4','Interactive island: simulated generation, demand, storage and load priority.')),
       collage('From the control room',video('solar-demo1.mp4','Earlier control-room interface showing simulated power flow.')),
-      notes('What the simulation can show','I can change generation, demand and priorities and watch the island respond. It is a way to explore the behavior of a microgrid, not a real power system.',['Manual control remains available without hardware.','Optional serial input can map a PIC18 potentiometer to simulated solar output.','This is an educational model, not a deployed electrical system.'],'')
+      notes('What the simulation can show','I can change generation, storage availability and dispatch mode and watch the island respond. It is a way to explore the behavior of a microgrid, not a real power system.',['Manual control remains available without hardware.','Optional serial input can map a PIC18 potentiometer to simulated solar output.','This is an educational model, not a deployed electrical system.'],'')
     ],
     contest: [
       collage('Competition day',photo('rc-gripper-01.jpg','With my teammate and our RC gripper robot.')),
@@ -148,7 +148,7 @@
 
 
 /* EDITORIAL START */
-const editorialData = {"vision": {"summary": "I wanted to see if computer vision could help engineers inspect circuit boards without manually checking every component. So I built an experimental optical inspection system.", "points": ["**The challenge:** Comparing two PCB photographs that do not perfectly align.", "**My approach:** OpenCV image alignment, YOLO component detection and component matching.", "**The prototype:** A Flask interface that presents inspection results for human review."], "next": "I would like to turn this into a real-time inspection station with controlled lighting, a fixed camera and more reliable component verification."}, "microgrid": {"summary": "I have always been curious about how renewable energy could change the way we live. Solarpunk Lab became my way of exploring that idea through an interactive island simulation.", "points": ["**The question:** What happens when electricity demand exceeds generation?", "**What I built:** A browser-based simulation of generation, storage and load priorities.", "**Hardware exploration:** Optional PIC18 potentiometer input."], "next": "I want to explore more realistic battery models, changing weather conditions and hardware-in-the-loop experiments."}, "eco": {"summary": "Joshua and I wanted to build a solar charging station that could work on campus without relying on an internet connection. My focus was the electronics and embedded monitoring system.", "points": ["**My role:** Lead systems engineering and custom PCB development.", "**Hardware:** Solar panels, MPPT charge controller, battery and PIC18 microcontroller.", "**Progress:** Controller communication and separate LCD bench testing."], "next": "The next challenge is bringing the monitoring system together, calibrating the sensors and validating charging performance outdoors."}, "robot": {"summary": "During my summer at the University of Georgia, I worked on a mobile agricultural research robot. It was an opportunity to learn how mechanical design, electronics and motor control come together in a real research environment.", "points": ["**My contribution:** Three-axis gantry assembly and motor control.", "**Hands-on work:** CNC machining, wiring, harness assembly and continuity testing.", "**Hardware:** Stepper motors, motor drivers and microcontroller-based control."], "next": "The experience made me interested in improving motion accuracy, reliability and coordination between mechanical and electrical subsystems."}, "future": {"summary": "I found myself checking my phone for simple things and getting distracted. I wanted to build a small device that would help me spend less time looking at my phone.", "points": ["**Hardware:** XIAO ESP32-S3 and an e-ink touchscreen.", "**Software:** Offline tracking, timers and daily routines.", "**Design goal:** Make technology useful without making it distracting."], "next": "I want to improve battery life, display refresh behavior and make the interface easier to use every day."}, "film": {"summary": "I love the feeling of old film photographs. Instead of buying another camera, I wanted to experiment with the camera I already owned and see how much of that experience I could recreate through software.", "points": ["**Hardware:** DJI Osmo Action 4 as a camera input.", "**Software:** Python, OpenCV and real-time color processing.", "**Design:** A custom digital viewfinder inspired by film photography."], "next": "I want to improve the color processing, physical camera controls and the overall capture experience."}, "minitv": {"summary": "I wanted something a little unusual for Christmas break, so I decided to build my own miniature television. A simple idea turned into an interesting experiment with embedded video playback.", "points": ["**Hardware:** Raspberry Pi and a 320 x 240 LCD.", "**Challenge:** Converting video and displaying frames efficiently.", "**Progress:** Video playback worked; audio synchronization and controls remained in development."], "next": "I would improve audio-video synchronization, integrate physical buttons and design a complete enclosure."}, "contest": {"summary": "Elijah and I built a radio-controlled robot for our university engineering competition. Getting the gripper and drivetrain to work together took plenty of trial and error.", "points": ["**Hardware:** Arduino, radio control and custom mechanical parts.", "**Engineering challenge:** Reliable movement and object manipulation.", "**Result:** We reached the final round of the competition."], "next": "I would focus on improving gripper alignment, mechanical reliability and testing under competition conditions."}, "vex": {"summary": "I joined our university robotics team because I wanted more experience building robots with other engineers. It gave me another opportunity to learn through hands-on teamwork.", "points": ["**Experience:** Drivetrain and manipulator assembly.", "**Technical exposure:** Robot programming and mechanical integration.", "**What mattered:** Learning how different subsystems work together."], "next": "I want to become more confident in robot control, autonomous behavior and mechanical design."}};
+const editorialData = {"vision": {"summary": "I wanted to see if computer vision could help engineers inspect circuit boards without manually checking every component. So I built an experimental optical inspection system.", "points": ["**The challenge:** Comparing two PCB photographs that do not perfectly align.", "**My approach:** OpenCV image alignment, YOLO component detection and component matching.", "**The prototype:** A static page with saved overlays and counts for human review."], "next": "I would like to turn this into a real-time inspection station with controlled lighting, a fixed camera and more reliable component verification."}, "microgrid": {"summary": "I have always been curious about how renewable energy could change the way we live. Solarpunk Lab became my way of exploring that idea through an interactive island simulation.", "points": ["**The question:** What happens when electricity demand exceeds generation?", "**What I built:** A browser-based simulation of generation, storage and load priorities.", "**Hardware exploration:** Optional PIC18 potentiometer input."], "next": "I want to explore more realistic battery models, changing weather conditions and hardware-in-the-loop experiments."}, "eco": {"summary": "Joshua and I wanted to build a solar charging station that could work on campus without relying on an internet connection. My focus was the electronics and embedded monitoring system.", "points": ["**My role:** Lead systems engineering and custom PCB development.", "**Hardware:** Solar panels, MPPT charge controller, battery and PIC18 microcontroller.", "**Progress:** Controller communication and separate LCD bench testing."], "next": "The next challenge is bringing the monitoring system together, calibrating the sensors and validating charging performance outdoors."}, "robot": {"summary": "During my summer at the University of Georgia, I worked on a mobile agricultural research robot. It was an opportunity to learn how mechanical design, electronics and motor control come together in a real research environment.", "points": ["**My contribution:** ZED field data collection, YOLO training, three-axis gantry assembly and motor control.", "**Hands-on work:** CNC machining, wiring, harness assembly and continuity testing.", "**Hardware:** Stepper motors, motor drivers and microcontroller-based control."], "next": "The experience made me interested in improving motion accuracy, reliability and coordination between mechanical and electrical subsystems."}, "future": {"summary": "I found myself checking my phone for simple things and getting distracted. I wanted to build a small device that would help me spend less time looking at my phone.", "points": ["**Hardware:** XIAO ESP32-S3 and an e-ink touchscreen.", "**Software:** Offline tracking, timers and daily routines.", "**Design goal:** Make technology useful without making it distracting."], "next": "I want to improve battery life, display refresh behavior and make the interface easier to use every day."}, "film": {"summary": "I love the feeling of old film photographs. Instead of buying another camera, I wanted to experiment with the camera I already owned and see how much of that experience I could recreate through software.", "points": ["**Hardware:** DJI Osmo Action 4 as a camera input.", "**Software:** Python, OpenCV and real-time color processing.", "**Design:** A custom digital viewfinder inspired by film photography."], "next": "I want to improve the color processing, physical camera controls and the overall capture experience."}, "minitv": {"summary": "I wanted something a little unusual for Christmas break, so I decided to build my own miniature television. A simple idea turned into an interesting experiment with embedded video playback.", "points": ["**Hardware:** Raspberry Pi and a 320 x 240 LCD.", "**Challenge:** Converting video and displaying frames efficiently.", "**Progress:** Video playback worked; audio synchronization and controls remained in development."], "next": "I would improve audio-video synchronization, integrate physical buttons and design a complete enclosure."}, "contest": {"summary": "Elijah and I built a radio-controlled robot for our university engineering competition. Getting the gripper and drivetrain to work together took plenty of trial and error.", "points": ["**Hardware:** Arduino, radio control and custom mechanical parts.", "**Engineering challenge:** Reliable movement and object manipulation.", "**Result:** We reached the final round of the competition."], "next": "I would focus on improving gripper alignment, mechanical reliability and testing under competition conditions."}, "vex": {"summary": "I joined our university robotics team because I wanted more experience building robots with other engineers. It gave me another opportunity to learn through hands-on teamwork.", "points": ["**Experience:** Drivetrain and manipulator assembly.", "**Technical exposure:** Robot programming and mechanical integration.", "**What mattered:** Learning how different subsystems work together."], "next": "I want to become more confident in robot control, autonomous behavior and mechanical design."}};
 
 Object.entries(editorialData).forEach(([key, data]) => {
     if (!projects[key]) return;
@@ -171,7 +171,7 @@ if (projects.vision) {
         notes('Image alignment',
             'Before comparing components, I needed to align the photographs so that perspective differences would not interfere with the inspection.',
             [
-                'OpenCV feature matching and image alignment.',
+                'Align the OpenCV images before comparing component positions. The alignment method is undocumented.',
                 'YOLO detection of electronic components.',
                 'Comparison between reference and test detections.'
             ], ''
@@ -183,7 +183,7 @@ if (projects.vision) {
         notes('Reading the comparison',
             'A match pairs two detections. Each board has a different number of unmatched predictions.',
             [
-                '15 detections paired by class and location.',
+                '15 reported matches. The saved output does not specify how pairs were selected.',
                 '24 − 15 = 9 unmatched reference detections.',
                 '18 − 15 = 3 unmatched test detections.'
             ],
@@ -277,7 +277,7 @@ Object.entries(caseStudyDetails).forEach(([key,data])=>{
 
 
 /* RECRUITER START */
-const recruiterRecords = {"vision": ["Computer vision for electronic assembly inspection.", "Designed the detection, alignment and inspection workflow.", "Python, OpenCV, YOLO, Flask.", "24 reference and 18 test detections; 15 matches, 9 potentially missing and 3 unexpected detections. Human verification required.", "Use labeled board pairs and fixed lighting to count false matches and missed detections separately.", "vision-lab/static/inspection.jpg"], "microgrid": ["An interactive experiment in renewable energy management.", "Developed the microgrid simulation and hardware input interface.", "JavaScript, energy modeling, optional PIC18 input.", "Interactive generation, storage and load-priority simulation.", "Compare manual and serial inputs at the same simulated solar level. Check that both yield the same load allocation.", "assets/solarpunk-landscape.jpg"], "eco": ["Offline solar charging and embedded monitoring for campus use.", "Lead systems engineering and PCB development.", "PIC18F47Q84, INA240, KiCad, RS-485 Modbus, 30 A MPPT, 12 V / 20 Ah battery, 220 W rated PV.", "Controller communication and LCD bench demonstrations.", "Compare the monitoring board with reference instruments before logging outdoor energy delivery.", "assets/journal/eco-field-0083.jpg"], "robot": ["Agricultural robotics research at the University of Georgia.", "Gantry assembly, motor control and electrical integration.", "NEMA 23 steppers, DM556T drivers, Arduino Mega 2560, CNC, wiring and mechanical fabrication.", "Hands-on development and bench testing of the gantry.", "Command the same travel from both directions and measure the final carriage position across repeated runs.", "assets/journal/uga-gantry-assembly.jpg"], "future": ["An offline e-ink device built to reduce phone distractions.", "Firmware development and touchscreen interface design.", "ESP32-S3, e-ink, PlatformIO.", "Functional tracking and timer prototype.", "Compare a timer that refreshes frequently with one that updates only when the displayed minute changes.", "assets/journal/future-display.jpg"], "film": ["A digital camera experiment inspired by analog photography.", "Real-time image processing and custom viewfinder development.", "Python, OpenCV, DJI camera.", "Live camera feed with selectable color treatments.", "Compare preview latency with filters enabled and disabled before mapping capture to a physical button.", "assets/journal/film-camera.jpg"], "minitv": ["A miniature television built around a Raspberry Pi.", "Embedded video playback and hardware integration.", "Raspberry Pi, RGB565, FFmpeg, LCD.", "Functional LCD video playback.", "Use a clip with synchronized visual and audio cues to check playback drift over time.", "assets/journal/mini-tv-display.jpg"], "contest": ["A radio-controlled robot designed for object manipulation.", "Robot assembly and gripper integration with my teammate.", "Arduino, radio control, 3D printing.", "Reached the final round of the engineering competition.", "Inspect the printed joints for play after repeated pickups to separate alignment drift from driver variation.", "assets/journal/rc-gripper-03.jpg"], "vex": ["Hands-on university team robotics development.", "Contributed to drivetrain and manipulator assembly.", "VEX robotics, C programming, mechanical integration.", "Practical experience working on a team robot.", "Record drive commands alongside wheel travel before attempting an autonomous route.", "assets/journal/vex-team-1.jpg"]};
+const recruiterRecords = {"vision": ["Computer vision for electronic assembly inspection.", "Designed the detection, alignment and inspection workflow.", "OpenCV and YOLO for the recorded comparison. Static HTML for the results.", "24 reference and 18 test detections; 15 matches, 9 potentially missing and 3 unexpected detections. Human verification required.", "Use labeled board pairs and fixed lighting to count false matches and missed detections separately.", "vision-lab/static/inspection.jpg"], "microgrid": ["An interactive experiment in renewable energy management.", "Developed the microgrid simulation and hardware input interface.", "JavaScript, energy modeling, optional PIC18 input.", "Interactive generation, storage and load-priority simulation.", "Compare manual and serial inputs at the same simulated solar level. Check that both yield the same load allocation.", "assets/solarpunk-landscape.jpg"], "eco": ["Offline solar charging and embedded monitoring for campus use.", "Lead systems engineering and PCB development.", "PIC18F47Q84, INA240, KiCad, RS-485 Modbus, 30 A MPPT, 12 V / 20 Ah battery, 220 W rated PV.", "Controller communication and LCD bench demonstrations.", "Compare the monitoring board with reference instruments before logging outdoor energy delivery.", "assets/journal/eco-field-0083.jpg"], "robot": ["Agricultural robotics research at the University of Georgia.", "ZED field data collection, YOLO training, gantry assembly, motor control and electrical integration.", "NEMA 23 steppers, DM556T drivers, Arduino Mega 2560, CNC, wiring and mechanical fabrication.", "Hands-on development and bench testing of the gantry.", "Command the same travel from both directions and measure the final carriage position across repeated runs.", "assets/journal/uga-gantry-assembly.jpg"], "future": ["An offline e-ink device built to reduce phone distractions.", "Firmware development and touchscreen interface design.", "ESP32-S3, e-ink, PlatformIO.", "Functional tracking and timer prototype.", "Compare a timer that refreshes frequently with one that updates only when the displayed minute changes.", "assets/journal/future-display.jpg"], "film": ["A digital camera experiment inspired by analog photography.", "Real-time image processing and custom viewfinder development.", "Python, OpenCV, DJI camera.", "Live camera feed with selectable color treatments.", "Compare preview latency with filters enabled and disabled before mapping capture to a physical button.", "assets/journal/film-camera.jpg"], "minitv": ["A miniature television built around a Raspberry Pi.", "Embedded video playback and hardware integration.", "Raspberry Pi, RGB565, FFmpeg, LCD.", "Functional LCD video playback.", "Use a clip with synchronized visual and audio cues to check playback drift over time.", "assets/journal/mini-tv-display.jpg"], "contest": ["A radio-controlled robot designed for object manipulation.", "Robot assembly and gripper integration with my teammate.", "Arduino, radio control, 3D printing.", "Reached the final round of the engineering competition.", "Inspect the printed joints for play after repeated pickups to separate alignment drift from driver variation.", "assets/journal/rc-gripper-03.jpg"], "vex": ["Hands-on university team robotics development.", "Contributed to drivetrain and manipulator assembly.", "VEX robotics, C programming, mechanical integration.", "Practical experience working on a team robot.", "Record drive commands alongside wheel travel before attempting an autonomous route.", "assets/journal/vex-team-1.jpg"]};
 
 Object.entries(recruiterRecords).forEach(([key,r])=>{
     if(!projects[key]) return;
@@ -310,15 +310,15 @@ Object.entries(recruiterRecords).forEach(([key,r])=>{
 const engineeringCases = {
   "robot": {
     "status": "Research contribution completed",
-    "summary": "Position a research tool along three axes on a mobile agricultural robot.",
-    "contribution": "I read the Inventor design, machined and fitted gantry parts, assembled harnesses and connected the stepper drives.",
-    "tools": "Inventor, CNC mill, NEMA 23 motors, DM556T drivers, Arduino Mega 2560.",
-    "approach": "Integrate independent motion axes, driver wiring and mechanical supports; check connections before motion.",
-    "implementation": "Assemble rails and gantry, fit motors, connect drivers and controller, and work with the research team.",
-    "testing": "Bench motor and driver movement demonstrations; continuity checks and mechanical fit checks.",
+    "summary": "The team studied how a mobile agricultural robot could detect objects in the field and position a tool along three axes.",
+    "contribution": "I collected ZED field images and depth data, trained a YOLO object detector and helped integrate the three-axis Cartesian gantry.",
+    "tools": "ZED stereo camera, YOLO, Inventor, CNC mill, NEMA 23 motors, DM556T drivers, Arduino Mega 2560.",
+    "approach": "A stationary carriage could have an electrical or mechanical cause. Continuity and fit checks address different parts of that problem.",
+    "implementation": "I measured the rail, machined parts, fitted stepper motors and wired the harnesses. The team’s larger task was to integrate the gantry with the mobile platform.",
+    "testing": "The bench clip shows the controller, drivers and motors. A continuity check can find an open connection but cannot verify motion under load.",
     "challenge": "Motor rotation alone cannot establish carriage travel. The drive settings and mechanical transmission determine travel per pulse.",
-    "result": "I documented the gantry assembly and motor movement. The team’s broader goal was automated plant surgery.",
-    "evidence": "Research CAD, control hardware illustration, assembly and machining photos, motion video and presentation in this book.",
+    "result": "I trained a YOLO detector and documented the gantry assembly and motor movement. The team’s broader goal was automated plant surgery.",
+    "evidence": "ZED field recording, Inventor CAD, control hardware, machining photos and bench motion video.",
     "next": "Measure axis repeatability and cable reliability through repeated motion tests."
   },
   "eco": {
@@ -326,22 +326,22 @@ const engineeringCases = {
     "summary": "Monitor a solar charging station without relying on a network connection.",
     "contribution": "I lead system design with Joshua Novotny and designed the Revision G monitoring PCB in KiCad.",
     "tools": "PIC18F47Q84, INA240 current sensing, RS-485 Modbus, MPPT controller.",
-    "approach": "Keep energy conversion in the charge controller; use a separate monitoring board for sensing and telemetry.",
-    "implementation": "Two 110 W PV panels, battery and controller; Revision G monitoring schematic, PCB layout and LCD prototype.",
-    "testing": "Controller-to-PC communication and separate PIC18 LCD bench demonstrations; outdoor equipment setup.",
-    "challenge": "The current estimate exceeds the battery label limit. The sizing page explains the assumptions. Standalone telemetry and calibration are pending.",
+    "approach": "The MPPT controller handles charging. A separate PIC18 board can monitor the system without taking over power conversion.",
+    "implementation": "Revision G uses an INA240 for shunt sensing. RS-485 Modbus is the planned path from the controller to the PIC18.",
+    "testing": "The PC test checked communication. Fixed text checked the LCD. Neither test showed a live controller reading on the PIC18 display.",
+    "challenge": "The 14.5 A estimate exceeds the battery label’s initial-current limit of less than 6 A. No measured charging current or delivered energy is available.",
     "result": "We tested subsystems separately on the bench. Full charging tests and delivered-energy measurements are pending.",
     "evidence": "System diagram, Revision G schematic and layout, sensing design, LCD and hardware photos, outdoor test videos.",
     "next": "Complete board verification, calibrate current and voltage sensing, log measured charging performance."
   },
   "electricaltest": {
     "status": "Coursework completed",
-    "summary": "How does resistance affect ringing in a series RLC circuit?",
+    "summary": "How does lowering resistance change the ringing after a voltage step?",
     "contribution": "I modeled RL and RLC transients and simulated four resistance values. Elijah Nicholson and I tested the 100 Ω circuit.",
     "tools": "NI Multisim, function generator, breadboard, Keysight DSOX1102G oscilloscope.",
-    "approach": "Predict equivalent inductance, time constants and damping; vary resistance and compare waveform behavior.",
-    "implementation": "Lab 9 three RL branches; Lab 10 series RLC at 1 kΩ, 500 Ω, 200 Ω and 100 Ω in simulation; documented 100 Ω physical assembly.",
-    "testing": "Four RLC simulation cases; compare the 100 Ω simulated transient qualitatively with the Keysight bench recording.",
+    "approach": "I held L and C fixed and changed R to isolate its effect on damping. The ideal model predicts critical damping at 1 kΩ.",
+    "implementation": "I simulated 1 kΩ, 500 Ω, 200 Ω and 100 Ω. We built the 100 Ω circuit on a breadboard.",
+    "testing": "The simulation showed stronger ringing at lower resistance. The 100 Ω trace also rang, but the input waveforms differed.",
     "challenge": "The RL scope capture is too coarse to resolve microsecond transients.",
     "result": "The model predicted critical damping at 1 kΩ and stronger ringing at lower resistance. I observed ringing at 100 Ω on the bench.",
     "evidence": "Original notebook, schematics, virtual scope traces, breadboard photo, bench scope photo and ideal-model table.",
@@ -350,11 +350,11 @@ const engineeringCases = {
   "vision": {
     "status": "Completed demo · accuracy unverified",
     "summary": "Which components differ between two photographs of a circuit board?",
-    "contribution": "I aligned the images in OpenCV and compared YOLO detections by component class and position.",
-    "tools": "Python, OpenCV, YOLO, Flask.",
+    "contribution": "I aligned the board photographs in OpenCV and compared YOLO detections. I published the image overlays for review.",
+    "tools": "OpenCV and YOLO for the recorded comparison. Static HTML for the results.",
     "approach": "Align reference and test images before comparing detected component classes and locations.",
-    "implementation": "Capture/display reference and test boards; surface matching and potentially missing or unexpected detections.",
-    "testing": "Recorded comparison: 24 reference detections, 18 test detections, 15 matches, 9 potentially missing, 3 unexpected.",
+    "implementation": "The results page pairs two board photos with saved overlays. It runs no detection code. The matching rule and thresholds are undocumented.",
+    "testing": "I counted unmatched detections on each board separately. A missed detection and a physically missing part can look identical in the comparison.",
     "challenge": "Perspective, lighting, and detection uncertainty can create false differences.",
     "result": "The recording shows component matching for human review. Detection accuracy remains unverified.",
     "evidence": "Reference and test board photographs, detection/inspection visualizations and interactive demo.",
@@ -365,23 +365,23 @@ const engineeringCases = {
     "summary": "Connect display, memory, sound and player inputs to one PIC18 controller.",
     "contribution": "I configured microcontroller peripherals and debugged embedded C firmware in MPLAB X.",
     "tools": "PIC18, SPI LCD, EEPROM, audio amplifier and switches.",
-    "approach": "Bring up each peripheral independently before integrating input, display and memory.",
+    "approach": "A blank screen does not isolate the fault. A useful first check would be to compare chip select, clock and data against the display timing requirements.",
     "implementation": "I configured the PIC18 interfaces and debugged the firmware in MPLAB X.",
-    "testing": "I worked on peripheral behavior during the course. Individual test traces are unavailable.",
+    "testing": "I debugged the peripheral code in MPLAB X. The board files alone cannot show a successful SPI transfer or EEPROM readback.",
     "challenge": "Display transfers and button handling share processor time.",
     "result": "A display test by itself cannot establish that the game loop responds to input.",
-    "evidence": "Use the course board repository below to inspect the platform. The reference image identifies the hardware.",
+    "evidence": "Use the course board repository below to inspect the platform. The KiCad schematic includes a PIC18F47Q84, pushbuttons and test points. I have not linked game firmware.",
     "next": "Publish original firmware, wiring details and individual peripheral test results where permitted."
   },
   "contest": {
     "status": "Competition completed",
     "summary": "Drive a robot by radio and pick up objects during a campus competition.",
-    "contribution": "Elijah and I assembled the robot. I helped fit and align the custom gripper with the chassis.",
+    "contribution": "Elijah and I assembled the robot. I helped integrate the printed gripper with the chassis.",
     "tools": "Arduino, radio control, 3D-printed gripper.",
     "approach": "Combine drivetrain control with a manipulator and iteratively adjust its alignment.",
     "implementation": "Assemble chassis, onboard electronics, radio control and printed gripper components.",
     "testing": "Competition trials and motion footage document robot operation.",
-    "challenge": "The approach angle affects where an object meets the gripper jaws.",
+    "challenge": "A missed pickup could come from the approach angle or jaw alignment. A controlled test would vary one at a time.",
     "result": "One successful pickup cannot establish how reliably the robot grasps an object.",
     "evidence": "Compare the chassis and electronics photos with the competition clips to see the position of the gripper relative to the wheels.",
     "next": "Repeat pickups at fixed approach angles and log successes, slips and misses."
@@ -392,9 +392,9 @@ const engineeringCases = {
     "contribution": "I helped assemble both mechanisms during team workshop sessions. My role focused on mechanical integration.",
     "tools": "VEX hardware, drivetrain assembly, manipulator fit.",
     "approach": "Assemble and integrate mechanical components with the team's existing system.",
-    "implementation": "I helped fit drivetrain and manipulator components into the team build.",
+    "implementation": "I helped assemble the drivetrain and manipulator. The team handled the overall robot integration.",
     "testing": "Workshop footage documents assembly. The field photo provides competition context.",
-    "challenge": "Coordinating drivetrain, manipulator and control subsystems.",
+    "challenge": "The next mechanical check is clearance through the manipulator’s travel. The photos cannot establish clearance during motion.",
     "result": "The assembly record supports my mechanical role. Control performance would need separate testing.",
     "evidence": "The workshop view shows where the manipulator sits relative to the chassis. The December video records the team session.",
     "next": "Compare straight-line drift across runs and check manipulator clearance at each position."
@@ -408,8 +408,8 @@ const engineeringCases = {
     "implementation": "For a first-order RC filter, the cutoff is 1 / (2πRC). The effective resistance depends on the source and divider.",
     "testing": "Proposed simulation: sweep input voltage and resistor tolerances. No measured values are available.",
     "challenge": "ADC loading can shift the divider output. No component values have been validated.",
-    "result": "AFE-001 focuses on the sensing path. Protection and diagnostics are future work.",
-    "evidence": "The schematic review needs a divider calculation, filter response and input limits.",
+    "result": "AFE-001 is a proposed sensing path. The divider and filter equations are design checks, with no selected values or measured response.",
+    "evidence": "The schematic review needs the maximum input, ADC reference voltage, resistor tolerances and acceptable settling time.",
     "next": "Complete schematic review and simulation, then PCB review and safe low-voltage bench characterization."
   },
   "factory": {
@@ -421,7 +421,7 @@ const engineeringCases = {
     "implementation": "Proposed states: idle, part detected, awaiting decision, routing and fault.",
     "testing": "Proposed check: withhold the inspection signal and verify that the sequence enters a fault state.",
     "challenge": "Sensor choice and timing limits depend on part spacing and travel speed.",
-    "result": "The first deliverable is an input/output list linked to each step in the cycle.",
+    "result": "The first deliverable is an I/O list. For each signal, specify its normal state and what happens if it fails to change.",
     "evidence": "A timing diagram should connect each sensor event to a command and a timeout.",
     "next": "Create the I/O list and sequence, simulate logic, then document a small physical prototype and repeatable tests."
   },
@@ -432,11 +432,11 @@ const engineeringCases = {
     "tools": "JavaScript, Web Serial, battery energy calculations.",
     "approach": "Allocate simulated power to loads by priority and update battery energy over time.",
     "implementation": "Interactive island, manual controls and optional mapped serial input.",
-    "testing": "Change generation and demand and observe simulated responses; not real electrical switching.",
-    "challenge": "Battery behavior and hardware integration are simplified.",
-    "result": "Try holding demand constant and reducing solar power. Watch which loads lose service first.",
-    "evidence": "The two recorded interfaces show the dispatch controls. The energy calculation explains how a power level becomes an energy change.",
-    "next": "Replay a fixed demand profile with a battery capacity limit and log unmet demand."
+    "testing": "The model fixes demand at 100 kW. Change supply or disable the battery and compare served load with unmet demand.",
+    "challenge": "Discharge is limited to 30 kW and the energy remaining in each five-minute step. The serial input has not been verified here with a physical PIC18.",
+    "result": "Simulation check: priority mode, 20 kW solar, no grid input and 48 kWh stored. The battery supplied 30 kW, serving 50 kW of the 100 kW demand.",
+    "evidence": "After five minutes, storage fell to 45.5 kWh. With storage disabled, 20 kW fell short of the first 30 kW hospital block. The priority rule then served zero load.",
+    "next": "Compare this strict priority rule with one that allows smaller loads to use the remaining power."
   },
   "future": {
     "status": "Ongoing prototype",
@@ -459,7 +459,7 @@ const engineeringCases = {
     "approach": "Process live frames with selectable color treatments before capture.",
     "implementation": "Integrate live camera input, filters and control experiments.",
     "testing": "Recorded live camera feed and visual comparison of filters.",
-    "challenge": "Real-time processing and physical controls need further refinement.",
+    "challenge": "To separate camera delay from filter cost, I would time the same frames with processing enabled and disabled.",
     "result": "The samples show visual differences. They lack a common calibrated target for comparing color accuracy.",
     "evidence": "The viewfinder recording shows a live feed. The stills make it easier to inspect monochrome and color treatments.",
     "next": "Time each filter on the same input clip and compare dropped frames."
@@ -472,7 +472,7 @@ const engineeringCases = {
     "approach": "Convert video into a display-friendly pixel format and manage data throughput.",
     "implementation": "Integrate LCD wiring and software video playback; experiment with audio and buttons.",
     "testing": "Recorded working LCD video playback.",
-    "challenge": "Audio-video synchronization, frame rate and button integration.",
+    "challenge": "At 15 fps, a frame has 66.7 ms for decoding and transfer. This is a target. The clip does not establish the sustained rate.",
     "result": "A visible picture confirms display output. It does not show whether frame delivery stays on schedule.",
     "evidence": "The bandwidth calculation covers raw pixel data. Decoding, bus overhead and audio also consume time.",
     "next": "Compare actual transfer time with the 66.7 ms frame budget at 15 fps."
@@ -486,13 +486,13 @@ const featuredEvidence = {
 };
 // The course board is a reference. The two concept books have no hardware photos.
 const projectPreviews = {
-  gaming: collage('Course hardware',photo('pic18-reference.png','PIC18 course-board reference. I completed peripheral configuration and debugging. Full game operation is unverified.')),
+  gaming: collage('Course hardware',photo('pic18-reference.png','PIC18F47Q84 chip reference. I completed peripheral configuration and debugging. Full game operation is unverified.')),
   contest: collage('Gripper and chassis',photo('rc-gripper-03.jpg','We reached the final round. The clips show the robot in operation. Grasp reliability is unmeasured.')),
   vex: collage('December team build',photo('vex-team-1.jpg','Drivetrain and manipulator assembly in the team workshop. The recording documents our build session, not an autonomous run.')),
-  future: collage('Offline interface',photo('future-display.jpg','The prototype runs timers and tracks routines locally. Battery life and standby current remain unmeasured.')),
-  film: collage('Live color preview',photo('film-demo3-poster.jpg','A frame from the live viewfinder recording. Filter changes work on the camera feed. Frame rate and color accuracy remain unmeasured.')),
+  future: collage('Offline interface',photo('future-display.jpg','The photo shows the timer and routine interface. Standby current and battery life remain unmeasured.')),
+  film: collage('Live color preview',photo('film-demo3-poster.jpg','The viewfinder recording shows the camera feed with a selected treatment. No independent timing or color calibration is available.')),
   minitv: collage('LCD playback',photo('mini-tv-playback.jpg','The bench recording shows video playing on the LCD. Synchronized audio and button controls are still in development.')),
-  microgrid: collage('Simulated load dispatch',photo('solar-demo2-poster.jpg','The model reallocates power as supply and demand change. The demo runs in a browser and switches no physical loads.')),
+  microgrid: collage('Simulated load dispatch',photo('solar-demo2-poster.jpg','With 20 kW solar and no grid input, priority mode served 50 kW using storage. Disabling storage left the first 30 kW block unmet, so the model served zero load.')),
   cellwatch: notes('AFE-001 design questions','Initial design only. No fabrication records or bench measurements are available.',[
     '**Input range:** What divider ratio keeps the ADC input in range across resistor tolerances?',
     '**Filtering:** How much settling time can the measurement tolerate?',
@@ -527,7 +527,7 @@ function engineeringPages(key) {
   const evidence=notes(planning?'Development milestones':'Evidence and limitations','',[
     '**Current scope:** '+r.result,'**Documentation:** '+r.evidence,'**Next step:** '+r.next
   ],'');
-  if(key==='gaming')evidence.sourceLink=['Course board repository','https://github.com/byahpan/TNU_PIC18F_Microcontroller_Board'];
+  if(key==='gaming')evidence.sourceLink=['Course board · KiCad files','https://github.com/byahpan/TNU_PIC18F_Microcontroller_Board'];
   return [projectPreviews[key],approach,evidence];
 }
 /* RECRUITER-OPTIMIZATION:case-data:END */
@@ -670,7 +670,7 @@ const shelf=document.getElementById('book-shelf');
     "entries": [
       {
         "label": "E-ink",
-        "text": "The screen doesn't need to refresh continuously. I had to decide when it should update."
+        "text": "A static list can stay visible between updates. A timer needs regular refreshes, so the update interval affects both readability and power use."
       },
       {
         "label": "Offline",
@@ -896,10 +896,26 @@ return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf
   dialog.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;const background=document.getElementById('portfolio-music');if(background&&!background.paused){resumePortfolioMusic=true;background.pause();}dialog.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause();});},true);
   for(const event of ['pause','ended','error'])dialog.addEventListener(event,e=>{if(e.target.tagName==='VIDEO')queueMicrotask(finishVideoMusic)},true);
   const jump=document.getElementById('lab-jump');
+  const labOptions=Array.from(jump.options);
+  function configureEvidenceMenu(key){
+    const lab=key==='electricaltest';
+    jump.hidden=!featuredEvidence[key]&&key!=='gaming';
+    dialog.classList.toggle('has-evidence-menu',!jump.hidden);
+    if(jump.hidden)return;
+    if(lab){
+      jump.replaceChildren(...labOptions);
+    }else{
+      jump.replaceChildren(new Option('Evidence…',''));
+      leaves.forEach((leaf,index)=>{
+        jump.add(new Option((index+1)+' · '+leaf.title,'page-'+index));
+      });
+    }
+    jump.value='';
+  }
   jump.addEventListener('change',()=>{
     const key=jump.value;
     jump.value='';
-    const index=leaves.findIndex(d=>d.type===key||d.title===key||key==='sources'&&d.labSources);
+    const index=key.startsWith('page-')?Number(key.slice(5)):leaves.findIndex(d=>d.type===key||d.title===key||key==='sources'&&d.labSources);
     if(index<0)return;
     resetCurl();
     turning=false;
@@ -919,11 +935,11 @@ return !d?el('section','reader-leaf reader-last'):d.type==='collage'?collageLeaf
   function openBook(button){
     active=button;const key=button.dataset.project,p=projects[key];if(!p)return;dialog.dataset.project=key;
     title.textContent=key==='robot'?'University of Georgia · Plant Surgery Robot':key==='eco'?'Campus Eco Charge':key==='vision'?'vision.lab · PCB Component Detection':p.title;
-    const first=engineeringIntro(key,p)||{type:'text',intro:true,title:p.title,kicker:p.kind,text:p.summary,points:p.points,link:key==='microgrid'?'solarpunk.html':key==='vision'?'vision-lab/index.html':null};
+    const first=engineeringIntro(key,p);
     const pages=books[key]||[];
     const overview=engineeringPages(key);leaves=[first,...overview,...pages];if(technical[key])leaves.splice(Math.min(2+overview.length,leaves.length),0,{type:'blueprint',...technical[key]});
-    jump.hidden=key!=='electricaltest';
-    if(!jump.hidden){
+    configureEvidenceMenu(key);
+    if(key==='electricaltest'){
       leaves[leaves.length-1]={...leaves.at(-1),labSources:true};
     }
     page=0;render();if(!dialog.open)dialog.showModal();

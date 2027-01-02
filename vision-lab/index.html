@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23132d25'/%3E%3Ctext x='8' y='24' font-size='28' font-style='italic' fill='ivory'%3Ea%3C/text%3E%3C/svg%3E">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vision.lab â€” PCB Inspection</title>
@@ -521,7 +522,7 @@ body, .hero, .hero-content h1,
     <p class="label">Computer Vision / Electronics</p>
     <h2>Intelligent PCB Inspection</h2>
     <p class="subtitle">
-        Recorded PCB inspection using OpenCV and YOLO. Results are presented for human review.
+        Recorded OpenCV and YOLO comparison. This page displays saved results. A reviewer must check unmatched detections against the board photographs.
     </p>
 
     <section class="metrics">
@@ -557,22 +558,22 @@ body, .hero, .hero-content h1,
 
         <div class="panel">
             <div class="label">01 / Reference PCB</div>
-            <img src="./static/reference.jpg">
+            <img src="./static/reference.jpg" alt="Reference circuit board">
         </div>
 
         <div class="panel">
             <div class="label">02 / Test PCB</div>
-            <img src="./static/test.jpg">
+            <img src="./static/test.jpg" alt="Test circuit board">
         </div>
 
         <div class="panel">
             <div class="label">03 / AI Detection</div>
-            <img src="./static/detection.jpg">
+            <img src="./static/detection.jpg" alt="Component detections on the PCB">
         </div>
 
         <div class="panel">
             <div class="label">04 / Inspection Result</div>
-            <img src="./static/inspection.jpg">
+            <img src="./static/inspection.jpg" alt="PCB comparison overlay for manual review">
         </div>
 
     </section>
